@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0b0d"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b0b0d"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="BAGVAULT"><link rel="manifest" href="/customer-manifest.webmanifest"><link rel="icon" href="/bagvault-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/bagvault-icon.svg">
 
 
 <title>Bag Track</title>
@@ -45,9 +45,20 @@ async function prepare(){try{var d=await api({action:"prepare",token:qrToken});p
 function mask(m){m=String(m||"");return m.length>5?m.slice(0,2)+"••••"+m.slice(-4):m}function pad(n){return String(n).padStart(2,"0")}function hms(ms){ms=Math.max(0,Math.floor(ms/1000));return pad(Math.floor(ms/3600))+":"+pad(Math.floor(ms%3600/60))+":"+pad(ms%60)}
 function render(){var r=rec;app.innerHTML='<div class="glass"><div class="hello">Welcome 👋</div><div class="name">'+esc(r.customer_name)+'</div><span class="live"><i></i>Your luggage is safe · LIVE</span>'+(r.photo_url?'<img class="photo" src="'+esc(r.photo_url)+'" alt="Luggage">':'')+'<div class="timer"><b id="el">00:00:00</b><span>Time in our custody</span></div><div class="bar"><div id="pg"></div></div><div class="timer"><b id="rm" style="font-size:26px">--</b><span id="rl">Time remaining</span></div><div class="grid"><div class="cell"><small>Mobile</small><b>'+esc(mask(r.mobile))+'</b></div><div class="cell"><small>Bags</small><b>'+esc(r.bag_count)+'</b></div><div class="cell"><small>Locker</small><b>'+esc(r.locker_code)+'</b></div><div class="cell"><small>Valid till</small><b>'+new Date(r.expires_at).toLocaleString("en-IN",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})+'</b></div></div><div class="note">Show this page to our staff when collecting your luggage.</div></div>';tick();clearInterval(tm);tm=setInterval(tick,1000)}
 function tick(){if(!rec)return;var n=Date.now()+off,s=new Date(rec.created_at).getTime(),e=new Date(rec.expires_at).getTime(),el=document.getElementById("el");if(!el)return;el.textContent=hms(n-s);document.getElementById("pg").style.width=Math.min(100,Math.max(0,(n-s)/(e-s)*100))+"%";var rm=document.getElementById("rm"),rl=document.getElementById("rl");if(e>n){rm.textContent=hms(e-n);rm.className="";rl.textContent="Time remaining"}else{rm.textContent="+"+hms(n-e);rm.className="warn";rl.textContent="Overtime – please collect"}}
-function apply(d){if(d.released||d.status==="released"){ls(S,null);return center("✅","Luggage handed over","Thank you for choosing us. This tracking session is now closed.")}if(!d.success){ls(S,null);return center("⚠️","Session expired",d.error||"Please scan the QR again.")}off=d.server_now?new Date(d.server_now).getTime()-Date.now():off;rec=d.record;if(d.session)ls(S,d.session);render()}
+function apply(d){
+ if(d.released||d.status==="released"){ls(S,null);return center("✅","Luggage handed over","Thank you for choosing us. This tracking session is now closed.")}
+ if(!d.success){ls(S,null);return center("⚠️","Session expired",d.error||"Please scan the QR again.")}
+ off=d.server_now?new Date(d.server_now).getTime()-Date.now():off;
+ rec=d.record;
+ if(d.session)ls(S,d.session);
+ // Keep the existing dashboard DOM and photo element during polling.
+ // Rebuilding innerHTML every 5 seconds caused the luggage photo to blink/reload.
+ if(document.getElementById("el")){tick();return;}
+ render();
+}
 function poll(){var s=ls(S);if(!s)return;api({action:"status",session:s}).then(apply).catch(function(e){ls(S,null);center("🔒","Session expired",e.message)})}
 var q=new URLSearchParams(location.search);qrToken=q.get("k")||"";if(qrToken){history.replaceState(null,"",location.pathname);ls(S,null);prepare()}else if(ls(S)){api({action:"status",session:ls(S)}).then(function(d){apply(d);pt=setInterval(poll,5000)}).catch(function(){ls(S,null);center("🧳","Scan your QR","Please scan the customer QR to sign in.")})}else center("🧳","Scan your QR","Please scan the customer QR to sign in.");
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/customer-sw.js").catch(function(){});});}
 document.addEventListener("visibilitychange",function(){if(!document.hidden)poll()});
 })();
 </script></body></html>
