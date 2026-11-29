@@ -143,17 +143,23 @@ function login(error,pin){clearInterval(tm);clearInterval(pt);
 
   try{
     var d=await api({action:"login",token:qrToken,mobile:m,pin:p});
+
+    if(!d.tracking_token){
+      throw new Error("Tracking link could not be created. Please contact BAGVAULT staff.");
+    }
+
     ls(S,d.session);
 
-    var trackingUrl=location.origin+location.pathname+"?k="+encodeURIComponent(qrToken);
-    var message="My BAGVAULT luggage tracking link:\n"+trackingUrl;
+    // Permanent random tracking URL. Created once by the backend.
+    var trackingUrl=location.origin+"/t/"+encodeURIComponent(d.tracking_token);
+    var message="My BAGVAULT luggage tracking link:\\n"+trackingUrl;
     var waNumber="91"+m;
     var waUrl="https://wa.me/"+waNumber+"?text="+encodeURIComponent(message);
 
     if(waWindow && !waWindow.closed){
       waWindow.location.href=waUrl;
     }else{
-      err.textContent="Login successful. WhatsApp did not open automatically. Use this tracking link: "+trackingUrl;
+      err.textContent="Login successful. WhatsApp did not open automatically. Tracking link: "+trackingUrl;
     }
 
     history.replaceState(null,"",location.pathname);
@@ -194,7 +200,43 @@ function apply(d){
  render();
 }
 function poll(){var s=ls(S);if(!s)return;api({action:"status",session:s}).then(apply).catch(function(e){ls(S,null);center("🔒","Session expired",e.message)})}
-var q=new URLSearchParams(location.search);qrToken=q.get("k")||"";if(qrToken){history.replaceState(null,"",location.pathname);ls(S,null);prepare()}else if(ls(S)){api({action:"status",session:ls(S)}).then(function(d){apply(d);pt=setInterval(poll,5000)}).catch(function(){ls(S,null);center("🧳","Scan your QR","Please scan the customer QR to sign in.")})}else center("🧳","Scan your QR","Please scan the customer QR to sign in.");
+var q=new URLSearchParams(location.search);
+var pathParts=location.pathname.split("/").filter(Boolean);
+var trackingToken=(pathParts.length===2 && pathParts[0]==="t")?pathParts[1]:"";
+qrToken=q.get("k")||"";
+
+if(trackingToken){
+  // Revisit the original WhatsApp link using the permanent tracking token.
+  api({action:"track",tracking_token:trackingToken})
+    .then(function(d){
+      apply(d);
+      pt=setInterval(function(){
+        api({action:"track",tracking_token:trackingToken})
+          .then(apply)
+          .catch(function(e){
+            clearInterval(pt);
+            center("🔒","Tracking link expired",e.message||"This luggage has been handed over.");
+          });
+      },5000);
+    })
+    .catch(function(e){
+      center("🔒","Tracking link unavailable",e.message||"This luggage has been handed over.");
+    });
+}else if(qrToken){
+  // Original QR entry point: one-time PIN verification.
+  history.replaceState(null,"",location.pathname);
+  ls(S,null);
+  prepare();
+}else if(ls(S)){
+  api({action:"status",session:ls(S)})
+    .then(function(d){apply(d);pt=setInterval(poll,5000)})
+    .catch(function(){
+      ls(S,null);
+      center("🧳","Scan your QR","Please scan the customer QR to sign in.");
+    });
+}else{
+  center("🧳","Scan your QR","Please scan the customer QR to sign in.");
+}
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/bagvault-sw.js",{scope:"/"}).catch(function(){});});}
 document.addEventListener("visibilitychange",function(){if(!document.hidden)poll()});
 })();
