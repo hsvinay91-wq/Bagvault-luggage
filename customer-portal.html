@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0d"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+
+
+<title>Bag Track</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap">
+<style>
+:root{--pink:#ff2d78;--t:#f5f5f7;--m:#b4b4bd}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:Montserrat,system-ui,sans-serif;color:var(--t);background:radial-gradient(600px 460px at 50% 115%,#ff2d78,#c4165a55 45%,transparent 75%),linear-gradient(180deg,#0b0b0d 55%,#2a0a1b);background-attachment:fixed;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);overflow-x:hidden}
+.wrap{max-width:440px;margin:0 auto;padding:18px 0 40px}
+.glass{background:linear-gradient(160deg,#ffffff1c,#ffffff0a);border:1px solid #ffffff24;border-radius:28px;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);padding:20px;box-shadow:0 24px 50px -28px #000}
+.hello{font-size:13px;color:var(--m);font-weight:600}.name{font-size:30px;font-weight:800;line-height:1.1;margin:4px 0 14px;letter-spacing:-.02em}
+.live{display:inline-flex;gap:8px;align-items:center;font-size:12px;font-weight:700;padding:7px 14px;border-radius:999px;background:#4ade8022;color:#4ade80}
+.live i{width:8px;height:8px;border-radius:50%;background:#4ade80;animation:p 1.6s infinite}
+@keyframes p{0%{box-shadow:0 0 0 0 #4ade8099}100%{box-shadow:0 0 0 10px #4ade8000}}
+.photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:22px;margin:16px 0;background:#ffffff10;display:block}
+.timer{text-align:center;margin:8px 0}.timer b{display:block;font-size:44px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.timer span{font-size:12px;color:var(--m);font-weight:600}
+.bar{height:8px;border-radius:99px;background:#ffffff1a;overflow:hidden;margin:14px 0}.bar div{height:100%;background:linear-gradient(90deg,#ff5c97,#ff2d78);border-radius:99px;transition:width 1s}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.cell{background:#ffffff10;border-radius:18px;padding:12px 14px}.cell small{display:block;color:var(--m);font-size:11px;font-weight:600}.cell b{font-size:15px}
+.note{margin-top:14px;font-size:12px;color:var(--m);text-align:center;line-height:1.6}
+.center{text-align:center;padding-top:20vh}.center h2{font-size:26px;margin:14px 0 8px}.center p{color:var(--m);font-size:14px}
+.ico{font-size:54px}
+.warn{color:#fbbf24!important}
+</style></head><body><div class="wrap" id="app"><div class="center"><div class="ico">🧳</div><p>Loading…</p></div></div>
+<script>
+(function(){"use strict";
+var API="https://odgwqouhuelgqlqthevv.supabase.co/functions/v1/customer-track",KEY="sb_publishable_Nq-mSFazF3AHUhkq54-MRA_dEPmEQPM";
+var app=document.getElementById("app"),S="bv_cust",rec=null,off=0,tm=null,pt=null,qrToken="",pinExpires="";
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+function dev(){var d=ls("bv_dev");if(!d){d=crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random();ls("bv_dev",d)}return d}
+function api(b){b.device_id=dev();return fetch(API,{method:"POST",headers:{"Content-Type":"application/json",apikey:KEY,Authorization:"Bearer "+KEY},cache:"no-store",body:JSON.stringify(b)}).then(async function(r){var d=await r.json();if(!r.ok||!d.success)throw new Error(d.error||"Request failed");return d})}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function center(icon,title,desc){clearInterval(tm);clearInterval(pt);app.innerHTML='<div class="center"><div class="ico">'+icon+'</div><h2>'+title+'</h2><p>'+desc+'</p></div>'}
+function login(error,pin){clearInterval(tm);clearInterval(pt);var pinBox=pin?'<div style="margin:18px 0;padding:16px;border-radius:16px;background:#ff2d7822;border:1px solid #ff5c9777;text-align:center"><div style="font-size:11px;color:var(--m);font-weight:700;letter-spacing:1px">YOUR ONE-TIME LOGIN PIN</div><div style="font-size:38px;font-weight:800;letter-spacing:12px;padding:8px 0;color:#fff">'+esc(pin)+'</div><div style="font-size:11px;color:var(--m)">Valid for 5 minutes · Use it below</div></div>':'<div class="note">Generating your secure one-time PIN…</div>';
+ app.innerHTML='<div class="glass"><div class="hello">BAGVAULT CUSTOMER PORTAL</div><div class="name">Track your bags</div><p style="color:var(--m);font-size:13px;line-height:1.6">Enter the mobile number registered at drop-off. Your one-time PIN is generated automatically when you scan this QR.</p>'+pinBox+'<form id="bv-login" style="margin-top:18px"><label style="display:block;font-size:12px;margin-bottom:7px;color:var(--m)">Username · Customer Mobile Number</label><input id="bv-mobile" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="10-digit mobile number" required style="width:100%;padding:15px;border-radius:13px;border:1px solid #ffffff35;background:#ffffff12;color:#fff;font:600 16px Montserrat;outline:none"><label style="display:block;font-size:12px;margin:16px 0 7px;color:var(--m)">Password · Enter 4-digit PIN</label><input id="bv-pin" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="4" pattern="[0-9]{4}" placeholder="Enter PIN shown above" required style="width:100%;padding:15px;border-radius:13px;border:1px solid #ffffff35;background:#ffffff12;color:#fff;font:700 22px Montserrat;letter-spacing:8px;outline:none"><button id="bv-submit" type="submit" '+(!pin?'disabled':'')+' style="width:100%;margin-top:20px;padding:15px;border:0;border-radius:13px;background:linear-gradient(90deg,#ff5c97,#ff2d78);color:#fff;font:800 14px Montserrat;opacity:'+(pin?'1':'.55')+'">Login & View Luggage</button><p id="bv-error" style="color:#ff9bbd;font-size:12px;margin-top:13px;min-height:18px">'+(error?esc(error):'')+'</p></form><div class="note">This PIN expires in 5 minutes and becomes invalid immediately after successful login.</div></div>';
+ if(pin)document.getElementById("bv-pin").value=pin;
+ document.getElementById("bv-login").addEventListener("submit",async function(e){e.preventDefault();var btn=document.getElementById("bv-submit"),err=document.getElementById("bv-error"),m=document.getElementById("bv-mobile").value.replace(/\D/g,""),p=document.getElementById("bv-pin").value;btn.disabled=true;btn.textContent="Verifying…";err.textContent="";try{var d=await api({action:"login",token:qrToken,mobile:m,pin:p});ls(S,d.session);history.replaceState(null,"",location.pathname);apply(d);pt=setInterval(poll,5000)}catch(x){err.textContent=x.message;btn.disabled=false;btn.textContent="Login & View Luggage"}});
+}
+async function prepare(){try{var d=await api({action:"prepare",token:qrToken});pinExpires=d.expires_at;login("",d.pin)}catch(e){center("⚠️","Unable to open Customer Portal",e.message)}}
+function mask(m){m=String(m||"");return m.length>5?m.slice(0,2)+"••••"+m.slice(-4):m}function pad(n){return String(n).padStart(2,"0")}function hms(ms){ms=Math.max(0,Math.floor(ms/1000));return pad(Math.floor(ms/3600))+":"+pad(Math.floor(ms%3600/60))+":"+pad(ms%60)}
+function render(){var r=rec;app.innerHTML='<div class="glass"><div class="hello">Welcome 👋</div><div class="name">'+esc(r.customer_name)+'</div><span class="live"><i></i>Your luggage is safe · LIVE</span>'+(r.photo_url?'<img class="photo" src="'+esc(r.photo_url)+'" alt="Luggage">':'')+'<div class="timer"><b id="el">00:00:00</b><span>Time in our custody</span></div><div class="bar"><div id="pg"></div></div><div class="timer"><b id="rm" style="font-size:26px">--</b><span id="rl">Time remaining</span></div><div class="grid"><div class="cell"><small>Mobile</small><b>'+esc(mask(r.mobile))+'</b></div><div class="cell"><small>Bags</small><b>'+esc(r.bag_count)+'</b></div><div class="cell"><small>Locker</small><b>'+esc(r.locker_code)+'</b></div><div class="cell"><small>Valid till</small><b>'+new Date(r.expires_at).toLocaleString("en-IN",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})+'</b></div></div><div class="note">Show this page to our staff when collecting your luggage.</div></div>';tick();clearInterval(tm);tm=setInterval(tick,1000)}
+function tick(){if(!rec)return;var n=Date.now()+off,s=new Date(rec.created_at).getTime(),e=new Date(rec.expires_at).getTime(),el=document.getElementById("el");if(!el)return;el.textContent=hms(n-s);document.getElementById("pg").style.width=Math.min(100,Math.max(0,(n-s)/(e-s)*100))+"%";var rm=document.getElementById("rm"),rl=document.getElementById("rl");if(e>n){rm.textContent=hms(e-n);rm.className="";rl.textContent="Time remaining"}else{rm.textContent="+"+hms(n-e);rm.className="warn";rl.textContent="Overtime – please collect"}}
+function apply(d){if(d.released||d.status==="released"){ls(S,null);return center("✅","Luggage handed over","Thank you for choosing us. This tracking session is now closed.")}if(!d.success){ls(S,null);return center("⚠️","Session expired",d.error||"Please scan the QR again.")}off=d.server_now?new Date(d.server_now).getTime()-Date.now():off;rec=d.record;if(d.session)ls(S,d.session);render()}
+function poll(){var s=ls(S);if(!s)return;api({action:"status",session:s}).then(apply).catch(function(e){ls(S,null);center("🔒","Session expired",e.message)})}
+var q=new URLSearchParams(location.search);qrToken=q.get("k")||"";if(qrToken){history.replaceState(null,"",location.pathname);ls(S,null);prepare()}else if(ls(S)){api({action:"status",session:ls(S)}).then(function(d){apply(d);pt=setInterval(poll,5000)}).catch(function(){ls(S,null);center("🧳","Scan your QR","Please scan the customer QR to sign in.")})}else center("🧳","Scan your QR","Please scan the customer QR to sign in.");
+document.addEventListener("visibilitychange",function(){if(!document.hidden)poll()});
+})();
+</script></body></html>
