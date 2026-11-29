@@ -58,7 +58,7 @@ function apply(d){
 }
 function poll(){var s=ls(S);if(!s)return;api({action:"status",session:s}).then(apply).catch(function(e){ls(S,null);center("🔒","Session expired",e.message)})}
 var q=new URLSearchParams(location.search);qrToken=q.get("k")||"";if(qrToken){history.replaceState(null,"",location.pathname);ls(S,null);prepare()}else if(ls(S)){api({action:"status",session:ls(S)}).then(function(d){apply(d);pt=setInterval(poll,5000)}).catch(function(){ls(S,null);center("🧳","Scan your QR","Please scan the customer QR to sign in.")})}else center("🧳","Scan your QR","Please scan the customer QR to sign in.");
-if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/customer-sw.js").catch(function(){});});}
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/bagvault-sw.js", {scope:"/"}).catch(function(){});});}
 document.addEventListener("visibilitychange",function(){if(!document.hidden)poll()});
 })();
 </script></body></html>
