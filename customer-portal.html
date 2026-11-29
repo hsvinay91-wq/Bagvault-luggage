@@ -1,64 +1,156 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0b0d"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="BAGVAULT"><link rel="manifest" href="/customer-manifest.webmanifest"><link rel="icon" href="/bagvault-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/bagvault-icon.svg">
-
-
+<meta name="theme-color" content="#0c0a0f"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="BAGVAULT"><link rel="manifest" href="/customer-manifest.webmanifest"><link rel="icon" href="/bagvault-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/bagvault-icon.svg">
 <title>Bag Track</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
 <style>
-:root{--pink:#ff2d78;--t:#f5f5f7;--m:#b4b4bd}
-*{box-sizing:border-box}html,body{margin:0;height:100%}
-body{font-family:Montserrat,system-ui,sans-serif;color:var(--t);background:radial-gradient(600px 460px at 50% 115%,#ff2d78,#c4165a55 45%,transparent 75%),linear-gradient(180deg,#0b0b0d 55%,#2a0a1b);background-attachment:fixed;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);overflow-x:hidden}
-.wrap{max-width:440px;margin:0 auto;padding:18px 0 40px}
-.glass{background:linear-gradient(160deg,#ffffff1c,#ffffff0a);border:1px solid #ffffff24;border-radius:28px;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);padding:20px;box-shadow:0 24px 50px -28px #000}
-.hello{font-size:13px;color:var(--m);font-weight:600}.name{font-size:30px;font-weight:800;line-height:1.1;margin:4px 0 14px;letter-spacing:-.02em}
-.live{display:inline-flex;gap:8px;align-items:center;font-size:12px;font-weight:700;padding:7px 14px;border-radius:999px;background:#4ade8022;color:#4ade80}
-.live i{width:8px;height:8px;border-radius:50%;background:#4ade80;animation:p 1.6s infinite}
-@keyframes p{0%{box-shadow:0 0 0 0 #4ade8099}100%{box-shadow:0 0 0 10px #4ade8000}}
-.photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:22px;margin:16px 0;background:#ffffff10;display:block}
-.timer{text-align:center;margin:8px 0}.timer b{display:block;font-size:44px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.timer span{font-size:12px;color:var(--m);font-weight:600}
-.bar{height:8px;border-radius:99px;background:#ffffff1a;overflow:hidden;margin:14px 0}.bar div{height:100%;background:linear-gradient(90deg,#ff5c97,#ff2d78);border-radius:99px;transition:width 1s}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.cell{background:#ffffff10;border-radius:18px;padding:12px 14px}.cell small{display:block;color:var(--m);font-size:11px;font-weight:600}.cell b{font-size:15px}
-.note{margin-top:14px;font-size:12px;color:var(--m);text-align:center;line-height:1.6}
-.center{text-align:center;padding-top:20vh}.center h2{font-size:26px;margin:14px 0 8px}.center p{color:var(--m);font-size:14px}
-.ico{font-size:54px}
-.warn{color:#fbbf24!important}
+:root{
+  --bg:#0c0a0f;--card:#17121b;--card2:#1f1825;--line:#ffffff17;
+  --pink:#ff2d78;--pink2:#ff6b9d;--text:#f7f4f8;--muted:#b0a7b8;
+  --ok:#4ade80;--warn:#fbbf24;
+  --pad:clamp(14px,4.6vw,20px);--gap:clamp(10px,3vw,14px);--r:clamp(20px,6vw,26px);
+  --fs-s:clamp(11.5px,3.2vw,12.5px);--fs-b:clamp(14px,3.9vw,15.5px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0}
+body{min-height:100vh;min-height:100dvh;font-family:Montserrat,system-ui,-apple-system,Segoe UI,sans-serif;font-size:var(--fs-b);color:var(--text);background:var(--bg);overflow-x:hidden;
+  padding:env(safe-area-inset-top) clamp(12px,4vw,18px) env(safe-area-inset-bottom)}
+/* fixed glow layer (no background-attachment:fixed, smooth on iOS) */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(120% 55% at 50% -8%,#ff2d7826,transparent 65%),radial-gradient(90% 50% at 50% 112%,#ff2d7840,transparent 70%),var(--bg)}
+.wrap{width:100%;max-width:440px;margin:0 auto;padding:clamp(12px,3.5vw,20px) 0 36px;display:flex;flex-direction:column;gap:var(--gap)}
+.card{background:linear-gradient(165deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:var(--pad);box-shadow:0 18px 40px -26px #000}
+
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 2px 0}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:clamp(13px,3.6vw,14.5px);letter-spacing:.02em}
+.logo{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--pink2),var(--pink));display:grid;place-items:center;font-size:15px;box-shadow:0 6px 16px -6px var(--pink)}
+.live{display:inline-flex;gap:7px;align-items:center;font-size:var(--fs-s);font-weight:700;padding:7px 12px;border-radius:999px;background:#4ade8018;border:1px solid #4ade8030;color:var(--ok);white-space:nowrap}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #4ade8099}100%{box-shadow:0 0 0 9px #4ade8000}}
+.hi{padding:6px 2px 2px}.hi small{display:block;color:var(--muted);font-size:var(--fs-s);font-weight:600}
+.hi h1{margin:3px 0 0;font-size:clamp(25px,7.6vw,32px);line-height:1.12;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
+
+/* hero ring */
+.hero{text-align:center;position:relative;overflow:hidden}
+.ringbox{position:relative;width:min(68vw,250px);aspect-ratio:1;margin:4px auto 0}
+.ringbox svg{width:100%;height:100%;transform:rotate(-90deg);display:block}
+.ringbox circle{fill:none;stroke-width:11;stroke-linecap:round}
+.trk{stroke:#ffffff14}
+#pg{stroke:url(#g);transition:stroke-dashoffset 1.1s cubic-bezier(.22,1,.36,1);filter:drop-shadow(0 0 8px #ff2d7899)}
+.mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0 14%}
+.mid b{font-size:clamp(27px,8.6vw,38px);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1}
+.mid span{font-size:var(--fs-s);color:var(--muted);font-weight:600}
+.hero.over #pg{stroke:var(--warn);filter:drop-shadow(0 0 8px #fbbf2480);animation:glow 2s ease-in-out infinite}
+.hero.over .mid b{color:var(--warn)}
+@keyframes glow{50%{opacity:.55}}
+.elapsed{margin-top:clamp(12px,3.5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:16px;background:#ffffff0d;text-align:left}
+.elapsed span{font-size:var(--fs-s);color:var(--muted);font-weight:600}
+.elapsed b{font-size:clamp(16px,4.8vw,19px);font-weight:800;font-variant-numeric:tabular-nums}
+
+/* photo */
+.photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:calc(var(--r) - 8px);background:#ffffff0d;display:block;opacity:0;transition:opacity .5s}
+.photo.on{opacity:1}
+.cap{display:flex;justify-content:space-between;align-items:center;font-size:var(--fs-s);color:var(--muted);font-weight:600;margin:0 2px 10px}
+
+/* stats */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.cell{background:linear-gradient(165deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:calc(var(--r) - 6px);padding:clamp(13px,4vw,16px);min-width:0}
+.cell small{display:block;color:var(--muted);font-size:var(--fs-s);font-weight:600;margin-bottom:6px}
+.cell b{display:block;font-size:clamp(20px,6vw,25px);font-weight:800;line-height:1.1;overflow-wrap:anywhere}
+.cell.wide{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cell.wide small{margin:0}.cell.wide b{font-size:clamp(15px,4.4vw,17px);text-align:right}
+
+/* dropdown */
+.dd{padding:0;overflow:hidden}
+.dd button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:clamp(14px,4vw,17px) var(--pad);font-weight:700;font-size:var(--fs-b);cursor:pointer}
+.dd button:focus-visible{outline:2px solid var(--pink2);outline-offset:-3px;border-radius:var(--r)}
+.chev{width:30px;height:30px;border-radius:50%;background:#ffffff10;display:grid;place-items:center;transition:transform .3s,background .3s;flex:none}
+.chev svg{width:14px;height:14px;stroke:var(--text);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.dd.open .chev{transform:rotate(180deg);background:var(--pink)}
+.body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.22,1,.36,1)}
+.dd.open .body{grid-template-rows:1fr}
+.body>div{overflow:hidden;min-height:0}
+.row{display:flex;justify-content:space-between;gap:12px;padding:13px var(--pad);border-top:1px solid var(--line);font-size:var(--fs-b)}
+.row span{color:var(--muted);font-weight:600}.row b{font-weight:700;text-align:right;overflow-wrap:anywhere}
+.note{font-size:var(--fs-s);color:var(--muted);text-align:center;line-height:1.65;padding:4px 10px}
+
+/* entrance: one staggered reveal on first render only */
+.rise{opacity:0;transform:translateY(14px);animation:rise .6s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(var(--i,0)*70ms)}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* login + states */
+.hello{font-size:var(--fs-s);color:var(--pink2);font-weight:700}
+.title{font-size:clamp(25px,7.6vw,32px);font-weight:800;line-height:1.12;margin:5px 0 8px;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:clamp(12.5px,3.5vw,13.5px);line-height:1.65;margin:0}
+.pinbox{margin:18px 0 4px;padding:16px 12px;border-radius:20px;background:#ff2d7819;border:1px solid #ff6b9d55;text-align:center}
+.pinbox small{display:block;font-size:var(--fs-s);color:var(--muted);font-weight:600}
+.pinbox strong{display:block;font-size:clamp(34px,11vw,44px);font-weight:800;letter-spacing:.3em;padding:6px 0 6px .3em;font-variant-numeric:tabular-nums}
+label{display:block;font-size:var(--fs-s);font-weight:600;color:var(--muted);margin:16px 0 7px}
+input{width:100%;height:54px;padding:0 16px;border-radius:15px;border:1px solid #ffffff2b;background:#ffffff0d;color:var(--text);font:600 16px Montserrat,system-ui,sans-serif;outline:none;transition:border-color .2s,box-shadow .2s}
+input::placeholder{color:#8a8192;font-weight:500;letter-spacing:0;font-size:15px}
+input:focus{border-color:var(--pink2);box-shadow:0 0 0 4px #ff2d7826}
+#bv-pin{font-weight:800;font-size:22px;letter-spacing:.45em}
+.btn{width:100%;height:54px;margin-top:20px;border:0;border-radius:15px;background:linear-gradient(90deg,var(--pink2),var(--pink));color:#fff;font:800 15px Montserrat,system-ui,sans-serif;cursor:pointer;box-shadow:0 12px 26px -12px var(--pink);transition:transform .15s,opacity .2s}
+.btn:active{transform:scale(.98)}.btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+.err{color:#ff9bbd;font-size:var(--fs-s);margin:12px 0 0;min-height:18px;line-height:1.5}
+.center{text-align:center;padding-top:clamp(70px,22vh,160px)}
+.center h2{font-size:clamp(22px,6.6vw,27px);margin:14px 0 8px;font-weight:800}
+.center p{color:var(--muted);font-size:clamp(13px,3.7vw,14.5px);line-height:1.6;margin:0 auto;max-width:300px}
+.ico{font-size:54px;display:inline-block;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+
+@media (max-width:340px){.grid{grid-template-columns:1fr}.mid{padding:0 10%}}
+@media (min-height:760px) and (max-width:440px){.wrap{padding-top:22px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}}
 </style></head><body><div class="wrap" id="app"><div class="center"><div class="ico">🧳</div><p>Loading…</p></div></div>
 <script>
 (function(){"use strict";
 var API="https://odgwqouhuelgqlqthevv.supabase.co/functions/v1/customer-track",KEY="sb_publishable_Nq-mSFazF3AHUhkq54-MRA_dEPmEQPM";
-var app=document.getElementById("app"),S="bv_cust",rec=null,off=0,tm=null,pt=null,qrToken="",pinExpires="";
+var app=document.getElementById("app"),S="bv_cust",rec=null,off=0,tm=null,pt=null,qrToken="",pinExpires="",C=2*Math.PI*88;
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
 function dev(){var d=ls("bv_dev");if(!d){d=crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random();ls("bv_dev",d)}return d}
 function api(b){b.device_id=dev();return fetch(API,{method:"POST",headers:{"Content-Type":"application/json",apikey:KEY,Authorization:"Bearer "+KEY},cache:"no-store",body:JSON.stringify(b)}).then(async function(r){var d=await r.json();if(!r.ok||!d.success)throw new Error(d.error||"Request failed");return d})}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function center(icon,title,desc){clearInterval(tm);clearInterval(pt);app.innerHTML='<div class="center"><div class="ico">'+icon+'</div><h2>'+title+'</h2><p>'+desc+'</p></div>'}
-function login(error,pin){clearInterval(tm);clearInterval(pt);var pinBox=pin?'<div style="margin:18px 0;padding:16px;border-radius:16px;background:#ff2d7822;border:1px solid #ff5c9777;text-align:center"><div style="font-size:11px;color:var(--m);font-weight:700;letter-spacing:1px">YOUR ONE-TIME LOGIN PIN</div><div style="font-size:38px;font-weight:800;letter-spacing:12px;padding:8px 0;color:#fff">'+esc(pin)+'</div><div style="font-size:11px;color:var(--m)">Valid for 5 minutes · Use it below</div></div>':'<div class="note">Generating your secure one-time PIN…</div>';
- app.innerHTML='<div class="glass"><div class="hello">BAGVAULT CUSTOMER PORTAL</div><div class="name">Track your bags</div><p style="color:var(--m);font-size:13px;line-height:1.6">Enter the mobile number registered at drop-off. Your one-time PIN is generated automatically when you scan this QR.</p>'+pinBox+'<form id="bv-login" style="margin-top:18px"><label style="display:block;font-size:12px;margin-bottom:7px;color:var(--m)">Username · Customer Mobile Number</label><input id="bv-mobile" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="10-digit mobile number" required style="width:100%;padding:15px;border-radius:13px;border:1px solid #ffffff35;background:#ffffff12;color:#fff;font:600 16px Montserrat;outline:none"><label style="display:block;font-size:12px;margin:16px 0 7px;color:var(--m)">Password · Enter 4-digit PIN</label><input id="bv-pin" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="4" pattern="[0-9]{4}" placeholder="Enter PIN shown above" required style="width:100%;padding:15px;border-radius:13px;border:1px solid #ffffff35;background:#ffffff12;color:#fff;font:700 22px Montserrat;letter-spacing:8px;outline:none"><button id="bv-submit" type="submit" '+(!pin?'disabled':'')+' style="width:100%;margin-top:20px;padding:15px;border:0;border-radius:13px;background:linear-gradient(90deg,#ff5c97,#ff2d78);color:#fff;font:800 14px Montserrat;opacity:'+(pin?'1':'.55')+'">Login & View Luggage</button><p id="bv-error" style="color:#ff9bbd;font-size:12px;margin-top:13px;min-height:18px">'+(error?esc(error):'')+'</p></form><div class="note">This PIN expires in 5 minutes and becomes invalid immediately after successful login.</div></div>';
+function center(icon,title,desc){clearInterval(tm);clearInterval(pt);app.innerHTML='<div class="center"><div class="ico">'+icon+'</div><h2>'+title+'</h2><p>'+esc(desc)+'</p></div>'}
+function login(error,pin){clearInterval(tm);clearInterval(pt);
+ var pinBox=pin?'<div class="pinbox"><small>Your one-time login PIN</small><strong>'+esc(pin)+'</strong><small>Valid for 5 minutes</small></div>':'<div class="note">Generating your secure one-time PIN…</div>';
+ app.innerHTML='<div class="card rise"><div class="hello">BagVault customer portal</div><div class="title">Track your bags</div><p class="sub">Enter the mobile number you gave at drop-off. Your PIN is created when you scan the QR.</p>'+pinBox+'<form id="bv-login" novalidate><label for="bv-mobile">Registered mobile number</label><input id="bv-mobile" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="10-digit mobile number" required><label for="bv-pin">4-digit PIN</label><input id="bv-pin" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="4" pattern="[0-9]{4}" placeholder="••••" required><button class="btn" id="bv-submit" type="submit" '+(!pin?'disabled':'')+'>View my luggage</button><p class="err" id="bv-error" role="alert">'+(error?esc(error):'')+'</p></form><div class="note">The PIN expires in 5 minutes and stops working after you sign in.</div></div>';
  if(pin)document.getElementById("bv-pin").value=pin;
- document.getElementById("bv-login").addEventListener("submit",async function(e){e.preventDefault();var btn=document.getElementById("bv-submit"),err=document.getElementById("bv-error"),m=document.getElementById("bv-mobile").value.replace(/\D/g,""),p=document.getElementById("bv-pin").value;btn.disabled=true;btn.textContent="Verifying…";err.textContent="";try{var d=await api({action:"login",token:qrToken,mobile:m,pin:p});ls(S,d.session);history.replaceState(null,"",location.pathname);apply(d);pt=setInterval(poll,5000)}catch(x){err.textContent=x.message;btn.disabled=false;btn.textContent="Login & View Luggage"}});
+ document.getElementById("bv-login").addEventListener("submit",async function(e){e.preventDefault();var btn=document.getElementById("bv-submit"),err=document.getElementById("bv-error"),m=document.getElementById("bv-mobile").value.replace(/\D/g,""),p=document.getElementById("bv-pin").value;btn.disabled=true;btn.textContent="Verifying…";err.textContent="";try{var d=await api({action:"login",token:qrToken,mobile:m,pin:p});ls(S,d.session);history.replaceState(null,"",location.pathname);apply(d);pt=setInterval(poll,5000)}catch(x){err.textContent=x.message;btn.disabled=false;btn.textContent="View my luggage"}});
 }
-async function prepare(){try{var d=await api({action:"prepare",token:qrToken});pinExpires=d.expires_at;login("",d.pin)}catch(e){center("⚠️","Unable to open Customer Portal",e.message)}}
+async function prepare(){try{var d=await api({action:"prepare",token:qrToken});pinExpires=d.expires_at;login("",d.pin)}catch(e){center("⚠️","Can't open the portal",e.message)}}
 function mask(m){m=String(m||"");return m.length>5?m.slice(0,2)+"••••"+m.slice(-4):m}function pad(n){return String(n).padStart(2,"0")}function hms(ms){ms=Math.max(0,Math.floor(ms/1000));return pad(Math.floor(ms/3600))+":"+pad(Math.floor(ms%3600/60))+":"+pad(ms%60)}
-function render(){var r=rec;app.innerHTML='<div class="glass"><div class="hello">Welcome 👋</div><div class="name">'+esc(r.customer_name)+'</div><span class="live"><i></i>Your luggage is safe · LIVE</span>'+(r.photo_url?'<img class="photo" src="'+esc(r.photo_url)+'" alt="Luggage">':'')+'<div class="timer"><b id="el">00:00:00</b><span>Time in our custody</span></div><div class="bar"><div id="pg"></div></div><div class="timer"><b id="rm" style="font-size:26px">--</b><span id="rl">Time remaining</span></div><div class="grid"><div class="cell"><small>Mobile</small><b>'+esc(mask(r.mobile))+'</b></div><div class="cell"><small>Bags</small><b>'+esc(r.bag_count)+'</b></div><div class="cell"><small>Locker</small><b>'+esc(r.locker_code)+'</b></div><div class="cell"><small>Valid till</small><b>'+new Date(r.expires_at).toLocaleString("en-IN",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})+'</b></div></div><div class="note">Show this page to our staff when collecting your luggage.</div></div>';tick();clearInterval(tm);tm=setInterval(tick,1000)}
-function tick(){if(!rec)return;var n=Date.now()+off,s=new Date(rec.created_at).getTime(),e=new Date(rec.expires_at).getTime(),el=document.getElementById("el");if(!el)return;el.textContent=hms(n-s);document.getElementById("pg").style.width=Math.min(100,Math.max(0,(n-s)/(e-s)*100))+"%";var rm=document.getElementById("rm"),rl=document.getElementById("rl");if(e>n){rm.textContent=hms(e-n);rm.className="";rl.textContent="Time remaining"}else{rm.textContent="+"+hms(n-e);rm.className="warn";rl.textContent="Overtime – please collect"}}
+function fmt(t,o){return new Date(t).toLocaleString("en-IN",o)}
+function render(){var r=rec,i=0;
+ var photo=r.photo_url?'<div class="card rise" style="--i:2"><div class="cap"><span>Your luggage</span><span>Photo at drop-off</span></div><img class="photo" id="ph" src="'+esc(r.photo_url)+'" alt="Photo of your luggage"></div>':'';
+ app.innerHTML=
+ '<div class="top rise"><div class="brand"><span class="logo">🧳</span>BagVault</div><span class="live"><i></i>Luggage safe · Live</span></div>'+
+ '<div class="hi rise" style="--i:1"><small>Welcome</small><h1>'+esc(r.customer_name)+'</h1></div>'+
+ '<div class="card hero rise" id="hero" style="--i:2"><div class="ringbox"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8db4"/><stop offset="1" stop-color="#ff2d78"/></linearGradient></defs><circle class="trk" cx="100" cy="100" r="88"/><circle id="pg" cx="100" cy="100" r="88" stroke-dasharray="'+C+'" stroke-dashoffset="'+C+'"/></svg><div class="mid"><b id="rm">--</b><span id="rl">Time remaining</span></div></div><div class="elapsed"><span>Time in our custody</span><b id="el">00:00:00</b></div></div>'+
+ photo+
+ '<div class="grid rise" style="--i:3"><div class="cell"><small>Bags</small><b>'+esc(r.bag_count)+'</b></div><div class="cell"><small>Locker</small><b>'+esc(r.locker_code)+'</b></div><div class="cell wide"><small>Valid till</small><b>'+fmt(r.expires_at,{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})+'</b></div></div>'+
+ '<div class="card dd rise" id="dd" style="--i:4"><button type="button" aria-expanded="false" aria-controls="ddb"><span>Storage details</span><span class="chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="body" id="ddb"><div><div class="row"><span>Mobile</span><b>'+esc(mask(r.mobile))+'</b></div><div class="row"><span>Dropped at</span><b>'+fmt(r.created_at,{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})+'</b></div><div class="row"><span>Status</span><b>In storage</b></div></div></div></div>'+
+ '<div class="note rise" style="--i:5">Show this page to our staff when you collect your luggage.</div>';
+ var dd=document.getElementById("dd");dd.querySelector("button").addEventListener("click",function(){var o=dd.classList.toggle("open");this.setAttribute("aria-expanded",o)});
+ var ph=document.getElementById("ph");if(ph){if(ph.complete)ph.classList.add("on");else{ph.onload=function(){ph.classList.add("on")};ph.onerror=function(){ph.classList.add("on")}}}
+ tick();clearInterval(tm);tm=setInterval(tick,1000)}
+function tick(){if(!rec)return;var n=Date.now()+off,s=new Date(rec.created_at).getTime(),e=new Date(rec.expires_at).getTime(),el=document.getElementById("el");if(!el)return;el.textContent=hms(n-s);var f=Math.min(1,Math.max(0,(n-s)/(e-s)));document.getElementById("pg").style.strokeDashoffset=C*(1-f);var rm=document.getElementById("rm"),rl=document.getElementById("rl"),h=document.getElementById("hero");if(e>n){rm.textContent=hms(e-n);rl.textContent="Time remaining";h.classList.remove("over")}else{rm.textContent="+"+hms(n-e);rl.textContent="Overtime · please collect";h.classList.add("over")}}
 function apply(d){
  if(d.released||d.status==="released"){ls(S,null);return center("✅","Luggage handed over","Thank you for choosing us. This tracking session is now closed.")}
  if(!d.success){ls(S,null);return center("⚠️","Session expired",d.error||"Please scan the QR again.")}
  off=d.server_now?new Date(d.server_now).getTime()-Date.now():off;
  rec=d.record;
  if(d.session)ls(S,d.session);
- // Keep the existing dashboard DOM and photo element during polling.
- // Rebuilding innerHTML every 5 seconds caused the luggage photo to blink/reload.
  if(document.getElementById("el")){tick();return;}
  render();
 }
 function poll(){var s=ls(S);if(!s)return;api({action:"status",session:s}).then(apply).catch(function(e){ls(S,null);center("🔒","Session expired",e.message)})}
 var q=new URLSearchParams(location.search);qrToken=q.get("k")||"";if(qrToken){history.replaceState(null,"",location.pathname);ls(S,null);prepare()}else if(ls(S)){api({action:"status",session:ls(S)}).then(function(d){apply(d);pt=setInterval(poll,5000)}).catch(function(){ls(S,null);center("🧳","Scan your QR","Please scan the customer QR to sign in.")})}else center("🧳","Scan your QR","Please scan the customer QR to sign in.");
-if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/bagvault-sw.js", {scope:"/"}).catch(function(){});});}
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/bagvault-sw.js",{scope:"/"}).catch(function(){});});}
 document.addEventListener("visibilitychange",function(){if(!document.hidden)poll()});
 })();
 </script></body></html>
