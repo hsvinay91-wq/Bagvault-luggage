@@ -1052,6 +1052,13 @@ select option{color:#17283d;background:#fff}
   }
 </style>
 
+
+<style id="bv-salary-payment-logic-fix">
+.salary-card .salary-record-payment:not(:disabled){background:linear-gradient(180deg,#2875bd,#0b3b69)!important;color:#fff!important;opacity:1!important;box-shadow:0 8px 20px -8px #0b3b69aa!important;cursor:pointer!important}
+.salary-card .salary-record-payment:disabled{opacity:.48!important;cursor:not-allowed!important}
+.salary-card .payslip-line,.salary-card .payslip-line span{color:#fff!important}
+.salary-card .payslip-line strong{color:#fff!important}
+</style>
 </head>
 <body>
 <div id="root"></div>
@@ -1093,44 +1100,53 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
  const [absentDays,setAbsentDays]=l.useState(0);
  const [preview,setPreview]=l.useState(null);
  const [payslipViewOpen,setPayslipViewOpen]=l.useState(false);
+ const [payments,setPayments]=l.useState([]);
+ const [paymentAmount,setPaymentAmount]=l.useState("");
+ const [paymentDate,setPaymentDate]=l.useState(()=>new Date().toISOString().slice(0,10));
+ const [paymentMethod,setPaymentMethod]=l.useState("cash");
+ const [paymentReference,setPaymentReference]=l.useState("");
+ const [paymentNotes,setPaymentNotes]=l.useState("");
  const money=(v)=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2}).format(Number(v||0));
  const monthStart=month?`${month}-01`:"";
  const monthEnd=month?(()=>{const [y,m]=month.split("-").map(Number);return `${y}-${String(m).padStart(2,"0")}-${String(new Date(y,m,0).getDate()).padStart(2,"0")}`})():"";
- const explain=(e)=>{const msg=e?.message||String(e||"Request failed");if(/employee_salary_profiles|employee_payslips|schema cache|does not exist/i.test(msg))return "Salary database tables are missing. Run BAGVAULT-salary-setup.sql once in Supabase SQL Editor, then refresh this page.";return msg};
+ const explain=(e)=>{const msg=e?.message||String(e||"Request failed");if(/employee_salary_profiles|employee_payslips|schema cache|does not exist/i.test(msg))return "Salary database setup is incomplete. Check the salary tables and payment-history SQL setup, then refresh this page.";return msg};
  l.useEffect(()=>{if(!employeeId&&employees.length)setEmployeeId(employees[0].id)},[employees]);
  l.useEffect(()=>{if(!employeeId||!month)return;let alive=true;(async()=>{
   setLoading(true);setError("");setMessage("");setPreview(null);
   try{
-   const [profileRes,attendanceResponse,payRes]=await Promise.all([
+   const [profileRes,attendanceResponse,payRes,paymentRes]=await Promise.all([
     Ba.from("employee_salary_profiles").select("*").eq("employee_id",employeeId).maybeSingle(),
     Ba.functions.invoke("admin-device-management",{body:{action:"attendance_list"}}),
-    Ba.from("employee_payslips").select("*").eq("employee_id",employeeId).order("payroll_month",{ascending:false}).limit(12)
+    Ba.from("employee_payslips").select("*").eq("employee_id",employeeId).order("payroll_month",{ascending:false}).limit(12),
+    Ba.from("employee_salary_payments").select("*").eq("employee_id",employeeId).eq("payroll_month",monthStart).order("payment_date",{ascending:false})
    ]);
    if(profileRes.error)throw profileRes.error;
    if(attendanceResponse.error)throw attendanceResponse.error;
    if(!attendanceResponse.data?.success)throw Error(attendanceResponse.data?.error||"Unable to load attendance records.");
    if(payRes.error)throw payRes.error;
+   if(paymentRes.error)throw paymentRes.error;
    if(!alive)return;
    const allDailyRows=Array.isArray(attendanceResponse.data.daily_attendance)?attendanceResponse.data.daily_attendance:[];
    const attendanceRows=allDailyRows.filter(x=>String(x.employee_id)===String(employeeId)&&String(x.attendance_date||"").slice(0,10)>=monthStart&&String(x.attendance_date||"").slice(0,10)<=monthEnd);
    setMonthlySalary(profileRes.data?.monthly_basic!=null?String(profileRes.data.monthly_basic):"");
-   setProfileReady(!!profileRes.data);setAttendance(attendanceRows);setHistory(payRes.data||[]);
+   setProfileReady(!!profileRes.data);setAttendance(attendanceRows);setHistory(payRes.data||[]);setPayments(paymentRes.data||[]);
    const [yy,mm]=month.split("-").map(Number),days=new Date(yy,mm,0).getDate();
    const rows=attendanceRows,offDates=new Set(rows.filter(x=>String(x.status||"").toLowerCase()==="week_off").map(x=>String(x.attendance_date).slice(0,10)));
    for(let day=1;day<=days;day++){const dt=new Date(yy,mm-1,day);if(dt.getDay()===0)offDates.add(`${yy}-${String(mm).padStart(2,"0")}-${String(day).padStart(2,"0")}`)}
    const off=offDates.size,present=rows.filter(x=>String(x.status||"").toLowerCase()==="present"&&!offDates.has(String(x.attendance_date).slice(0,10))).length;
    const wd=Math.max(0,days-off);setWorkingDays(wd);setPaidDays(Math.min(present,wd));setAbsentDays(Math.max(0,wd-present));
    const current=(payRes.data||[]).find(x=>String(x.payroll_month).slice(0,7)===month);
-   if(current){setAdvance(String(current.advance_deduction||0));setOtherDeduction(String(current.other_deductions||0));setPreview(current)}
+   if(current){setAdvance(String(current.advance_deduction||0));setOtherDeduction("0");setPreview(current)}
    else{setAdvance("0");setOtherDeduction("0")}
   }catch(e){if(alive)setError(explain(e))}
   finally{if(alive)setLoading(false)}
  })();return()=>{alive=false}},[employeeId,month]);
  const salary=Number(monthlySalary||0),adv=Number(advance||0),other=Number(otherDeduction||0);
- const dailyRate=salary/30;
- const unpaidLeaveDeduction=Number((dailyRate*absentDays).toFixed(2));
+ const dailyRate=workingDays>0?salary/workingDays:0;
+ const salaryForAttendance=Number((dailyRate*paidDays).toFixed(2));
+ const unpaidLeaveDeduction=Number(Math.max(0,salary-salaryForAttendance).toFixed(2));
  const gross=salary;
- const net=Math.max(0,salary-unpaidLeaveDeduction);
+ const net=Math.max(0,Number((salary-unpaidLeaveDeduction-adv-other).toFixed(2)));
  const selected=employees.find(x=>String(x.id)===String(employeeId));
  async function saveProfile(){
   setSaving(true);setError("");setMessage("");
@@ -1144,9 +1160,10 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   setSaving(true);setError("");setMessage("");
   try{
    if(!employeeId)throw Error("Select an employee.");if(!(salary>0))throw Error("Save a valid monthly salary first.");if(workingDays<=0)throw Error("No working days found for this month.");
-   const row={employee_id:employeeId,payroll_month:monthStart,basic_salary:salary,hra:0,allowances:0,overtime_amount:0,incentive_amount:0,bonus_amount:0,other_earnings:0,standard_deductions:0,tax_deduction:0,advance_deduction:0,other_deductions:unpaidLeaveDeduction,working_days:workingDays,paid_days:paidDays,gross_earnings:Number(gross.toFixed(2)),total_deductions:unpaidLeaveDeduction,net_salary:Number(net.toFixed(2)),status:"draft",notes:"Fixed monthly salary. Unpaid absence deduction calculated using monthly salary / 30; paid leave is not deducted.",updated_at:new Date().toISOString()};
-   const {data,error}=await Ba.from("employee_payslips").upsert(row,{onConflict:"employee_id,payroll_month"}).select().single();if(error)throw error;
-   setPreview(data);setMessage("Monthly payslip saved successfully.");setPayslipViewOpen(true);
+   const row={employee_id:employeeId,payroll_month:monthStart,basic_salary:salary,hra:0,allowances:0,overtime_amount:0,incentive_amount:0,bonus_amount:0,other_earnings:0,standard_deductions:0,tax_deduction:0,advance_deduction:Number(adv.toFixed(2)),other_deductions:Number((unpaidLeaveDeduction+other).toFixed(2)),working_days:workingDays,paid_days:paidDays,gross_earnings:Number(gross.toFixed(2)),total_deductions:Number((unpaidLeaveDeduction+adv+other).toFixed(2)),net_salary:Number(net.toFixed(2)),status:"draft",notes:"Fixed monthly salary. Unpaid absence deduction calculated using monthly salary / 30; paid leave is not deducted.",updated_at:new Date().toISOString()};
+   if(preview&&String(preview.payroll_month).slice(0,7)===month)throw Error("A payslip already exists for this employee and month. Existing payslips are locked to prevent accidental overwrites.");
+   const {data,error}=await Ba.from("employee_payslips").insert(row).select().single();if(error){if(error.code==="23505")throw Error("A payslip already exists for this employee and month. Load the existing payslip instead of creating another.");throw error;}
+   setPreview(data);setMessage("Monthly payslip created and locked successfully.");setPayslipViewOpen(true);
    const {data:rows,error:histErr}=await Ba.from("employee_payslips").select("*").eq("employee_id",employeeId).order("payroll_month",{ascending:false}).limit(12);if(histErr)throw histErr;setHistory(rows||[]);
   }catch(e){setError(explain(e))}finally{setSaving(false)}
  }
@@ -1155,6 +1172,25 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   try{const patch={status,updated_at:new Date().toISOString()};if(status==="paid")patch.paid_at=new Date().toISOString();
    const {data,error}=await Ba.from("employee_payslips").update(patch).eq("id",id).select().single();if(error)throw error;
    setPreview(data);setHistory(old=>old.map(x=>x.id===id?data:x));setMessage(status==="paid"?"Payslip marked as paid.":"Payslip approved.");
+  }catch(e){setError(explain(e))}finally{setSaving(false)}
+ }
+ async function recordSalaryPayment(){
+  setSaving(true);setError("");setMessage("");
+  try{
+   if(!preview?.id)throw Error("Create or load a payslip before recording a payment.");
+   const amount=Number(paymentAmount||0);if(!(amount>0))throw Error("Enter a payment amount greater than zero.");
+   if(!paymentDate)throw Error("Select the payment date.");
+   const alreadyPaid=payments.reduce((sum,x)=>sum+Number(x.amount||0),0);
+   const due=Math.max(0,Number(net||0)-alreadyPaid);
+   if(amount>due+0.009)throw Error(`Payment exceeds the remaining balance of ${money(due)}.`);
+   const payload={employee_id:employeeId,payslip_id:preview.id,payroll_month:monthStart,amount:Number(amount.toFixed(2)),payment_date:paymentDate,payment_method:paymentMethod,reference_number:paymentReference.trim()||null,notes:paymentNotes.trim()||null};
+   const {data,error}=await Ba.from("employee_salary_payments").insert(payload).select().single();if(error)throw error;
+   const nextPayments=[data,...payments];setPayments(nextPayments);setPaymentAmount("");setPaymentReference("");setPaymentNotes("");
+   const total=nextPayments.reduce((sum,x)=>sum+Number(x.amount||0),0);
+   const status=total+0.009>=Number(net||0)?"paid":(preview.status||"draft");
+   const {data:updated,error:updateError}=await Ba.from("employee_payslips").update({net_salary:Number(net.toFixed(2)),total_deductions:Number((unpaidLeaveDeduction+adv+other).toFixed(2)),other_deductions:Number((unpaidLeaveDeduction+other).toFixed(2)),advance_deduction:Number(adv.toFixed(2)),status,paid_at:status==="paid"?new Date().toISOString():null,updated_at:new Date().toISOString()}).eq("id",preview.id).select().single();
+   if(updateError)throw updateError;setPreview(updated);setHistory(old=>old.map(x=>x.id===updated.id?updated:x));
+   setMessage(`Payment of ${money(amount)} recorded. Remaining balance: ${money(Math.max(0,Number(net||0)-total))}.`);
   }catch(e){setError(explain(e))}finally{setSaving(false)}
  }
  async function printOrSharePayslip(){
@@ -1262,13 +1298,30 @@ return z.jsxs("section",{className:"card salary-card",style:{display:"grid",gap:
    z.jsxs("div",{className:"info-cell",children:[z.jsx("span",{children:"Unpaid Absence Days"}),z.jsx("strong",{children:absentDays})]})
   ]}),
   z.jsxs("div",{className:"shift-box",style:{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(130px,1fr))",gap:10,padding:12},children:[
-   z.jsxs("div",{children:[z.jsx("small",{children:"Salary for attendance"}),z.jsx("strong",{style:{display:"block"},children:money(gross)})]}),
-   z.jsxs("div",{children:[z.jsx("small",{children:"Total deductions"}),z.jsx("strong",{style:{display:"block"},children:money(adv+other)})]}),
+   z.jsxs("div",{children:[z.jsx("small",{children:"Salary for attendance (Present Days)"}),z.jsx("strong",{style:{display:"block"},children:money(salaryForAttendance)})]}),
+   z.jsxs("div",{children:[z.jsx("small",{children:"Leave / Absent Days Cut-off"}),z.jsx("strong",{style:{display:"block"},children:money(unpaidLeaveDeduction+adv+other)})]}),
    z.jsxs("div",{children:[z.jsx("small",{children:"Net salary payable"}),z.jsx("strong",{style:{display:"block",color:"var(--ok)"},children:money(net)})]})
+  ]}),
+  z.jsxs("section",{className:"shift-box",style:{display:"grid",gap:10,padding:12},children:[
+   z.jsx("h3",{style:{margin:0},children:"Salary Payment Tracking"}),
+   z.jsxs("div",{className:"info-grid",style:{gap:8},children:[
+    z.jsxs("div",{className:"info-cell",children:[z.jsx("span",{children:"Payslip Net Payable"}),z.jsx("strong",{children:money(net)})]}),
+    z.jsxs("div",{className:"info-cell",children:[z.jsx("span",{children:"Total Paid"}),z.jsx("strong",{children:money(payments.reduce((sum,x)=>sum+Number(x.amount||0),0))})]}),
+    z.jsxs("div",{className:"info-cell",children:[z.jsx("span",{children:"Balance Due"}),z.jsx("strong",{children:money(Math.max(0,Number(net||0)-payments.reduce((sum,x)=>sum+Number(x.amount||0),0)))})]})
+   ]}),
+   z.jsxs("div",{className:"form-grid",style:{gap:8},children:[
+    field("Payment Amount (₹)",paymentAmount,setPaymentAmount),
+    z.jsxs("label",{className:"field",children:[z.jsx("span",{children:"Payment Date"}),z.jsx("input",{type:"date",value:paymentDate,onChange:e=>setPaymentDate(e.target.value)})]}),
+    z.jsxs("label",{className:"field",children:[z.jsx("span",{children:"Payment Method"}),z.jsx("select",{value:paymentMethod,onChange:e=>setPaymentMethod(e.target.value),children:[z.jsx("option",{value:"cash",children:"Cash"}),z.jsx("option",{value:"upi",children:"UPI"}),z.jsx("option",{value:"bank_transfer",children:"Bank Transfer"}),z.jsx("option",{value:"card",children:"Card"}),z.jsx("option",{value:"other",children:"Other"})]})]}),
+    field("Reference / UTR (Optional)",paymentReference,setPaymentReference,"text"),
+    field("Notes (Optional)",paymentNotes,setPaymentNotes,"text")
+   ]}),
+   z.jsx("button",{type:"button",className:"btn btn-primary btn-sm salary-record-payment",disabled:saving||!preview?.id||!paymentAmount||Number(paymentAmount)<=0||Number(paymentAmount)>Math.max(0,Number(net||0)-payments.reduce((sum,x)=>sum+Number(x.amount||0),0)),onClick:recordSalaryPayment,children:saving?"Saving Payment...":"Record Payment"}),
+   z.jsx("div",{style:{display:"grid",gap:6},children:[z.jsx("strong",{children:"Payment History"}),!preview&&z.jsx("small",{children:"Create this employee’s payslip to enable payment recording. Salary tracking remains visible for every employee."}),payments.length?payments.map((x)=>z.jsxs("div",{className:"payslip-line",style:{display:"flex",justifyContent:"space-between",gap:8,flexWrap:"wrap"},children:[z.jsxs("span",{children:[new Date(x.payment_date+"T00:00:00").toLocaleDateString("en-IN")," · ",String(x.payment_method||"other").replaceAll("_"," ").toUpperCase(),x.reference_number?` · ${x.reference_number}`:"",x.notes?` · ${x.notes}`:""]}),z.jsx("strong",{children:money(x.amount)})]},x.id)):z.jsx("small",{children:"No payments recorded for this month."})]})
   ]}),
   z.jsxs("div",{className:"salary-save-row",style:{display:"flex",alignItems:"center",gap:8,flexWrap:"wrap"},children:[
    z.jsx("button",{type:"button",className:"btn btn-primary btn-sm",disabled:saving||loading,onClick:saveProfile,children:saving?"Saving...":"Save Salary"}),
-   z.jsx("button",{type:"button",className:"btn btn-primary btn-sm",disabled:saving||loading||!salary,onClick:savePayslip,children:saving?"Saving...":"Save Payslip"}),
+   z.jsx("button",{type:"button",className:"btn btn-primary btn-sm",disabled:saving||loading||!salary||!!preview,onClick:savePayslip,children:preview?"Payslip Created":"Save Payslip"}),
    profileReady&&z.jsxs("small",{className:"salary-saved-inline",children:[z.jsx("span",{"aria-hidden":true,children:"✓"})," Monthly Salary Saved"]})
   ]}),
   preview&&z.jsxs("div",{className:"payslip-section",children:[
@@ -2076,6 +2129,7 @@ function ro(){let[e,t]=(0,l.useState)(`admin`),[n,r]=(0,l.useState)(``),[i,a]=(0
   }
 
   let adminDashboardHost=null, adminDashboardLoading=false, adminDashboardObserver=null;
+  const money=(v)=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(Number(v||0));
   const adminDashboardCss=`
     .bv-admin-quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0 20px}
     .bv-admin-quick-card{display:flex;align-items:center;gap:14px;min-width:0;padding:17px;border:1px solid #ffffff20;border-radius:17px;background:linear-gradient(145deg,#142d46,#0c2034);color:#edf5ff;text-align:left;cursor:pointer}
@@ -2084,6 +2138,16 @@ function ro(){let[e,t]=(0,l.useState)(`admin`),[n,r]=(0,l.useState)(``),[i,a]=(0
     .bv-admin-quick-card strong{font-size:15px}
     .bv-admin-quick-card small{font-size:12px;color:#aebfd0}
     .bv-admin-quick-card .count{margin-left:auto;min-width:34px;height:34px;padding:0 9px;display:grid;place-items:center;border-radius:99px;background:#d7a94f;color:#12253a;font-weight:800}
+    .bv-admin-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0 20px}
+    .bv-admin-stat{padding:18px;border:1px solid #ffffff22;border-radius:17px;background:linear-gradient(145deg,#142d46,#0c2034);color:#edf5ff}
+    .bv-admin-stat small{display:block;color:#b7c8d8;font-size:12px;font-weight:650}
+    .bv-admin-stat strong{display:block;margin-top:5px;font-size:29px;line-height:1.2;color:#fff;font-variant-numeric:tabular-nums}
+    .bv-admin-salary-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:12px;margin:12px 0 20px}
+    .bv-admin-salary-card{padding:15px;border:1px solid #ffffff22;border-radius:15px;background:#10263b;color:#edf5ff}
+    .bv-admin-salary-card h3{margin:0 0 10px;color:#fff;font-size:15px}
+    .bv-admin-salary-card .salary-line{display:flex;justify-content:space-between;gap:10px;margin-top:7px;font-size:12px;color:#c6d3df}
+    .bv-admin-salary-card .salary-line b{color:#fff;font-variant-numeric:tabular-nums}
+    .bv-admin-stat-error{display:block;margin-top:8px;color:#ffd0d0;font-size:11px}
     .bv-admin-requests{display:grid;gap:12px}
     .bv-admin-request{padding:15px;border:1px solid #ffffff20;border-radius:15px;background:#10263b;color:#edf5ff}
     .bv-admin-request-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
@@ -2097,7 +2161,7 @@ function ro(){let[e,t]=(0,l.useState)(`admin`),[n,r]=(0,l.useState)(``),[i,a]=(0
     .bv-admin-section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:16px 0 10px}
     .bv-admin-section-title h2{margin:0;font-size:18px}
     .bv-admin-refresh{border:1px solid #ffffff30;border-radius:10px;padding:8px 12px;background:#142d46;color:#fff}
-    @media(max-width:600px){.bv-admin-quick{gap:8px;margin:12px 0}.bv-admin-quick-card{padding:11px;gap:8px;border-radius:13px}.bv-admin-quick-card .ico{width:36px;height:36px;flex-basis:36px;font-size:18px}.bv-admin-quick-card strong{font-size:12px}.bv-admin-quick-card small{font-size:10px}.bv-admin-quick-card .count{min-width:28px;height:28px;font-size:12px}.bv-admin-request{padding:11px}}
+    @media(max-width:600px){.bv-admin-quick{gap:8px;margin:12px 0}.bv-admin-quick-card{padding:11px;gap:8px;border-radius:13px}.bv-admin-quick-card .ico{width:36px;height:36px;flex-basis:36px;font-size:18px}.bv-admin-quick-card strong{font-size:12px}.bv-admin-quick-card small{font-size:10px}.bv-admin-quick-card .count{min-width:28px;height:28px;font-size:12px}.bv-admin-request{padding:11px}.bv-admin-stats{gap:8px}.bv-admin-stat{padding:13px}.bv-admin-stat strong{font-size:23px}}
   `;
   const adminStyle=document.createElement("style");adminStyle.textContent=adminDashboardCss;document.head.appendChild(adminStyle);
   function restoreAdminDashboardCards(){
@@ -2121,12 +2185,15 @@ function ro(){let[e,t]=(0,l.useState)(`admin`),[n,r]=(0,l.useState)(``),[i,a]=(0
     Array.from(page.children).forEach(el=>{if(el!==title)el.dataset.bvAdminOriginalDisplay=el.style.display,el.style.display="none"});
     adminDashboardHost=document.createElement("section");
     adminDashboardHost.className="bv-admin-dashboard";
-    adminDashboardHost.innerHTML=`<div class="bv-admin-quick">
-      <button class="bv-admin-quick-card" type="button" data-filter="leave"><span class="ico">📅</span><span class="meta"><strong>Leave / Permission</strong><small>Pending employee requests</small></span><span class="count" data-count="leave">—</span></button>
-      <button class="bv-admin-quick-card" type="button" data-filter="correction"><span class="ico">🕒</span><span class="meta"><strong>Attendance Corrections</strong><small>Requests needing review</small></span><span class="count" data-count="correction">—</span></button>
-    </div>
-    <div class="bv-admin-section-title"><h2>Pending Requests</h2><button class="bv-admin-refresh" type="button" data-refresh>↻ Refresh</button></div>
-    <div class="bv-admin-requests" data-request-list><div class="bvfc-empty">Loading requests…</div></div>`;
+    adminDashboardHost.innerHTML=`<div class="bv-admin-section-title"><h2>Last 24 Hours · Luggage Overview</h2><button class="bv-admin-refresh" type="button" data-refresh>↻ Refresh</button></div>
+      <div class="bv-admin-stats">
+        <article class="bv-admin-stat"><small>Total Stored Luggage · Last 24 Hours</small><strong data-luggage-stored>—</strong></article>
+        <article class="bv-admin-stat"><small>Total Released Luggage · Last 24 Hours</small><strong data-luggage-released>—</strong></article>
+      </div>
+      <div class="bv-admin-section-title"><h2>Employee Salary Overview · Current Month</h2></div>
+      <div class="bv-admin-salary-list" data-salary-list><div class="bvfc-empty">Loading employee salary details…</div></div>
+      <div class="bv-admin-section-title"><h2>Pending Requests</h2></div>
+      <div class="bv-admin-requests" data-request-list><div class="bvfc-empty">Loading requests…</div></div>`;
     page.appendChild(adminDashboardHost);
     adminDashboardHost.addEventListener("click",e=>{
       if(e.target.closest("[data-refresh]"))loadAdminDashboard();
@@ -2140,16 +2207,44 @@ function ro(){let[e,t]=(0,l.useState)(`admin`),[n,r]=(0,l.useState)(``),[i,a]=(0
     if(!adminDashboardHost?.isConnected||adminDashboardLoading)return;
     adminDashboardLoading=true;
     const list=adminDashboardHost.querySelector("[data-request-list]");
+    const salaryList=adminDashboardHost.querySelector("[data-salary-list]");
     list.innerHTML=`<div class="bvfc-empty">Loading pending requests…</div>`;
+    salaryList.innerHTML=`<div class="bvfc-empty">Loading employee salary details…</div>`;
     try{
-      const [leaveData,correctionData]=await Promise.all([
-        adminCall("leave_requests_admin_list"),
-        adminCall("attendance_correction_admin_list")
+      const [leaveResult,correctionResult,dashboardResult]=await Promise.all([
+        adminCall("leave_requests_admin_list").then(data=>({data})).catch(error=>({error})),
+        adminCall("attendance_correction_admin_list").then(data=>({data})).catch(error=>({error})),
+        adminCall("dashboard_luggage_stats").then(data=>({data})).catch(error=>({error}))
       ]);
+      const leaveData=leaveResult.data||{requests:[]};
+      const correctionData=correctionResult.data||{requests:[]};
+      const dashboardData=dashboardResult.data||{stats:null,employee_salary:[],salary_error:dashboardResult.error?.message||"Unable to load dashboard data"};
       const leaves=(leaveData.requests||[]).filter(r=>String(r.status).toLowerCase()==="pending");
       const corrections=(correctionData.requests||[]).filter(r=>String(r.status).toLowerCase()==="pending");
-      adminDashboardHost.querySelector('[data-count="leave"]').textContent=leaves.length;
-      adminDashboardHost.querySelector('[data-count="correction"]').textContent=corrections.length;
+      const stats=dashboardData.stats||{};
+      adminDashboardHost.querySelector("[data-luggage-stored]").textContent=stats
+        ?Number(stats.stored_bag_count||0).toLocaleString("en-IN"):"—";
+      adminDashboardHost.querySelector("[data-luggage-released]").textContent=stats
+        ?Number(stats.released_bag_count_24h||0).toLocaleString("en-IN"):"—";
+      if(dashboardData.luggage_error){
+        adminDashboardHost.querySelector("[data-luggage-released]").insertAdjacentHTML(
+          "afterend",`<small class="bv-admin-stat-error">${esc(dashboardData.luggage_error)}</small>`
+        );
+      }
+      const salaryRows=dashboardData.employee_salary||[];
+      salaryList.innerHTML=dashboardData.salary_error
+        ?`<div class="bvfc-alert error">${esc(dashboardData.salary_error)}</div>`
+        :salaryRows.map(emp=>{
+        const fixed=Number(emp.fixed_salary||0);
+        const paid=Number(emp.paid_salary||0);
+        const remaining=Number(emp.remaining_salary||0);
+        return `<article class="bv-admin-salary-card"><h3>${esc(emp.employee_name||"Employee")}</h3>
+          <div class="salary-line"><span>Fixed Monthly Salary</span><b>${money(fixed)}</b></div>
+          <div class="salary-line"><span>Paid This Month</span><b>${money(paid)}</b></div>
+          <div class="salary-line"><span>Remaining Salary</span><b>${money(remaining)}</b></div>
+          ${emp.has_payslip?`<div class="salary-line"><span>Payroll basis</span><b>Net payslip</b></div>`:`<div class="salary-line"><span>Payroll basis</span><b>Fixed salary (payslip pending)</b></div>`}
+        </article>`;
+      }).join("")||`<div class="bvfc-empty">No active employees found.</div>`;
       const leaveHtml=leaves.map(r=>`<article class="bv-admin-request" data-leave="1">
         <div class="bv-admin-request-top"><strong>📅 ${esc(r.employees?.display_name||r.employee_id)} · ${esc(r.request_type||"Leave")}</strong>${pill(r.status)}</div>
         <p>${fmtDate(r.start_date)} – ${fmtDate(r.end_date)} · ${esc(r.leave_units??"—")} day(s)</p><p><b>Leave type:</b> ${esc(r.leave_type||"—")}<br><b>Reason:</b> ${esc(r.reason||"—")}</p>
@@ -2160,9 +2255,19 @@ function ro(){let[e,t]=(0,l.useState)(`admin`),[n,r]=(0,l.useState)(``),[i,a]=(0
         <p><b>Attendance date:</b> ${fmtDate(r.attendance_date)}<br><b>Reason:</b> ${esc(r.reason||"—")}<br><b>Requested change:</b> ${esc(JSON.stringify(r.requested_values||{}))}</p>
         <form data-dash-correction="${esc(r.id)}"><textarea name="admin_comment" placeholder="Admin comment (optional)"></textarea><div class="bv-admin-actions"><button class="approve" name="decision" value="approved">✓ Approve</button><button class="reject" name="decision" value="rejected">✕ Reject</button></div></form>
       </article>`).join("");
-      list.innerHTML=leaveHtml+correctionHtml||`<div class="bvfc-empty">No pending leave or attendance correction requests. You're all caught up!</div>`;
-    }catch(err){list.innerHTML=`<div class="bvfc-alert error">${esc(err.message||"Unable to load requests.")}</div>`;}
-    finally{adminDashboardLoading=false;}
+      const requestErrors=[
+        leaveResult.error?`Leave requests: ${esc(leaveResult.error.message||"Unable to load")}`:"",
+        correctionResult.error?`Attendance corrections: ${esc(correctionResult.error.message||"Unable to load")}`:""
+      ].filter(Boolean);
+      list.innerHTML=requestErrors.length
+        ?`<div class="bvfc-alert error">${requestErrors.join("<br>")}</div>${leaveHtml}${correctionHtml}`
+        :(leaveHtml+correctionHtml||`<div class="bvfc-empty">No pending leave or attendance correction requests.</div>`);
+    }catch(err){
+      list.innerHTML=`<div class="bvfc-alert error">${esc(err.message||"Unable to load dashboard.")}</div>`;
+      salaryList.innerHTML=`<div class="bvfc-alert error">${esc(err.message||"Unable to load salary overview.")}</div>`;
+      adminDashboardHost.querySelector("[data-luggage-stored]").textContent="—";
+      adminDashboardHost.querySelector("[data-luggage-released]").textContent="—";
+    }finally{adminDashboardLoading=false;}
   }
   async function handleAdminDashboardDecision(e){
     const form=e.target.closest("form[data-dash-leave],form[data-dash-correction]");
