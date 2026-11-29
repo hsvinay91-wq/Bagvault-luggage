@@ -969,6 +969,89 @@ select option{color:#17283d;background:#fff}
   }
 </style>
 
+
+<style id="bv-luggage-popup-compact-straight-v3">
+  /* Keep luggage photos perfectly straight, including hover/focus states. */
+  .bv-customer-detail-popup .tag-photo,
+  .bv-customer-detail-popup .tag:hover .tag-photo,
+  .bv-customer-detail-popup .tag-photo:hover{
+    transform:none!important;rotate:0deg!important;
+  }
+  .bv-customer-detail-popup .tag{transform:none!important}
+  /* Put the detail popup above the app header and bottom navigation. */
+  .bv-customer-detail-backdrop{
+    z-index:2147483000!important;
+    align-items:flex-start!important;
+    justify-content:center!important;
+    padding:calc(env(safe-area-inset-top,0px) + 108px) 10px calc(env(safe-area-inset-bottom,0px) + 112px)!important;
+    overflow:hidden!important;
+  }
+  .bv-customer-detail-popup{
+    position:relative!important;
+    width:min(640px,100%)!important;
+    max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 230px)!important;
+    min-height:0!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain!important;
+    padding:10px!important;
+  }
+  .bv-customer-detail-head{
+    position:sticky!important;top:-10px!important;z-index:50!important;
+    margin:-10px -10px 10px!important;padding:10px 12px!important;
+    min-height:56px!important;
+    background:#102b47!important;
+  }
+  .bv-customer-detail-head>div{min-width:0!important;flex:1 1 auto!important}
+  .bv-customer-detail-close{
+    display:flex!important;visibility:visible!important;opacity:1!important;
+    position:relative!important;z-index:60!important;flex:0 0 38px!important;
+    width:38px!important;height:38px!important;min-width:38px!important;
+    align-items:center!important;justify-content:center!important;
+    margin:0!important;padding:0!important;
+  }
+  .bv-customer-detail-popup .tag-top{padding:12px 14px!important;min-height:72px!important}
+  .bv-customer-detail-popup .tag-code{font-size:25px!important}
+  .bv-customer-detail-popup .tag-perf{margin:0 14px!important}
+  .bv-customer-detail-popup .tag-body{gap:9px!important;padding:10px 12px 14px!important}
+  .bv-customer-detail-popup .tag-who{gap:9px!important}
+  .bv-customer-detail-popup .tag-photo{
+    width:100%!important;height:auto!important;max-height:260px!important;
+    aspect-ratio:16/9!important;object-fit:contain!important;
+    border-radius:10px!important;
+  }
+  .bv-customer-detail-popup .bv-customer-info{
+    padding:8px 11px!important;border-radius:11px!important;
+    min-height:0!important;
+  }
+  .bv-customer-detail-popup .bv-customer-info dt{font-size:11px!important;margin-bottom:2px!important}
+  .bv-customer-detail-popup .bv-customer-info dd{font-size:14px!important;line-height:1.25!important}
+  .bv-customer-detail-popup .tag-meta{gap:8px 12px!important}
+  .bv-customer-detail-popup .tag-meta dt{font-size:11px!important}
+  .bv-customer-detail-popup .tag-meta dd{font-size:13px!important}
+  .bv-customer-detail-popup .btn{min-height:42px!important;padding:9px 12px!important}
+  @media(max-width:600px){
+    .bv-customer-detail-backdrop{
+      padding:calc(env(safe-area-inset-top,0px) + 112px) 9px calc(env(safe-area-inset-bottom,0px) + 112px)!important;
+    }
+    .bv-customer-detail-popup{
+      width:100%!important;max-width:100%!important;
+      max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 224px)!important;
+      border-radius:16px!important;
+    }
+    .bv-customer-detail-head{min-height:54px!important}
+    .bv-customer-detail-head h2{font-size:15px!important}
+    .bv-customer-detail-head p{font-size:10px!important}
+    .bv-customer-detail-popup .tag-top{padding:10px 12px!important;min-height:64px!important}
+    .bv-customer-detail-popup .tag-code{font-size:23px!important}
+    .bv-customer-detail-popup .tag-body{gap:8px!important;padding:9px 10px 12px!important}
+    .bv-customer-detail-popup .tag-photo{max-height:220px!important;aspect-ratio:16/9!important}
+    .bv-customer-detail-popup .bv-customer-info{padding:7px 10px!important}
+    .bv-customer-detail-popup .bv-customer-info dd{font-size:13px!important}
+    .bv-customer-detail-popup .tag-meta{gap:7px 10px!important}
+    .bv-customer-detail-popup .tag-meta dd{font-size:12px!important}
+  }
+</style>
+
 </head>
 <body>
 <div id="root"></div>
