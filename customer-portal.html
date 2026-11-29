@@ -120,7 +120,52 @@ function login(error,pin){clearInterval(tm);clearInterval(pt);
  var pinBox=pin?'<div class="pinbox"><small>Your one-time login PIN</small><strong>'+esc(pin)+'</strong><small>Valid for 5 minutes</small></div>':'<div class="note">Generating your secure one-time PIN…</div>';
  app.innerHTML='<div class="card rise"><div class="hello">BagVault customer portal</div><div class="title">Track your bags</div><p class="sub">Enter the mobile number you gave at drop-off. Your PIN is created when you scan the QR.</p>'+pinBox+'<form id="bv-login" novalidate><label for="bv-mobile">Registered mobile number</label><input id="bv-mobile" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="10-digit mobile number" required><label for="bv-pin">4-digit PIN</label><input id="bv-pin" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="4" pattern="[0-9]{4}" placeholder="••••" required><button class="btn" id="bv-submit" type="submit" '+(!pin?'disabled':'')+'>View my luggage</button><p class="err" id="bv-error" role="alert">'+(error?esc(error):'')+'</p></form><div class="note">The PIN expires in 5 minutes and stops working after you sign in.</div></div>';
  if(pin)document.getElementById("bv-pin").value=pin;
- document.getElementById("bv-login").addEventListener("submit",async function(e){e.preventDefault();var btn=document.getElementById("bv-submit"),err=document.getElementById("bv-error"),m=document.getElementById("bv-mobile").value.replace(/\D/g,""),p=document.getElementById("bv-pin").value;btn.disabled=true;btn.textContent="Verifying…";err.textContent="";try{var d=await api({action:"login",token:qrToken,mobile:m,pin:p});ls(S,d.session);history.replaceState(null,"",location.pathname);apply(d);pt=setInterval(poll,5000)}catch(x){err.textContent=x.message;btn.disabled=false;btn.textContent="View my luggage"}});
+ document.getElementById("bv-login").addEventListener("submit",async function(e){
+  e.preventDefault();
+  var btn=document.getElementById("bv-submit"),
+      err=document.getElementById("bv-error"),
+      m=document.getElementById("bv-mobile").value.replace(/\D/g,""),
+      p=document.getElementById("bv-pin").value,
+      waWindow=null;
+
+  err.textContent="";
+  if(!/^[6-9]\d{9}$/.test(m)){err.textContent="Enter your valid 10-digit Indian mobile number.";return;}
+  if(!/^\d{4}$/.test(p)){err.textContent="Enter the 4-digit PIN.";return;}
+
+  /*
+    Open a temporary tab synchronously inside the customer's tap gesture.
+    It is redirected to WhatsApp only after the server verifies the login,
+    avoiding popup blockers and preventing an invalid PIN from sharing a link.
+  */
+  try{waWindow=window.open("about:blank","_blank");}catch(openErr){}
+  btn.disabled=true;
+  btn.textContent="Verifying…";
+
+  try{
+    var d=await api({action:"login",token:qrToken,mobile:m,pin:p});
+    ls(S,d.session);
+
+    var trackingUrl=location.origin+location.pathname+"?k="+encodeURIComponent(qrToken);
+    var message="My BAGVAULT luggage tracking link:\n"+trackingUrl;
+    var waNumber="91"+m;
+    var waUrl="https://wa.me/"+waNumber+"?text="+encodeURIComponent(message);
+
+    if(waWindow && !waWindow.closed){
+      waWindow.location.href=waUrl;
+    }else{
+      err.textContent="Login successful. WhatsApp did not open automatically. Use this tracking link: "+trackingUrl;
+    }
+
+    history.replaceState(null,"",location.pathname);
+    apply(d);
+    pt=setInterval(poll,5000);
+  }catch(x){
+    if(waWindow && !waWindow.closed)waWindow.close();
+    err.textContent=x.message;
+    btn.disabled=false;
+    btn.textContent="View my luggage";
+  }
+});
 }
 async function prepare(){try{var d=await api({action:"prepare",token:qrToken});pinExpires=d.expires_at;login("",d.pin)}catch(e){center("⚠️","Can't open the portal",e.message)}}
 function mask(m){m=String(m||"");return m.length>5?m.slice(0,2)+"••••"+m.slice(-4):m}function pad(n){return String(n).padStart(2,"0")}function hms(ms){ms=Math.max(0,Math.floor(ms/1000));return pad(Math.floor(ms/3600))+":"+pad(Math.floor(ms%3600/60))+":"+pad(ms%60)}
