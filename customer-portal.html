@@ -152,7 +152,7 @@ function login(error,pin){clearInterval(tm);clearInterval(pt);
 
     // Permanent random tracking URL. Created once by the backend.
     var trackingUrl=location.origin+"/t/"+encodeURIComponent(d.tracking_token);
-    var message="My BAGVAULT luggage tracking link:\\n"+trackingUrl;
+    var message="My BAGVAULT luggage tracking link:\n\n"+trackingUrl;
     var waNumber="91"+m;
     var waUrl="https://wa.me/"+waNumber+"?text="+encodeURIComponent(message);
 
