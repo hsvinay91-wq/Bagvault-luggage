@@ -3325,7 +3325,7 @@ html,body{
    active=false;if(page)page.style.display='none';const content=document.querySelector('.shell .content');if(content)content.style.display=content.dataset.bvOriginalDisplay||'';
    document.querySelectorAll('.sidebar .nav-item').forEach(b=>b.classList.remove('active'));
  }
- document.addEventListener('click',e=>{if(active&&e.target.closest('.sidebar .nav-item')&&!e.target.closest('[data-bv-business-nav]'))restore()});
+ document.addEventListener('click',e=>{if(!active)return;const target=e.target;if(target.closest('.sidebar .nav-item:not([data-bv-business-nav]), .admin-mobile-nav .admin-mobile-nav-item, .bottom-nav button:not([data-bv-business-nav])'))restore()});
  const obs=new MutationObserver(ensureNav);obs.observe(document.body,{childList:true,subtree:true});ensureNav();
 })();
 </script>
