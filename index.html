@@ -1282,7 +1282,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 }
 return z.jsxs("section",{className:"card salary-card",style:{display:"grid",gap:12,padding:"clamp(14px,2.5vw,22px)"},children:[
   z.jsxs("div",{className:"card-head",style:{marginBottom:2},children:[
-   z.jsxs("div",{children:[z.jsx("h2",{children:"Employee Salary"}),z.jsx("p",{children:"Set one fixed monthly salary. No Basic, HRA, allowances or corporate salary components."})]}),
+   z.jsxs("div",{children:[z.jsx("h2",{children:"Salary"}),z.jsx("p",{children:"Set one fixed monthly salary. No Basic, HRA, allowances or corporate salary components."})]}),
    loading&&z.jsx("span",{className:"badge",children:"Loading..."})
   ]}),
   error&&z.jsx("div",{className:"alert alert-error",children:error}),
@@ -1399,7 +1399,7 @@ function ro(){let[e,t]=(0,l.useState)(`admin`),[n,r]=(0,l.useState)(``),[i,a]=(0
 ]}),c===`credentials`&&(0,z.jsxs)(`div`,{style:{display:`grid`,gap:14},children:[
  employeeManageView===`manage`&&(0,z.jsxs)(`section`,{className:`card`,children:[
   (0,z.jsxs)(`div`,{className:`card-head`,style:{alignItems:`center`,flexWrap:`wrap`},children:[
-   (0,z.jsxs)(`div`,{children:[(0,z.jsx)(`h2`,{children:`Staff Directory`}),(0,z.jsx)(`p`,{children:`Manage staff profiles, shift timings and account access.`})]}),
+   (0,z.jsxs)(`div`,{children:[(0,z.jsx)(`h2`,{children:`Employees`}),(0,z.jsx)(`p`,{children:`Manage staff profiles, shift timings and account access.`})]}),
    (0,z.jsxs)(`div`,{style:{display:`flex`,gap:8,flexWrap:`wrap`},children:[
     (0,z.jsx)(`button`,{type:`button`,className:`btn btn-primary btn-sm`,onClick:()=>{let e=C.find(e=>e.id===w);if(e){he(e.mobile_number||``);_e(``)}le(``),de(``),setEmployeeManageView(`login`)},children:`Reset Employee Credentials`}),
     (0,z.jsx)(`button`,{type:`button`,className:`btn btn-primary btn-sm`,onClick:()=>{Fe(!0),setEmployeeManageView(`new`),Ne(``),O(``),je(``),ye(``),xe(``),Ce(`09:00`),Te(`20:00`),E(``),De(``)},children:[(0,z.jsx)(B,{name:`plus`}),` Add New Employee`]})
@@ -3788,6 +3788,21 @@ html,body,#root{min-height:100%;width:100%;max-width:100%;overflow-x:hidden}
   .shell .bv-business-page h2{font-size:18px!important}
   .shell .bv-business-page .bv-biz-head{flex-direction:column;align-items:stretch!important;gap:12px}
   .shell .bv-business-page .bv-biz-filter{width:100%}
+
+  /* Admin bottom bar: 5 equal columns so every tab fits and none is cut off */
+  .shell .admin-mobile-nav.bottom-nav{
+    grid-template-columns:repeat(var(--cols,5),minmax(0,1fr))!important;
+    grid-auto-flow:column!important;grid-template-rows:1fr!important;
+    left:8px!important;right:8px!important;
+    overflow:hidden!important;gap:3px!important;padding:5px!important;
+  }
+  .shell .admin-mobile-nav .admin-mobile-nav-item{
+    min-width:0!important;width:100%!important;height:56px!important;min-height:56px!important;
+    padding:4px 1px!important;border-radius:12px!important;transform:none!important;
+    white-space:nowrap!important;overflow:hidden!important;
+    font-size:clamp(9px,2.6vw,10.5px)!important;font-weight:700!important;line-height:1.1!important;
+  }
+  .shell .admin-mobile-nav .admin-mobile-nav-item .icon{width:20px!important;height:20px!important;flex:0 0 20px!important}
 }
 @media (max-width:360px){
   .shell .bv-business-page .bv-biz-tiles,.shell .bv-business-page .bv-biz-costs{grid-template-columns:minmax(0,1fr)!important}
