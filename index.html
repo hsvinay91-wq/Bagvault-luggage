@@ -3270,8 +3270,9 @@ html,body{
 .bv-biz-status{display:inline-block;border-radius:99px;padding:4px 8px;font-size:10px;background:#153e35;color:#7ce5b4}
 .bv-biz-demo{font-size:10px;color:#f3d18a;background:#3c2f1b;border:1px solid #71542a;padding:6px 9px;border-radius:99px}
 @media(max-width:900px){.bv-biz-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.bv-biz-grid{grid-template-columns:1fr}.bv-biz-expenses{grid-template-columns:repeat(2,minmax(0,1fr))}.bv-business-page{padding:12px 10px 100px}}
-@media(max-width:380px){.bv-biz-card{padding:12px}}
+@media(max-width:380px){.bv-biz-card{padding:12px!important}}
 </style>
+
 <script id="bagvault-business-overview-nav">
 (function(){
  const money=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(Number(n)||0);
@@ -3337,8 +3338,6 @@ html,body{
  const obs=new MutationObserver(()=>{ensureNav();syncNativeNavigation()});
  obs.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
  setTimeout(syncNativeNavigation,0);
-})();
-</script>tionObserver(ensureNav);obs.observe(document.body,{childList:true,subtree:true});ensureNav();
 })();
 </script>
 <style id="bagvault-premium-mobile-fix">
