@@ -3325,7 +3325,16 @@ html,body{
    active=false;if(page)page.style.display='none';const content=document.querySelector('.shell .content');if(content)content.style.display=content.dataset.bvOriginalDisplay||'';
    document.querySelectorAll('.sidebar .nav-item').forEach(b=>b.classList.remove('active'));
  }
- document.addEventListener('click',e=>{if(!active)return;const target=e.target;if(target.closest('.sidebar .nav-item:not([data-bv-business-nav]), .admin-mobile-nav .admin-mobile-nav-item, .bottom-nav button:not([data-bv-business-nav])'))restore()});
+ function isOtherNav(target){
+   if(!target||!target.closest)return false;
+   return !!target.closest('.sidebar .nav-item:not([data-bv-business-nav]), .admin-mobile-nav .admin-mobile-nav-item, .bottom-nav button:not([data-bv-business-nav]), [data-page], [data-view], [data-route]');
+ }
+ // Capture before proxy-navigation handlers run, so the overview layer is
+ // removed before the app's regular nav handler switches the underlying view.
+ ['pointerdown','click'].forEach(type=>document.addEventListener(type,e=>{
+   if(!active||!isOtherNav(e.target))return;
+   restore();
+ },true));
  const obs=new MutationObserver(ensureNav);obs.observe(document.body,{childList:true,subtree:true});ensureNav();
 })();
 </script>
