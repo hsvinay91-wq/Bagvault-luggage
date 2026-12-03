@@ -3322,8 +3322,16 @@ html,body{
    page.querySelector('#bv-biz-recalc')?.addEventListener('click',()=>{page.innerHTML=render();bindInputs()});
  }
  function restore(){
-   active=false;if(page)page.style.display='none';const content=document.querySelector('.shell .content');if(content)content.style.display=content.dataset.bvOriginalDisplay||'';
-   document.querySelectorAll('.sidebar .nav-item').forEach(b=>b.classList.remove('active'));
+   active=false;
+   if(page)page.style.display='none';
+   const content=document.querySelector('.shell>.content');
+   if(content){
+     content.style.display=content.dataset.bvOriginalDisplay||'';
+     // The final mobile CSS hides the original React content while this marker exists.
+     // Remove it on exit or native pages remain hidden even after display is restored.
+     delete content.dataset.bvOriginalDisplay;
+   }
+   // React owns native active-nav styling; don't clear its state classes here.
  }
  function isOtherNav(target){
    if(!target||!target.closest)return false;
