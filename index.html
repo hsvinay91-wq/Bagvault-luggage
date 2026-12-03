@@ -3425,3 +3425,31 @@ html,body,#root{min-height:100%;width:100%;max-width:100%;overflow-x:hidden}
   .bv-business-page{padding-bottom:24px!important;}
 }
 </style>
+
+<style id="bagvault-business-overlap-hard-fix">
+/* Final containment fix: Business Overview is a single opaque mobile screen,
+   not a transparent layer over the active React page. */
+@media(max-width:960px){
+  .shell>.bv-business-content{
+    position:fixed!important;
+    inset:calc(78px + env(safe-area-inset-top,0px)) 0 calc(68px + env(safe-area-inset-bottom,0px)) 0!important;
+    width:100vw!important;height:auto!important;max-height:none!important;
+    overflow-y:auto!important;overflow-x:hidden!important;
+    background:#081a31!important;
+    background-image:linear-gradient(160deg,#081a31 0%,#0b2542 55%,#102e4d 100%)!important;
+    z-index:150!important;
+    padding:0!important;
+    -webkit-overflow-scrolling:touch!important;
+  }
+  .shell>.bv-business-content .bv-business-page{
+    background:transparent!important;
+    min-height:100%!important;
+    padding:14px 12px 24px!important;
+  }
+  .shell>.content[ data-bv-original-display ]{visibility:hidden!important;}
+  .bv-business-page .bv-biz-head{position:relative!important;z-index:1!important;}
+  .bv-business-page .bv-biz-card{background:linear-gradient(145deg,#102a48,#0b2038)!important;border:1px solid rgba(169,197,225,.16)!important;}
+  .bv-business-page .bv-biz-expense input,
+  .bv-business-page .bv-biz-month{background:#07182b!important;color:#f4f7fb!important;border:1px solid #35516d!important;border-radius:10px!important;}
+}
+</style>
