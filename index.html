@@ -3376,3 +3376,52 @@ html,body,#root{min-height:100%;width:100%;max-width:100%;overflow-x:hidden}
  .bv-biz-kpi-value{font-size:23px!important}
 }
 </style>
+
+<style id="bagvault-business-mobile-layout-v2">
+/* Fix the actual mobile viewport/scroll layer for the injected Business Overview. */
+.bv-business-content{box-sizing:border-box;min-width:0!important;}
+.bv-business-page,.bv-business-page *{box-sizing:border-box;}
+@media(max-width:960px){
+  .shell{position:relative!important;overflow:hidden!important;}
+  .shell>.bv-business-content{
+    position:absolute!important;
+    left:0!important;right:0!important;
+    top:calc(76px + env(safe-area-inset-top,0px))!important;
+    bottom:0!important;
+    width:100%!important;height:auto!important;
+    min-height:0!important;max-height:none!important;
+    display:block!important;
+    overflow-x:hidden!important;overflow-y:auto!important;
+    -webkit-overflow-scrolling:touch!important;
+    overscroll-behavior-y:contain!important;
+    touch-action:pan-y!important;
+    padding:0!important;
+    margin:0!important;
+    z-index:5!important;
+  }
+  .shell>.bv-business-content .bv-business-page{
+    width:100%!important;max-width:100%!important;
+    min-height:100%!important;height:auto!important;
+    margin:0!important;
+    padding:12px 12px calc(110px + env(safe-area-inset-bottom,0px))!important;
+    overflow:visible!important;
+  }
+  .mobile-top{z-index:200!important;}
+  .bottom-nav{z-index:210!important;}
+  .bv-business-page .bv-biz-kpis,
+  .bv-business-page .bv-biz-grid,
+  .bv-business-page .bv-biz-expenses{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    width:100%!important;
+  }
+  .bv-business-page .bv-biz-card{width:100%!important;max-width:100%!important;}
+  .bv-business-page .bv-biz-expense input,
+  .bv-business-page .bv-biz-month{width:100%!important;min-width:0!important;max-width:100%!important;}
+  .bv-business-page .bv-biz-table{width:100%!important;max-width:100%!important;overflow-x:auto!important;}
+}
+@media(min-width:961px){
+  .shell>.bv-business-content{min-width:0!important;overflow-y:auto!important;}
+  .bv-business-page{padding-bottom:24px!important;}
+}
+</style>
