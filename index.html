@@ -3153,6 +3153,8 @@ html,body{
 .salary-saved-inline span{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:rgba(34,197,94,.22);color:#86efac;font-size:12px;}
 /* The background animation is a global app layer, not a Dashboard-only decoration. */
 #bv-bg{position:fixed!important;inset:0 auto auto 0!important;width:100%!important;height:var(--bv-h,100dvh)!important;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:none!important;z-index:0!important;}
+#root{position:relative!important;z-index:1!important}
+.loading-screen{position:relative!important;z-index:2!important;min-height:100dvh!important;background:transparent!important}
 .shell,.content,.page{background:transparent!important;}
 @media(max-width:960px){
   .shell,.content,.page{background:transparent!important;}
@@ -3253,7 +3255,7 @@ html,body{
 .bv-biz-bar{width:44%;min-width:6px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#e9c16b,#bc842d)}
 .bv-biz-bar.exp{background:linear-gradient(180deg,#7ba8df,#38699d)}
 .bv-biz-bar-col small{font-size:10px;color:#91a8c2}
-.bv-biz-legend{display:flex;gap:15px;margin-top:13px;color:#9fb4cb;font-size:11px}
+.bv-biz-legend{display:flex;gap:15px;margin-top:13px;color:#9fb4cb;font-size:11px;flex-wrap:wrap}
 .bv-biz-legend i{display:inline-block;width:8px;height:8px;border-radius:3px;margin-right:5px}
 .bv-biz-breakdown{display:grid;gap:15px}
 .bv-biz-break-row{display:grid;grid-template-columns:1fr auto;gap:8px;font-size:12px;color:#c8d7e9}
@@ -3270,10 +3272,12 @@ html,body{
 .bv-biz-status{display:inline-block;border-radius:99px;padding:4px 8px;font-size:10px;background:#153e35;color:#7ce5b4}
 .bv-biz-demo{font-size:10px;color:#f3d18a;background:#3c2f1b;border:1px solid #71542a;padding:6px 9px;border-radius:99px}
 @media(max-width:900px){.bv-biz-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.bv-biz-grid{grid-template-columns:1fr}.bv-biz-expenses{grid-template-columns:repeat(2,minmax(0,1fr))}.bv-business-page{padding:12px 10px 100px}}
-@media(max-width:380px){.bv-biz-card{pa<script id="bagvault-business-overview-nav">
+@media(max-width:380px){.bv-biz-card{padding:12px!important}.bv-biz-kpis{grid-template-columns:1fr}.bv-biz-expenses{grid-template-columns:1fr}}
+</style>
+<script id="bagvault-business-overview-nav">
 (function(){
  const money=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(Number(n)||0);
- let page=null,active=false,month=new Date().toISOString().slice(0,7);
+ let page=null,active=false,month='2026-12';
  const months={
  '2026-06':{collection:16400,revenue:132000,salary:40000,rent:11000,electricity:3200,other:4200},
  '2026-07':{collection:17850,revenue:139000,salary:40000,rent:11000,electricity:3400,other:3900},
@@ -3284,61 +3288,32 @@ html,body{
  '2026-12':{collection:12600,revenue:96500,salary:42000,rent:12000,electricity:2100,other:2800}
  };
  const getData=()=>months[month]||(months[month]={collection:0,revenue:0,salary:42000,rent:12000,electricity:0,other:0});
- const labels=['Jun','Jul','Aug','Sep','Oct','Nov','Dec'],keys=['2026-06','2026-07','2026-08','2026-09','2026-10','2026-11','2026-12'];
+ const keys=Object.keys(months).sort(),labels=keys.map(k=>new Date(k+'-01T12:00:00').toLocaleDateString('en-IN',{month:'short'}));
  function render(){
    const d=getData(),expense=d.salary+d.rent+d.electricity+d.other,profit=d.revenue-expense,margin=d.revenue?profit/d.revenue*100:0,expenseRatio=d.revenue?expense/d.revenue*100:0;
-   const chartMax=Math.max(...keys.map(k=>months[k].revenue),...keys.map(k=>months[k].revenue-(months[k].salary+months[k].rent+months[k].electricity+months[k].other)),1);
-   return `<div class="bv-business-page">
-    <div class="bv-biz-head"><div><h1>Business Overview</h1><p>Understand collections, operating costs and monthly business performance.</p></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="bv-biz-demo">Sample data · Demo only</span><input class="bv-biz-month" id="bv-biz-month" type="month" value="${month}" aria-label="Select month"></div></div>
-    <div class="bv-biz-kpis">
-      <article class="bv-biz-card"><div class="bv-biz-kpi-label">↗ Collected · Last 24 hrs</div><div class="bv-biz-kpi-value">${money(d.collection)}</div><div class="bv-biz-kpi-note">Sample rolling 24-hour collection</div></article>
-      <article class="bv-biz-card"><div class="bv-biz-kpi-label">▣ Monthly Revenue</div><div class="bv-biz-kpi-value">${money(d.revenue)}</div><div class="bv-biz-kpi-note">Total business revenue · ${month}</div></article>
-      <article class="bv-biz-card"><div class="bv-biz-kpi-label">↘ Total Expenses</div><div class="bv-biz-kpi-value">${money(expense)}</div><div class="bv-biz-kpi-note">Salary, rent, electricity & other</div></article>
-      <article class="bv-biz-card"><div class="bv-biz-kpi-label">✦ Net Profit / Loss</div><div class="bv-biz-kpi-value ${profit>=0?'bv-biz-positive':'bv-biz-negative'}">${money(profit)}</div><div class="bv-biz-kpi-note">${profit>=0?'Profit for selected month':'Loss for selected month'} · ${month}</div></article>
-    </div>
-    <div class="bv-biz-grid">
-      <section class="bv-biz-card"><h2>Monthly Revenue vs Profit</h2><p class="bv-biz-desc">Column chart · sample data · values in INR</p><div class="bv-biz-bars">
-      ${keys.map((k,i)=>{const m=months[k],ex=m.salary+m.rent+m.electricity+m.other,p=m.revenue-ex;return `<div class="bv-biz-bar-col ${k===month?'selected':''}"><div class="bv-biz-bar-stack"><div class="bv-biz-bar" title="Revenue ${money(m.revenue)}" style="height:${Math.max(4,m.revenue/chartMax*100)}%"></div><div class="bv-biz-bar exp" title="Profit ${money(p)}" style="height:${Math.max(4,Math.max(0,p)/chartMax*100)}%"></div></div><small>${labels[i]}</small></div>`}).join('')}
-      </div><div class="bv-biz-legend"><span><i style="background:#d4a24e"></i>Monthly Revenue</span><span><i style="background:#6395cc"></i>Net Profit</span></div></section>
-      <section class="bv-biz-card"><h2>Expense Breakdown</h2><p class="bv-biz-desc">Selected month · ${month}</p><div class="bv-biz-breakdown">
-      ${[['Employee Salaries',d.salary],['Room Rent',d.rent],['Electricity Bill',d.electricity],['Other Expenses',d.other]].map(([name,val])=>`<div class="bv-biz-break-row"><span>${name}</span><strong>${money(val)}</strong><div class="bv-biz-break-track"><span style="width:${Math.max(4,expense?val/expense*100:0)}%"></span></div></div>`).join('')}
-      </div></section>
-    </div>
-    <section class="bv-biz-card" style="margin-bottom:16px"><h2>Monthly Operating Expenses</h2><p class="bv-biz-desc">Select a month and edit sample expenses. Profit updates from revenue minus all costs.</p><div class="bv-biz-expenses">
-      ${[['Employee salaries','salary'],['Room rent','rent'],['Electricity bill','electricity'],['Other expenses','other']].map(([label,key])=>`<div class="bv-biz-expense"><label>${label}</label><input type="number" min="0" step="0.01" data-bv-expense="${key}" value="${d[key]}"><small>₹ INR · ${month}</small></div>`).join('')}
-    </div><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px"><span style="color:#91aac4;font-size:12px">Profit = Revenue − Salaries − Rent − Electricity − Other Expenses</span><button class="btn btn-primary" id="bv-biz-recalc" type="button">Update Summary</button></div></section>
-    <section class="bv-biz-card"><h2>Selected Month Business Summary</h2><p class="bv-biz-desc">Monthly financial snapshot · ${month}</p><table class="bv-biz-table"><thead><tr><th>Particular</th><th>Amount</th><th>Status</th></tr></thead><tbody>
-    <tr><td>Monthly Revenue</td><td>${money(d.revenue)}</td><td><span class="bv-biz-status">Sample</span></td></tr><tr><td>Employee Salaries</td><td>${money(d.salary)}</td><td><span class="bv-biz-status">Sample</span></td></tr><tr><td>Room Rent</td><td>${money(d.rent)}</td><td><span class="bv-biz-status">Sample</span></td></tr><tr><td>Electricity Bill</td><td>${money(d.electricity)}</td><td><span class="bv-biz-status">Sample</span></td></tr><tr><td>Other Expenses</td><td>${money(d.other)}</td><td><span class="bv-biz-status">Sample</span></td></tr><tr><td><strong>Total Expenses</strong></td><td><strong>${money(expense)}</strong></td><td><span class="bv-biz-status">Calculated</span></td></tr><tr><td><strong>Net Profit / Loss</strong></td><td><strong class="${profit>=0?'bv-biz-positive':'bv-biz-negative'}">${money(profit)}</strong></td><td><span class="bv-biz-status">Calculated</span></td></tr><tr><td>Profit Margin</td><td>${margin.toFixed(1)}%</td><td><span class="bv-biz-status">Calculated</span></td></tr><tr><td>Expense Ratio</td><td>${expenseRatio.toFixed(1)}%</td><td><span class="bv-biz-status">Calculated</span></td></tr></tbody></table></section>
-   </div>`;
+   const chartMax=Math.max(...keys.map(k=>months[k].revenue),1);
+   return `<div class="bv-business-page"><div class="bv-biz-head"><div><h1>Business Overview</h1><p>Understand collections, operating costs and monthly business performance.</p></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="bv-biz-demo">Sample data · Demo only</span><input class="bv-biz-month" id="bv-biz-month" type="month" value="${month}" aria-label="Select month"></div></div>
+    <div class="bv-biz-kpis"><article class="bv-biz-card"><div class="bv-biz-kpi-label">↗ Collected · Last 24 hrs</div><div class="bv-biz-kpi-value">${money(d.collection)}</div><div class="bv-biz-kpi-note">Sample rolling 24-hour collection</div></article><article class="bv-biz-card"><div class="bv-biz-kpi-label">▣ Monthly Revenue</div><div class="bv-biz-kpi-value">${money(d.revenue)}</div><div class="bv-biz-kpi-note">Total business revenue · ${month}</div></article><article class="bv-biz-card"><div class="bv-biz-kpi-label">↘ Total Expenses</div><div class="bv-biz-kpi-value">${money(expense)}</div><div class="bv-biz-kpi-note">Salary, rent, electricity & other</div></article><article class="bv-biz-card"><div class="bv-biz-kpi-label">✦ Net Profit / Loss</div><div class="bv-biz-kpi-value ${profit>=0?'bv-biz-positive':'bv-biz-negative'}">${money(profit)}</div><div class="bv-biz-kpi-note">${profit>=0?'Profit for selected month':'Loss for selected month'} · ${month}</div></article></div>
+    <div class="bv-biz-grid"><section class="bv-biz-card"><h2>Monthly Revenue vs Profit</h2><p class="bv-biz-desc">Column chart · sample data · values in INR</p><div class="bv-biz-bars">${keys.map((k,i)=>{const m=months[k],ex=m.salary+m.rent+m.electricity+m.other,p=m.revenue-ex;return `<div class="bv-biz-bar-col ${k===month?'selected':''}"><div class="bv-biz-bar-stack"><div class="bv-biz-bar" title="Revenue ${money(m.revenue)}" style="height:${Math.max(4,m.revenue/chartMax*100)}%"></div><div class="bv-biz-bar exp" title="Profit ${money(p)}" style="height:${Math.max(4,Math.max(0,p)/chartMax*100)}%"></div></div><small>${labels[i]}</small></div>`}).join('')}</div><div class="bv-biz-legend"><span><i style="background:#d4a24e"></i>Monthly Revenue</span><span><i style="background:#6395cc"></i>Net Profit</span></div></section><section class="bv-biz-card"><h2>Expense Breakdown</h2><p class="bv-biz-desc">Selected month · ${month}</p><div class="bv-biz-breakdown">${[['Employee Salaries',d.salary],['Room Rent',d.rent],['Electricity Bill',d.electricity],['Other Expenses',d.other]].map(([name,val])=>`<div class="bv-biz-break-row"><span>${name}</span><strong>${money(val)}</strong><div class="bv-biz-break-track"><span style="width:${Math.max(4,expense?val/expense*100:0)}%"></span></div></div>`).join('')}</div></section></div>
+    <section class="bv-biz-card" style="margin-bottom:16px"><h2>Monthly Operating Expenses</h2><p class="bv-biz-desc">Select a month and edit sample expenses. Profit updates from revenue minus all costs.</p><div class="bv-biz-expenses">${[['Employee salaries','salary'],['Room rent','rent'],['Electricity bill','electricity'],['Other expenses','other']].map(([label,key])=>`<div class="bv-biz-expense"><label>${label}</label><input type="number" min="0" step="0.01" data-bv-expense="${key}" value="${d[key]}"><small>₹ INR · ${month}</small></div>`).join('')}</div><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px"><span style="color:#91aac4;font-size:12px">Profit = Revenue − Salaries − Rent − Electricity − Other Expenses</span><button class="btn btn-primary" id="bv-biz-recalc" type="button">Update Summary</button></div></section>
+    <section class="bv-biz-card"><h2>Selected Month Business Summary</h2><p class="bv-biz-desc">Monthly financial snapshot · ${month}</p><table class="bv-biz-table"><thead><tr><th>Particular</th><th>Amount</th><th>Status</th></tr></thead><tbody><tr><td>Monthly Revenue</td><td>${money(d.revenue)}</td><td>Sample</td></tr><tr><td>Employee Salaries</td><td>${money(d.salary)}</td><td>Sample</td></tr><tr><td>Room Rent</td><td>${money(d.rent)}</td><td>Sample</td></tr><tr><td>Electricity Bill</td><td>${money(d.electricity)}</td><td>Sample</td></tr><tr><td>Other Expenses</td><td>${money(d.other)}</td><td>Sample</td></tr><tr><td><strong>Total Expenses</strong></td><td><strong>${money(expense)}</strong></td><td>Calculated</td></tr><tr><td><strong>Net Profit / Loss</strong></td><td><strong class="${profit>=0?'bv-biz-positive':'bv-biz-negative'}">${money(profit)}</strong></td><td>Calculated</td></tr><tr><td>Profit Margin</td><td>${margin.toFixed(1)}%</td><td>Calculated</td></tr><tr><td>Expense Ratio</td><td>${expenseRatio.toFixed(1)}%</td><td>Calculated</td></tr></tbody></table></section></div>`;
  }
  function open(){
-   active=true;const shell=document.querySelector('.shell'),content=shell&&shell.querySelector('.content');if(!content)return;
-   content.dataset.bvOriginalDisplay=content.style.display;content.style.display='none';
-   if(!page){page=document.createElement('div');page.className='content bv-business-content';page.innerHTML=render();shell.appendChild(page)}
-   else {page.style.display='';page.innerHTML=render()}
-   document.querySelectorAll('.sidebar .nav-item').forEach(b=>b.classList.toggle('active',!!b.dataset.bvBusinessNav));
-   page.querySelector('#bv-biz-month').addEventListener('change',e=>{month=e.target.value||month;page.innerHTML=render();bindInputs()});
-   bindInputs();
+   const shell=document.querySelector('.shell');if(!shell)return;
+   const nativeContent=shell.querySelector(':scope > .content');
+   if(nativeContent){nativeContent.dataset.bvOriginalDisplay=nativeContent.style.display;nativeContent.style.display='none';}
+   if(!page){page=document.createElement('main');page.className='content bv-business-content';shell.appendChild(page)}
+   page.style.display='block';page.innerHTML=render();active=true;bindInputs();
  }
  function bindInputs(){
-   page.querySelectorAll('[data-bv-expense]').forEach(input=>input.addEventListener('change',()=>{getData()[input.dataset.bvExpense]=Math.max(0,Number(input.value)||0)}));
+   page.querySelector('#bv-biz-month')?.addEventListener('change',e=>{month=e.target.value||month;page.innerHTML=render();bindInputs()});
+   page.querySelectorAll('[data-bv-expense]').forEach(input=>input.addEventListener('input',()=>{getData()[input.dataset.bvExpense]=Math.max(0,Number(input.value)||0)}));
    page.querySelector('#bv-biz-recalc')?.addEventListener('click',()=>{page.innerHTML=render();bindInputs()});
  }
- function restore(){
-   active=false;if(page)page.style.display='none';
-   const content=document.querySelector('.shell>.content');
-   if(content){content.style.display=content.dataset.bvOriginalDisplay||'';delete content.dataset.bvOriginalDisplay;}
- }
- function syncNativeNavigation(){
-   const activeDesktop=[...document.querySelectorAll('.sidebar .nav-item.active')].some(b=>b.textContent.trim().includes('Business Overview'));
-   const activeMobile=[...document.querySelectorAll('.admin-mobile-nav .admin-mobile-nav-item.on, .bottom-nav button.on')].some(b=>b.textContent.trim().includes('Business Overview'));
-   if(activeDesktop||activeMobile){if(!active)open();}else if(active)restore();
- }
- const obs=new MutationObserver(()=>{ensureNav();syncNativeNavigation()});
- obs.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
- setTimeout(syncNativeNavigation,0);
-})();
-</script>tionObserver(ensureNav);obs.observe(document.body,{childList:true,subtree:true});ensureNav();
+ function restore(){active=false;if(page)page.style.display='none';const shell=document.querySelector('.shell'),nativeContent=shell&&shell.querySelector(':scope > .content');if(nativeContent){nativeContent.style.display=nativeContent.dataset.bvOriginalDisplay||'';delete nativeContent.dataset.bvOriginalDisplay}}
+ function sync(){const nav=[...document.querySelectorAll('.sidebar .nav-item,.admin-mobile-nav .admin-mobile-nav-item,.bottom-nav button')];const selected=nav.some(b=>b.classList.contains('active')||b.classList.contains('on')||b.getAttribute('aria-current')==='page' ? /Business Overview/i.test(b.textContent.trim()):false);if(selected){if(!active)open()}else if(active)restore()}
+ function boot(){sync();const observer=new MutationObserver(sync);observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style','aria-current']});setInterval(()=>{if(document.querySelector('.shell'))sync()},700)}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })();
 </script>
 <style id="bagvault-premium-mobile-fix">
