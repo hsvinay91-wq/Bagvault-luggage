@@ -3274,31 +3274,41 @@ html,body{
 (function(){
  const money=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(Number(n)||0);
  let page=null,active=false,month=new Date().toISOString().slice(0,7);
- const demo={collection:18450,salary:42000,rent:12000,electricity:3500,other:4500,monthlyRevenue:148000};
- function ensureNav(){}
+ const months={
+ '2026-06':{collection:16400,revenue:132000,salary:40000,rent:11000,electricity:3200,other:4200},
+ '2026-07':{collection:17850,revenue:139000,salary:40000,rent:11000,electricity:3400,other:3900},
+ '2026-08':{collection:19200,revenue:151000,salary:42000,rent:12000,electricity:3600,other:4700},
+ '2026-09':{collection:17100,revenue:145000,salary:42000,rent:12000,electricity:3300,other:4300},
+ '2026-10':{collection:20150,revenue:158000,salary:42000,rent:12000,electricity:3800,other:5000},
+ '2026-11':{collection:18450,revenue:148000,salary:42000,rent:12000,electricity:3500,other:4500},
+ '2026-12':{collection:12600,revenue:96500,salary:42000,rent:12000,electricity:2100,other:2800}
+ };
+ const getData=()=>months[month]||(months[month]={collection:0,revenue:0,salary:42000,rent:12000,electricity:0,other:0});
+ const labels=['Jun','Jul','Aug','Sep','Oct','Nov','Dec'],keys=['2026-06','2026-07','2026-08','2026-09','2026-10','2026-11','2026-12'];
  function render(){
-   const expense=demo.salary+demo.rent+demo.electricity+demo.other,profit=demo.monthlyRevenue-expense;
+   const d=getData(),expense=d.salary+d.rent+d.electricity+d.other,profit=d.revenue-expense,margin=d.revenue?profit/d.revenue*100:0,expenseRatio=d.revenue?expense/d.revenue*100:0;
+   const chartMax=Math.max(...keys.map(k=>months[k].revenue),...keys.map(k=>months[k].revenue-(months[k].salary+months[k].rent+months[k].electricity+months[k].other)),1);
    return `<div class="bv-business-page">
-    <div class="bv-biz-head"><div><h1>Business Overview</h1><p>Track collections, monthly costs and business profitability.</p></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="bv-biz-demo">Sample data · Not connected to live records</span><input class="bv-biz-month" id="bv-biz-month" type="month" value="${month}" aria-label="Select month"></div></div>
+    <div class="bv-biz-head"><div><h1>Business Overview</h1><p>Understand collections, operating costs and monthly business performance.</p></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="bv-biz-demo">Sample data · Demo only</span><input class="bv-biz-month" id="bv-biz-month" type="month" value="${month}" aria-label="Select month"></div></div>
     <div class="bv-biz-kpis">
-      <article class="bv-biz-card"><div class="bv-biz-kpi-label">↗ Collections · Last 24 hours</div><div class="bv-biz-kpi-value">${money(demo.collection)}</div><div class="bv-biz-kpi-note">Collected in the last rolling 24-hour window</div></article>
-      <article class="bv-biz-card"><div class="bv-biz-kpi-label">▣ Monthly Revenue</div><div class="bv-biz-kpi-value">${money(demo.monthlyRevenue)}</div><div class="bv-biz-kpi-note">Illustrative monthly business income</div></article>
-      <article class="bv-biz-card"><div class="bv-biz-kpi-label">↘ Monthly Expenses</div><div class="bv-biz-kpi-value">${money(expense)}</div><div class="bv-biz-kpi-note">Salary + rent + electricity + other</div></article>
-      <article class="bv-biz-card"><div class="bv-biz-kpi-label">✦ Net Profit / Loss</div><div class="bv-biz-kpi-value ${profit>=0?'bv-biz-positive':'bv-biz-negative'}">${money(profit)}</div><div class="bv-biz-kpi-note">${profit>=0?'Business is profitable':'Business is running at a loss'} · Sample calculation</div></article>
+      <article class="bv-biz-card"><div class="bv-biz-kpi-label">↗ Collected · Last 24 hrs</div><div class="bv-biz-kpi-value">${money(d.collection)}</div><div class="bv-biz-kpi-note">Sample rolling 24-hour collection</div></article>
+      <article class="bv-biz-card"><div class="bv-biz-kpi-label">▣ Monthly Revenue</div><div class="bv-biz-kpi-value">${money(d.revenue)}</div><div class="bv-biz-kpi-note">Total business revenue · ${month}</div></article>
+      <article class="bv-biz-card"><div class="bv-biz-kpi-label">↘ Total Expenses</div><div class="bv-biz-kpi-value">${money(expense)}</div><div class="bv-biz-kpi-note">Salary, rent, electricity & other</div></article>
+      <article class="bv-biz-card"><div class="bv-biz-kpi-label">✦ Net Profit / Loss</div><div class="bv-biz-kpi-value ${profit>=0?'bv-biz-positive':'bv-biz-negative'}">${money(profit)}</div><div class="bv-biz-kpi-note">${profit>=0?'Profit for selected month':'Loss for selected month'} · ${month}</div></article>
     </div>
     <div class="bv-biz-grid">
-      <section class="bv-biz-card"><h2>Collection & Expense Trend</h2><p class="bv-biz-desc">Sample monthly comparison · values will use selected month data</p><div class="bv-biz-bars">
-      ${[['Jun',76,42],['Jul',62,49],['Aug',85,55],['Sep',68,61],['Oct',91,58],['Nov',79,50]].map(a=>`<div class="bv-biz-bar-col"><div class="bv-biz-bar-stack"><div class="bv-biz-bar" style="height:${a[1]}%"></div><div class="bv-biz-bar exp" style="height:${a[2]}%"></div></div><small>${a[0]}</small></div>`).join('')}
-      </div><div class="bv-biz-legend"><span><i style="background:#d4a24e"></i>Collection / Revenue</span><span><i style="background:#6395cc"></i>Expenses</span></div></section>
-      <section class="bv-biz-card"><h2>Expense Breakdown</h2><p class="bv-biz-desc">Selected month · editable sample values</p><div class="bv-biz-breakdown">
-      ${[['Employee Salaries',demo.salary],['Room Rent',demo.rent],['Electricity Bill',demo.electricity],['Other Expenses',demo.other]].map(([name,val])=>`<div class="bv-biz-break-row"><span>${name}</span><strong>${money(val)}</strong><div class="bv-biz-break-track"><span style="width:${Math.max(4,val/expense*100)}%"></span></div></div>`).join('')}
+      <section class="bv-biz-card"><h2>Monthly Revenue vs Profit</h2><p class="bv-biz-desc">Column chart · sample data · values in INR</p><div class="bv-biz-bars">
+      ${keys.map((k,i)=>{const m=months[k],ex=m.salary+m.rent+m.electricity+m.other,p=m.revenue-ex;return `<div class="bv-biz-bar-col ${k===month?'selected':''}"><div class="bv-biz-bar-stack"><div class="bv-biz-bar" title="Revenue ${money(m.revenue)}" style="height:${Math.max(4,m.revenue/chartMax*100)}%"></div><div class="bv-biz-bar exp" title="Profit ${money(p)}" style="height:${Math.max(4,Math.max(0,p)/chartMax*100)}%"></div></div><small>${labels[i]}</small></div>`}).join('')}
+      </div><div class="bv-biz-legend"><span><i style="background:#d4a24e"></i>Monthly Revenue</span><span><i style="background:#6395cc"></i>Net Profit</span></div></section>
+      <section class="bv-biz-card"><h2>Expense Breakdown</h2><p class="bv-biz-desc">Selected month · ${month}</p><div class="bv-biz-breakdown">
+      ${[['Employee Salaries',d.salary],['Room Rent',d.rent],['Electricity Bill',d.electricity],['Other Expenses',d.other]].map(([name,val])=>`<div class="bv-biz-break-row"><span>${name}</span><strong>${money(val)}</strong><div class="bv-biz-break-track"><span style="width:${Math.max(4,expense?val/expense*100:0)}%"></span></div></div>`).join('')}
       </div></section>
     </div>
-    <section class="bv-biz-card" style="margin-bottom:16px"><h2>Monthly Operating Expenses</h2><p class="bv-biz-desc">Enter expenses for the selected month. This sample calculates profit locally; saving to Supabase will be added after database schema confirmation.</p><div class="bv-biz-expenses">
-      ${[['Employee salaries','salary'],['Room rent','rent'],['Electricity bill','electricity'],['Other expenses','other']].map(([label,key])=>`<div class="bv-biz-expense"><label>${label}</label><input type="number" min="0" step="0.01" data-bv-expense="${key}" value="${demo[key]}"><small>₹ INR · ${month}</small></div>`).join('')}
-    </div><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px"><span style="color:#91aac4;font-size:12px">Profit = Revenue − Total Operating Expenses</span><button class="btn btn-primary" id="bv-biz-recalc" type="button">Recalculate Summary</button></div></section>
-    <section class="bv-biz-card"><h2>Selected Month Summary</h2><p class="bv-biz-desc">Illustrative figures for ${month} · live data integration pending</p><table class="bv-biz-table"><thead><tr><th>Particular</th><th>Amount</th><th>Status</th></tr></thead><tbody>
-    <tr><td>Monthly Revenue</td><td>${money(demo.monthlyRevenue)}</td><td><span class="bv-biz-status">Sample</span></td></tr><tr><td>Employee Salaries</td><td>${money(demo.salary)}</td><td><span class="bv-biz-status">Sample</span></td></tr><tr><td>Room Rent</td><td>${money(demo.rent)}</td><td><span class="bv-biz-status">Sample</span></td></tr><tr><td>Electricity Bill</td><td>${money(demo.electricity)}</td><td><span class="bv-biz-status">Sample</span></td></tr><tr><td>Other Expenses</td><td>${money(demo.other)}</td><td><span class="bv-biz-status">Sample</span></td></tr><tr><td><strong>Net Profit / Loss</strong></td><td><strong class="${profit>=0?'bv-biz-positive':'bv-biz-negative'}">${money(profit)}</strong></td><td><span class="bv-biz-status">Calculated</span></td></tr></tbody></table></section>
+    <section class="bv-biz-card" style="margin-bottom:16px"><h2>Monthly Operating Expenses</h2><p class="bv-biz-desc">Select a month and edit sample expenses. Profit updates from revenue minus all costs.</p><div class="bv-biz-expenses">
+      ${[['Employee salaries','salary'],['Room rent','rent'],['Electricity bill','electricity'],['Other expenses','other']].map(([label,key])=>`<div class="bv-biz-expense"><label>${label}</label><input type="number" min="0" step="0.01" data-bv-expense="${key}" value="${d[key]}"><small>₹ INR · ${month}</small></div>`).join('')}
+    </div><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px"><span style="color:#91aac4;font-size:12px">Profit = Revenue − Salaries − Rent − Electricity − Other Expenses</span><button class="btn btn-primary" id="bv-biz-recalc" type="button">Update Summary</button></div></section>
+    <section class="bv-biz-card"><h2>Selected Month Business Summary</h2><p class="bv-biz-desc">Monthly financial snapshot · ${month}</p><table class="bv-biz-table"><thead><tr><th>Particular</th><th>Amount</th><th>Status</th></tr></thead><tbody>
+    <tr><td>Monthly Revenue</td><td>${money(d.revenue)}</td><td><span class="bv-biz-status">Sample</span></td></tr><tr><td>Employee Salaries</td><td>${money(d.salary)}</td><td><span class="bv-biz-status">Sample</span></td></tr><tr><td>Room Rent</td><td>${money(d.rent)}</td><td><span class="bv-biz-status">Sample</span></td></tr><tr><td>Electricity Bill</td><td>${money(d.electricity)}</td><td><span class="bv-biz-status">Sample</span></td></tr><tr><td>Other Expenses</td><td>${money(d.other)}</td><td><span class="bv-biz-status">Sample</span></td></tr><tr><td><strong>Total Expenses</strong></td><td><strong>${money(expense)}</strong></td><td><span class="bv-biz-status">Calculated</span></td></tr><tr><td><strong>Net Profit / Loss</strong></td><td><strong class="${profit>=0?'bv-biz-positive':'bv-biz-negative'}">${money(profit)}</strong></td><td><span class="bv-biz-status">Calculated</span></td></tr><tr><td>Profit Margin</td><td>${margin.toFixed(1)}%</td><td><span class="bv-biz-status">Calculated</span></td></tr><tr><td>Expense Ratio</td><td>${expenseRatio.toFixed(1)}%</td><td><span class="bv-biz-status">Calculated</span></td></tr></tbody></table></section>
    </div>`;
  }
  function open(){
@@ -3311,26 +3321,18 @@ html,body{
    bindInputs();
  }
  function bindInputs(){
-   page.querySelectorAll('[data-bv-expense]').forEach(input=>input.addEventListener('change',()=>{demo[input.dataset.bvExpense]=Math.max(0,Number(input.value)||0)}));
+   page.querySelectorAll('[data-bv-expense]').forEach(input=>input.addEventListener('change',()=>{getData()[input.dataset.bvExpense]=Math.max(0,Number(input.value)||0)}));
    page.querySelector('#bv-biz-recalc')?.addEventListener('click',()=>{page.innerHTML=render();bindInputs()});
  }
  function restore(){
-   active=false;
-   if(page)page.style.display='none';
+   active=false;if(page)page.style.display='none';
    const content=document.querySelector('.shell>.content');
-   if(content){
-     content.style.display=content.dataset.bvOriginalDisplay||'';
-     // The final mobile CSS hides the original React content while this marker exists.
-     // Remove it on exit or native pages remain hidden even after display is restored.
-     delete content.dataset.bvOriginalDisplay;
-   }
-   // React owns native active-nav styling; don't clear its state classes here.
+   if(content){content.style.display=content.dataset.bvOriginalDisplay||'';delete content.dataset.bvOriginalDisplay;}
  }
  function syncNativeNavigation(){
    const activeDesktop=[...document.querySelectorAll('.sidebar .nav-item.active')].some(b=>b.textContent.trim().includes('Business Overview'));
    const activeMobile=[...document.querySelectorAll('.admin-mobile-nav .admin-mobile-nav-item.on, .bottom-nav button.on')].some(b=>b.textContent.trim().includes('Business Overview'));
-   if(activeDesktop||activeMobile){if(!active)open();}
-   else if(active)restore();
+   if(activeDesktop||activeMobile){if(!active)open();}else if(active)restore();
  }
  const obs=new MutationObserver(()=>{ensureNav();syncNativeNavigation()});
  obs.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
