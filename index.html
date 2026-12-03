@@ -1383,7 +1383,7 @@ return z.jsxs("section",{className:"card salary-card",style:{display:"grid",gap:
 }
 
 
-function ro(){let[e,t]=(0,l.useState)(`admin`),[n,r]=(0,l.useState)(``),[i,a]=(0,l.useState)(``),[o,s]=(0,l.useState)(null),[c,u]=(0,l.useState)(`overview`),[d,f]=(0,l.useState)({employees:[],attendance:[],daily_attendance:[]}),[p,m]=(0,l.useState)(`all`),[h,g]=(0,l.useState)(``),[_,v]=(0,l.useState)(!1),[y,b]=(0,l.useState)(!0),[x,ee]=(0,l.useState)(!1),[te,ne]=(0,l.useState)(``),[S,re]=(0,l.useState)(``),[C,ie]=(0,l.useState)([]),[ae,oe]=(0,l.useState)(!1),[w,se]=(0,l.useState)(``),[ce,le]=(0,l.useState)(``),[ue,de]=(0,l.useState)(``),[fe,pe]=(0,l.useState)(!1),[me,he]=(0,l.useState)(``),[ge,_e]=(0,l.useState)(``),[ve,ye]=(0,l.useState)(``),[be,xe]=(0,l.useState)(``),[Se,Ce]=(0,l.useState)(`09:00`),[we,Te]=(0,l.useState)(`20:00`),[T,E]=(0,l.useState)(``),[Ee,De]=(0,l.useState)(``),[Oe,D]=(0,l.useState)(!1),[ke,O]=(0,l.useState)(``),[Ae,je]=(0,l.useState)(``),[Me,Ne]=(0,l.useState)(``),[Pe,Fe]=(0,l.useState)(!1),[employeeManageView,setEmployeeManageView]=(0,l.useState)(`manage`),[Ie,Le]=(0,l.useState)([]),[Re,ze]=(0,l.useState)(!1),[Be,Ve]=(0,l.useState)(``),[He,Ue]=(0,l.useState)(!1),[We,Ge]=(0,l.useState)(``),[Ke,qe]=(0,l.useState)(``),[Je,Ye]=(0,l.useState)(``),[Xe,Ze]=(0,l.useState)(``),[k,Qe]=(0,l.useState)(null),[$e,et]=(0,l.useState)(!1),[tt,nt]=(0,l.useState)(``),[rt,it]=(0,l.useState)(!1),[A,at]=(0,l.useState)(`employee-details`),[ot,st]=(0,l.useState)(`new`),[ct,lt]=(0,l.useState)([]),[ut,dt]=(0,l.useState)(!1),[ft,pt]=(0,l.useState)(!1),[mt,ht]=(0,l.useState)(`morning`),[gt,_t]=(0,l.useState)(`present`),[vt,yt]=(0,l.useState)(``),[bt,xt]=(0,l.useState)(new Date(new Date().getFullYear(),new Date().getMonth(),1)),[St,Ct]=(0,l.useState)(``),[wt,Tt]=(0,l.useState)(!1),[Et,j]=(0,l.useState)(``),[Dt,Ot]=(0,l.useState)(``),[M,kt]=(0,l.useState)([]),[At,jt]=(0,l.useState)(``),[Mt,Nt]=(0,l.useState)(`all`),[Pt,Ft]=(0,l.useState)(!1),[It,Lt]=(0,l.useState)(``),[Rt,zt]=(0,l.useState)(``),[Bt,Vt]=(0,l.useState)(``),[Ht,Ut]=(0,l.useState)(``),[Wt,Gt]=(0,l.useState)(`1`),[N,Kt]=(0,l.useState)(``),[qt,Jt]=(0,l.useState)(``),[Yt,Xt]=(0,l.useState)(``),[P,Zt]=(0,l.useState)(``),[Qt,$t]=(0,l.useState)(null),[en,tn]=(0,l.useState)(``),[nn,rn]=(0,l.useState)(!1),[an,on]=(0,l.useState)(``),[sn,cn]=(0,l.useState)({revenue:0,expenses:0,employees:0}),[calMonth,setCalMonth]=(0,l.useState)(()=>new Date(new Date().getFullYear(),new Date().getMonth(),1));async function ln(e,t={}){if(!k?.mobileNumber||!k?.sessionToken)throw Error(`Your employee session is not available. Please log in again.`);let{data:n,error:r}=await Ba.functions.invoke(`employee-workspace`,{body:{action:e,mobile_number:k.mobileNumber,session_token:k.sessionToken,...t}});if(r)throw await Za(r);if(!n?.success)throw Error(n?.error||`Employee workspace request failed.`);return n}async function un(e=!1){Ft(!0),j(``);try{let t=await ln(`luggage_list`),n=t.records||t.luggage||t.data||[];kt(Array.isArray(n)?n:[]),e&&Ot(`Customer records refreshed.`)}catch(e){j(e.message||`Unable to load customer records.`)}finally{Ft(!1)}}async function dn(){Tt(!0),j(``),Ot(``);try{await ln(`profile`),await un(!1)}catch(e){j(e.message||`Unable to load employee workspace.`)}finally{Tt(!1)}}function fn(e){let t=e.target.files?.[0];$t(null),tn(``),t&&([`image/jpeg`,`image/png`,`image/webp`].includes(t.type)?t.size>5242880?(j(`Photo size must be 5 MB or less.`),e.target.value=``):(j(``),$t(t),tn(t.name)):(j(`Please select a JPG, PNG or WEBP photo.`),e.target.value=``))}function pn(e){return new Promise((t,n)=>{let r=new FileReader;r.onload=()=>t(r.result),r.onerror=()=>n(Error(`Unable to read customer photo.`)),r.readAsDataURL(e)})}function mn(){zt(``),Vt(``),Ut(``),Gt(`1`),Kt(bvGenerateOtp()),Jt(``),Xt(``),Zt(``),$t(null),tn(``);let e=document.getElementById(`customer-photo`);e&&(e.value=``)}async function hn(e){if(e.preventDefault(),j(``),Ot(``),!Rt.trim()){j(`Enter customer name.`);return}if(!/^[0-9]{10}$/.test(Bt.trim())){j(`Enter a valid 10-digit mobile number.`);return}if(!Number.isInteger(Number(Wt))||Number(Wt)<1){j(`Bag count must be at least 1.`);return}if(!N.trim()){j(`Enter locker or token code.`);return}if(qt===``||!Number.isFinite(Number(qt))||Number(qt)<0){j(`Enter a valid storage fee.`);return}if(!P){j(`Select luggage expiry date and time.`);return}let t=new Date(P);if(Number.isNaN(t.getTime())||t<=new Date)j(`Expiry date and time must be in the future.`);else if(!Qt)j(`Customer luggage photo is required.`);else{rn(!0);try{let e=await pn(Qt),n=await ln(`luggage_create`,{customer_name:Rt.trim(),mobile:Bt.trim(),id_reference:Ht.trim()||null,bag_count:Number(Wt),locker_code:N.trim(),fee:Number(qt),notes:Yt.trim()||null,expires_at:t.toISOString(),photo_base64:e,photo_type:Qt.type});mn(),Ot(n.message||`Customer luggage entry created successfully.`),at(`luggage`),st(`records`),await un(!1)}catch(e){j(e.message||`Unable to create luggage entry.`)}finally{rn(!1)}}}async function gn(e){if(window.confirm(`Release luggage for ${e.customer_name}?\n\nLocker / Token: ${e.locker_code}\nBags: ${e.bag_count}\n\nThis action will mark the luggage as released.`)){on(e.id),j(``),Ot(``);try{let t=await ln(`luggage_release`,{record_id:e.id});Ot(t.message||`Luggage released successfully.`),Lt(``),await un(!1)}catch(e){j(e.message||`Unable to release luggage.`)}finally{on(``)}}}function _n(){let e=new Intl.DateTimeFormat(`en-IN`,{timeZone:`Asia/Kolkata`,year:`numeric`,month:`2-digit`,day:`2-digit`}).formatToParts(new Date);return`${e.find(e=>e.type===`year`).value}-${e.find(e=>e.type===`month`).value}-${e.find(e=>e.type===`day`).value}`}function vn(e){if(!e)return`—`;let[t,n,r]=e.split(`-`);return`${r}-${n}-${t}`}function yn(e){return{present:`Present`,absent:`Absent`,week_off:`Week-off`,morning:`Morning`,night:`Night`,confirmed:`Confirmed`,pending:`Pending Approval`,approved:`Approved`,rejected:`Rejected`}[e]||e||`—`}async function bn(){dt(!0);try{let e=await ln(`daily_attendance_list`),t=Array.isArray(e.records)?e.records:[];lt(t);let n=_n(),r=t.find(e=>e.attendance_date===n);return r&&(ht(r.shift_type||`morning`),_t(r.status||`present`),yt(r.reason||``)),St||Ct(n),t}catch(e){return j(e.message||`Unable to load attendance history.`),[]}finally{dt(!1)}}async function xn(e){e.preventDefault(),j(``),Ot(``);let t=_n();if(ct.find(e=>e.attendance_date===t)){Ot(`Today's attendance has already been submitted.`);return}let n=vt.trim();if(!mt||!gt)j(`Please select your shift and attendance status.`);else if(gt===`absent`&&!n)j(`Absent reason is required.`);else{pt(!0);try{let e=(await ln(`daily_attendance_submit`,{shift_type:mt,status:gt,reason:n})).attendance?.approval_status;Ot(`Attendance submitted successfully: `+yn(e)),yt(``),await bn()}catch(e){j(e.message||`Attendance submission failed.`)}finally{pt(!1)}}}async function Sn(){et(!0);try{let e=await Ya();if(!e?.sessionToken||!e?.mobileNumber){await Xa(),Qe(null);return}let t=await Qa({action:`resume`,mobile_number:e.mobileNumber,session_token:e.sessionToken}),n={employee:t.employee||`Employee`,username:t.username||``,mobileNumber:t.mobile_number||e.mobileNumber,shiftEndAt:t.shift_end_at,sessionToken:e.sessionToken};Ge(n.mobileNumber),Qe(n),nt(``)}catch(e){e.status===401||e.status===403?(await Xa(),Qe(null),nt(e.message||`Your shift session has expired. Please log in again.`)):(console.error(`Session restoration failed:`,e),nt(e.message||`Unable to restore your session.`))}finally{et(!1)}}(0,l.useEffect)(()=>{let e=!1;Sn().finally(()=>{e=!0});setTimeout(()=>{if(!e){et(!1);nt(`Session check timed out. Please log in again.`)}},12000)},[]),(0,l.useEffect)(()=>{k?.sessionToken&&k?.mobileNumber&&(at(`employee-details`),kt([]),j(``),Ot(``),dn())},[k?.sessionToken,k?.mobileNumber]);async function Cn(e){let{data:t,error:n}=await Ba.from(`profiles`).select(`display_name, role, active`).eq(`id`,e.id).maybeSingle();n||!t||t.role!==`admin`||!t.active?(await Ba.auth.signOut(),s(null),ne(`This account is not authorized for Admin access.`)):(s({email:e.email,name:t.display_name}),ne(``))}async function wn(){ee(!0),re(``);try{let e=new Date,t=new Date(e);t.setHours(0,0,0,0);let n=new Date(e);n.setHours(23,59,59,999);let[r,i,a]=await Promise.all([Ba.rpc(`get_admin_daily_revenue`),Ba.from(`expenses`).select(`amount`).gte(`created_at`,t.toISOString()).lte(`created_at`,n.toISOString()),Ba.from(`employees`).select(`id`,{count:`exact`,head:!0}).eq(`active`,!0)]);if(r.error)throw r.error;if(i.error)throw i.error;if(a.error)throw a.error;let o=Number(r.data||0),s=(i.data||[]).reduce((e,t)=>e+Number(t.amount||0),0);cn({revenue:o,expenses:s,employees:a.count||0})}catch(e){re(e.message||`Unable to load dashboard data.`)}finally{ee(!1)}}async function Tn(){oe(!0),le(``);try{let{data:e,error:t}=await Ba.from(`employees`).select(`id, username, display_name, shift_start, shift_end, active, mobile_number`).order(`display_name`);if(t)throw t;ie(e||[]),e?.length?se(t=>e.some(e=>e.id===t)?t:e[0].id):se(``)}catch(e){le(e.message||`Unable to load employees.`),ie([])}finally{oe(!1)}}async function En(){ze(!0),Ve(``);try{let{data:e,error:t}=await Ba.functions.invoke(`admin-device-management`,{body:{action:`list`}});if(t)throw await Za(t);if(!e?.success)throw Error(e?.error||`Unable to load devices.`);Le((e.devices||[]).filter(e=>e.active))}catch(e){Ve(e.message||`Unable to load registered devices.`),Le([])}finally{ze(!1)}}async function Dn(){dt(!0),g(``);try{let{data:e,error:t}=await Ba.functions.invoke(`admin-device-management`,{body:{action:`attendance_list`}});if(console.log(`ADMIN ATTENDANCE RESPONSE:`,{data:e,error:t}),t)throw await Za(t);if(!e?.success)throw Error(e?.error||`Unable to load attendance.`);f({employees:e.employees||[],attendance:e.attendance||[],daily_attendance:e.daily_attendance||[]})}catch(e){g(e.message||`Unable to load attendance.`),f({employees:[],attendance:[],daily_attendance:[]})}finally{dt(!1)}}let On=p===`all`?d.attendance:d.attendance.filter(e=>String(e.employee_id)===String(p));p===`all`?d.daily_attendance:d.daily_attendance.filter(e=>String(e.employee_id)===String(p));async function kn(e){if(e&&window.confirm(`Are you sure? This will revoke all registered devices and active sessions for this employee.`)){Ve(``);try{let{data:t,error:n}=await Ba.functions.invoke(`admin-device-management`,{body:{action:`revoke`,employee_id:e}});if(n)throw await Za(n);if(!t?.success)throw Error(t?.error||`Unable to revoke devices.`);await En(),window.alert(t.message||`Employee devices and sessions revoked successfully.`)}catch(e){Ve(e.message||`Unable to revoke employee devices.`)}}}async function An(e){e?.preventDefault&&e.preventDefault();let t=me.trim(),n=ge.trim();if(!w)le(`Please select an employee.`);else if(!/^\d{10}$/.test(t))le(`Enter a valid 10-digit mobile number.`);else if(!/^\d{4}$/.test(n))le(`PIN must contain exactly 4 digits.`);else{pe(!0),le(``),de(``);try{let{data:e,error:r}=await Ba.functions.invoke(`admin-device-management`,{body:{action:`set_credentials`,employee_id:w,mobile_number:t,pin:n,activate:C.find(e=>e.id===w)?.active===!1}});if(r)throw await Za(r);if(!e?.success)throw Error(e?.error||`Unable to save employee credentials.`);_e(``),await Tn(),de(e.message||`Employee credentials saved successfully.`),je(``),O(``)}catch(e){le(e.message||`Unable to save credentials.`)}finally{pe(!1)}}}async function jn(e){let{data:t,error:n}=await Ba.functions.invoke(`admin-device-management`,{body:e});if(n)throw await Za(n);if(!t?.success)throw Error(t?.error||`Employee action failed.`);return t}async function Mn(e){e.preventDefault();let t={action:`create_employee`,display_name:ve.trim(),username:be.trim(),shift_start:Se,shift_end:we,mobile_number:T.trim(),pin:Ee.trim()};if(!t.display_name||!t.username)O(`Enter employee name and username.`);else if(!/^\d{10}$/.test(t.mobile_number))O(`Enter a valid 10-digit mobile number.`);else if(!/^\d{4}$/.test(t.pin))O(`PIN must contain exactly 4 digits.`);else{D(!0),O(``),je(``);try{let e=await jn(t);ye(``),xe(``),Ce(`09:00`),Te(`20:00`),E(``),De(``),Fe(!1),await Tn(),Fe(!1),setEmployeeManageView(`manage`),je(e.message||`Employee created successfully.`)}catch(e){O(e.message||`Unable to create employee.`)}finally{D(!1)}}}async function Nn(e){if(e.preventDefault(),!C.find(e=>e.id===Me))O(`Employee not found.`);else{D(!0),O(``),je(``);try{let e=await jn({action:`update_employee`,employee_id:Me,display_name:ve.trim(),username:be.trim(),shift_start:Se,shift_end:we});Ne(``),await Tn(),je(e.message||`Employee details updated successfully.`)}catch(e){O(e.message||`Unable to update employee.`)}finally{D(!1)}}}async function Pn(e){if(e){if(e.active){if(!window.confirm(`Deactivate ${e.display_name}? Their active sessions and devices will be revoked.`))return;D(!0),O(``),je(``);try{let t=await jn({action:`set_employee_status`,employee_id:e.id,active:!1});await Tn(),je(t.message||`Employee deactivated successfully.`)}catch(e){O(e.message||`Unable to deactivate employee.`)}finally{D(!1)}}else se(e.id),he(e.mobile_number||``),_e(``),le(``),de(`Enter a new mobile number and 4-digit PIN below to activate this employee.`)}}async function Fn(e){if(e&&window.confirm(`Permanently delete ${e.display_name} and all linked records? This action cannot be undone. The employee must be deactivated first.`)){D(!0),O(``),je(``);try{let t=await jn({action:`delete_employee`,employee_id:e.id});await Tn(),je(t.message||`Employee deleted successfully.`)}catch(e){O(e.message||`Unable to delete employee.`)}finally{D(!1)}}}async function In(e,t){let n=C.find(t=>t.id===e);if(!n)O(`Employee not found.`);else if(!n.mobile_number)O(`Employee mobile number is missing. Update credentials first.`);else if(!/^\d{4}$/.test(t))O(`PIN must contain exactly 4 digits.`);else{D(!0),O(``),je(``);try{let e=await jn({action:`set_credentials`,employee_id:n.id,mobile_number:n.mobile_number,pin:t});je(e.message||`Employee PIN reset successfully.`)}catch(e){O(e.message||`Unable to reset employee PIN.`)}finally{D(!1)}}}(0,l.useEffect)(()=>{async function e(){try{let{data:e,error:t}=await Promise.race([Ba.auth.getSession(),new Promise((e,t)=>setTimeout(()=>t(Error(`Secure session check timed out. Please log in again.`)),12000))]);!t&&e.session&&await Cn(e.session.user)}catch(e){ne(e.message||`Session verification failed.`)}finally{b(!1)}}e()},[]),(0,l.useEffect)(()=>{o&&(wn(),Tn())},[o]),(0,l.useEffect)(()=>{o&&c===`devices`&&En()},[o,c]),(0,l.useEffect)(()=>{o&&c===`attendance`&&Dn()},[o,c]);async function Ln(e){e.preventDefault(),v(!0),ne(``);try{let{data:e,error:t}=await Ba.auth.signInWithPassword({email:n.trim(),password:i});if(t)throw t;await Cn(e.user)}catch(e){ne(e.message||`Login failed. Please try again.`)}finally{v(!1)}}async function Rn(){await Ba.auth.signOut(),s(null),u(`overview`),r(``),a(``),cn({revenue:0,expenses:0,employees:0}),ie([]),se(``),t(`admin`),ne(`You have been signed out.`)}async function zn(e){e?.preventDefault&&e.preventDefault();let t=We.trim(),n=Ke.trim();if(!/^\d{10}$/.test(t))Ye(`Enter a valid 10-digit mobile number.`);else if(!/^\d{4}$/.test(n))Ye(`Enter your 4-digit PIN.`);else{Ue(!0),Ye(``),Ze(``);try{let e=await Qa({action:`login`,mobile_number:t,pin:n});if(!e.session_token)throw Error(`The server did not return a session token.`);let r={employee:e.employee||`Employee`,username:e.username||``,mobileNumber:e.mobile_number||t,shiftEndAt:e.shift_end_at,sessionToken:e.session_token};await Ja(r),Qe(r),qe(``),Ze(``),nt(``)}catch(e){Ye(e.message||`Employee login failed.`)}finally{Ue(!1)}}}async function Bn(){if(k?.sessionToken&&k?.mobileNumber&&window.confirm(`Are you sure you want to sign out of your employee session?`)){it(!0),nt(``);try{await Qa({action:`logout`,mobile_number:k.mobileNumber,session_token:k.sessionToken}),await Xa(),Qe(null),qe(``),Ye(``),Ze(`You have been signed out successfully.`),kt([]),at(`employee-details`),j(``),Ot(``)}catch(e){nt(e.message||`Unable to sign out. Please try again.`)}finally{it(!1)}}}function Vn(e){if(!e)return``;let[t,n]=e.split(`:`).map(Number),r=new Date;return r.setHours(t,n,0,0),r.toLocaleTimeString(`en-IN`,{hour:`2-digit`,minute:`2-digit`,hour12:!0})}function Hn(e){return e?new Date(e).toLocaleString(`en-IN`,{day:`2-digit`,month:`short`,year:`numeric`,hour:`2-digit`,minute:`2-digit`}):`Unknown`}let Un=e=>new Intl.NumberFormat(`en-IN`,{style:`currency`,currency:`INR`,maximumFractionDigits:2}).format(Number(e||0));function Wn(e){return[`stored`,`released`,`expired`].includes(e)?`pill-${e}`:`pill-other`}function bvGenerateOtp(){let e=new Uint32Array(1);crypto.getRandomValues(e);return String(1000+e[0]%9000)}let Gn=M.filter(e=>{if(Mt!==`all`&&e.status!==Mt)return!1;let t=At.trim().toLowerCase();return!t||[e.customer_name,e.mobile,e.locker_code,e.id_reference,e.status].some(e=>String(e||``).toLowerCase().includes(t))}),Kn=M.find(e=>e.id===It),F=M.filter(e=>e.status===`stored`);if(M.filter(e=>e.status===`released`),M.filter(e=>{if(!e.created_at)return!1;let t=new Date(e.created_at),n=new Date;return t.getDate()===n.getDate()&&t.getMonth()===n.getMonth()&&t.getFullYear()===n.getFullYear()}).reduce((e,t)=>e+Number(t.fee||0),0),y||$e)return(0,z.jsx)(`div`,{className:`loading-screen`,children:(0,z.jsxs)(`div`,{children:[(0,z.jsx)(`div`,{className:`spinner`}),`Checking secure session...`]})});if(o){let e=[[`overview`,`Dashboard`,`dashboard`,`Business and operations summary`],[`credentials`,`Staff Management`,`users`,`Manage employee profiles, shifts and login access`],[`devices`,`Employee Salary`,`smartphone`,`Employee salary and payslip section`],[`attendance`,`Attendance`,`calendar-check`,`Employee attendance records`],[`business`,`Business Overview`,`chart-no-axes-combined`,`Collections, expenses and business profitability`]],t=e.find(e=>e[0]===c);return(0,z.jsxs)(`div`,{className:`shell`,children:[(0,z.jsxs)(`aside`,{className:`sidebar`,children:[(0,z.jsx)(eo,{sub:`ADMIN CONSOLE`}),(0,z.jsx)(`span`,{className:`nav-label`,children:`Manage`}),e.map(([e,t,n])=>(0,z.jsxs)(`button`,{type:`button`,className:`nav-item ${c===e?`active`:``}`,onClick:()=>u(e),children:[(0,z.jsx)(B,{name:n}),t,e===`devices`&&Ie.length>0&&(0,z.jsx)(`span`,{className:`nav-badge`,children:Ie.length})]},e)),(0,z.jsx)(`div`,{className:`sidebar-spacer`}),(0,z.jsxs)(`div`,{className:`profile`,children:[(0,z.jsx)(`div`,{className:`avatar`,children:to(o.name||o.email)}),(0,z.jsxs)(`div`,{className:`profile-info`,children:[(0,z.jsx)(`strong`,{children:o.name||`Admin`}),(0,z.jsx)(`span`,{children:`Administrator`})]})]}),(0,z.jsxs)(`button`,{type:`button`,className:`btn-signout`,onClick:Rn,children:[(0,z.jsx)(B,{name:`logout`}),` Sign out`]})]}),(0,z.jsxs)(`div`,{className:`content`,children:[(0,z.jsxs)(`div`,{className:`mobile-top`,children:[(0,z.jsx)(eo,{sub:`ADMIN`}),(0,z.jsxs)(`button`,{type:`button`,className:`mobile-top-btn`,onClick:Rn,children:[(0,z.jsx)(B,{name:`logout`}),` Sign out`]})]}),(0,z.jsxs)(`header`,{className:`topbar`,style:(c===`credentials`||c===`devices`||c===`attendance`)?{display:`none`}:undefined,children:[(0,z.jsxs)(`div`,{children:[(0,z.jsx)(`h1`,{children:t?.[1]}),(0,z.jsx)(`p`,{children:t?.[3]})]}),(0,z.jsx)(`div`,{className:`topbar-actions`,children:(0,z.jsxs)(`span`,{style:{fontSize:13,color:`var(--muted)`},children:[`Welcome, `,(0,z.jsx)(`strong`,{style:{color:`var(--text)`},children:o.name||`Admin`})]})})]}),(0,z.jsxs)(`main`,{className:`page`,children:[(0,z.jsxs)(`div`,{className:`page-title`,style:(c===`credentials`||c===`devices`||c===`attendance`)?{display:`none`}:undefined,children:[(0,z.jsx)(`h1`,{children:t?.[1]}),(0,z.jsx)(`p`,{children:t?.[3]})]}),c===`overview`&&(0,z.jsxs)(z.Fragment,{children:[
+function ro(){let[e,t]=(0,l.useState)(`admin`),[n,r]=(0,l.useState)(``),[i,a]=(0,l.useState)(``),[o,s]=(0,l.useState)(null),[c,u]=(0,l.useState)(`overview`),[d,f]=(0,l.useState)({employees:[],attendance:[],daily_attendance:[]}),[p,m]=(0,l.useState)(`all`),[h,g]=(0,l.useState)(``),[_,v]=(0,l.useState)(!1),[y,b]=(0,l.useState)(!0),[x,ee]=(0,l.useState)(!1),[te,ne]=(0,l.useState)(``),[S,re]=(0,l.useState)(``),[C,ie]=(0,l.useState)([]),[ae,oe]=(0,l.useState)(!1),[w,se]=(0,l.useState)(``),[ce,le]=(0,l.useState)(``),[ue,de]=(0,l.useState)(``),[fe,pe]=(0,l.useState)(!1),[me,he]=(0,l.useState)(``),[ge,_e]=(0,l.useState)(``),[ve,ye]=(0,l.useState)(``),[be,xe]=(0,l.useState)(``),[Se,Ce]=(0,l.useState)(`09:00`),[we,Te]=(0,l.useState)(`20:00`),[T,E]=(0,l.useState)(``),[Ee,De]=(0,l.useState)(``),[Oe,D]=(0,l.useState)(!1),[ke,O]=(0,l.useState)(``),[Ae,je]=(0,l.useState)(``),[Me,Ne]=(0,l.useState)(``),[Pe,Fe]=(0,l.useState)(!1),[employeeManageView,setEmployeeManageView]=(0,l.useState)(`manage`),[Ie,Le]=(0,l.useState)([]),[Re,ze]=(0,l.useState)(!1),[Be,Ve]=(0,l.useState)(``),[He,Ue]=(0,l.useState)(!1),[We,Ge]=(0,l.useState)(``),[Ke,qe]=(0,l.useState)(``),[Je,Ye]=(0,l.useState)(``),[Xe,Ze]=(0,l.useState)(``),[k,Qe]=(0,l.useState)(null),[$e,et]=(0,l.useState)(!1),[tt,nt]=(0,l.useState)(``),[rt,it]=(0,l.useState)(!1),[A,at]=(0,l.useState)(`employee-details`),[ot,st]=(0,l.useState)(`new`),[ct,lt]=(0,l.useState)([]),[ut,dt]=(0,l.useState)(!1),[ft,pt]=(0,l.useState)(!1),[mt,ht]=(0,l.useState)(`morning`),[gt,_t]=(0,l.useState)(`present`),[vt,yt]=(0,l.useState)(``),[bt,xt]=(0,l.useState)(new Date(new Date().getFullYear(),new Date().getMonth(),1)),[St,Ct]=(0,l.useState)(``),[wt,Tt]=(0,l.useState)(!1),[Et,j]=(0,l.useState)(``),[Dt,Ot]=(0,l.useState)(``),[M,kt]=(0,l.useState)([]),[At,jt]=(0,l.useState)(``),[Mt,Nt]=(0,l.useState)(`all`),[Pt,Ft]=(0,l.useState)(!1),[It,Lt]=(0,l.useState)(``),[Rt,zt]=(0,l.useState)(``),[Bt,Vt]=(0,l.useState)(``),[Ht,Ut]=(0,l.useState)(``),[Wt,Gt]=(0,l.useState)(`1`),[N,Kt]=(0,l.useState)(``),[qt,Jt]=(0,l.useState)(``),[Yt,Xt]=(0,l.useState)(``),[P,Zt]=(0,l.useState)(``),[Qt,$t]=(0,l.useState)(null),[en,tn]=(0,l.useState)(``),[nn,rn]=(0,l.useState)(!1),[an,on]=(0,l.useState)(``),[sn,cn]=(0,l.useState)({revenue:0,expenses:0,employees:0}),[calMonth,setCalMonth]=(0,l.useState)(()=>new Date(new Date().getFullYear(),new Date().getMonth(),1));async function ln(e,t={}){if(!k?.mobileNumber||!k?.sessionToken)throw Error(`Your employee session is not available. Please log in again.`);let{data:n,error:r}=await Ba.functions.invoke(`employee-workspace`,{body:{action:e,mobile_number:k.mobileNumber,session_token:k.sessionToken,...t}});if(r)throw await Za(r);if(!n?.success)throw Error(n?.error||`Employee workspace request failed.`);return n}async function un(e=!1){Ft(!0),j(``);try{let t=await ln(`luggage_list`),n=t.records||t.luggage||t.data||[];kt(Array.isArray(n)?n:[]),e&&Ot(`Customer records refreshed.`)}catch(e){j(e.message||`Unable to load customer records.`)}finally{Ft(!1)}}async function dn(){Tt(!0),j(``),Ot(``);try{await ln(`profile`),await un(!1)}catch(e){j(e.message||`Unable to load employee workspace.`)}finally{Tt(!1)}}function fn(e){let t=e.target.files?.[0];$t(null),tn(``),t&&([`image/jpeg`,`image/png`,`image/webp`].includes(t.type)?t.size>5242880?(j(`Photo size must be 5 MB or less.`),e.target.value=``):(j(``),$t(t),tn(t.name)):(j(`Please select a JPG, PNG or WEBP photo.`),e.target.value=``))}function pn(e){return new Promise((t,n)=>{let r=new FileReader;r.onload=()=>t(r.result),r.onerror=()=>n(Error(`Unable to read customer photo.`)),r.readAsDataURL(e)})}function mn(){zt(``),Vt(``),Ut(``),Gt(`1`),Kt(bvGenerateOtp()),Jt(``),Xt(``),Zt(``),$t(null),tn(``);let e=document.getElementById(`customer-photo`);e&&(e.value=``)}async function hn(e){if(e.preventDefault(),j(``),Ot(``),!Rt.trim()){j(`Enter customer name.`);return}if(!/^[0-9]{10}$/.test(Bt.trim())){j(`Enter a valid 10-digit mobile number.`);return}if(!Number.isInteger(Number(Wt))||Number(Wt)<1){j(`Bag count must be at least 1.`);return}if(!N.trim()){j(`Enter locker or token code.`);return}if(qt===``||!Number.isFinite(Number(qt))||Number(qt)<0){j(`Enter a valid storage fee.`);return}if(!P){j(`Select luggage expiry date and time.`);return}let t=new Date(P);if(Number.isNaN(t.getTime())||t<=new Date)j(`Expiry date and time must be in the future.`);else if(!Qt)j(`Customer luggage photo is required.`);else{rn(!0);try{let e=await pn(Qt),n=await ln(`luggage_create`,{customer_name:Rt.trim(),mobile:Bt.trim(),id_reference:Ht.trim()||null,bag_count:Number(Wt),locker_code:N.trim(),fee:Number(qt),notes:Yt.trim()||null,expires_at:t.toISOString(),photo_base64:e,photo_type:Qt.type});mn(),Ot(n.message||`Customer luggage entry created successfully.`),at(`luggage`),st(`records`),await un(!1)}catch(e){j(e.message||`Unable to create luggage entry.`)}finally{rn(!1)}}}async function gn(e){if(window.confirm(`Release luggage for ${e.customer_name}?\n\nLocker / Token: ${e.locker_code}\nBags: ${e.bag_count}\n\nThis action will mark the luggage as released.`)){on(e.id),j(``),Ot(``);try{let t=await ln(`luggage_release`,{record_id:e.id});Ot(t.message||`Luggage released successfully.`),Lt(``),await un(!1)}catch(e){j(e.message||`Unable to release luggage.`)}finally{on(``)}}}function _n(){let e=new Intl.DateTimeFormat(`en-IN`,{timeZone:`Asia/Kolkata`,year:`numeric`,month:`2-digit`,day:`2-digit`}).formatToParts(new Date);return`${e.find(e=>e.type===`year`).value}-${e.find(e=>e.type===`month`).value}-${e.find(e=>e.type===`day`).value}`}function vn(e){if(!e)return`—`;let[t,n,r]=e.split(`-`);return`${r}-${n}-${t}`}function yn(e){return{present:`Present`,absent:`Absent`,week_off:`Week-off`,morning:`Morning`,night:`Night`,confirmed:`Confirmed`,pending:`Pending Approval`,approved:`Approved`,rejected:`Rejected`}[e]||e||`—`}async function bn(){dt(!0);try{let e=await ln(`daily_attendance_list`),t=Array.isArray(e.records)?e.records:[];lt(t);let n=_n(),r=t.find(e=>e.attendance_date===n);return r&&(ht(r.shift_type||`morning`),_t(r.status||`present`),yt(r.reason||``)),St||Ct(n),t}catch(e){return j(e.message||`Unable to load attendance history.`),[]}finally{dt(!1)}}async function xn(e){e.preventDefault(),j(``),Ot(``);let t=_n();if(ct.find(e=>e.attendance_date===t)){Ot(`Today's attendance has already been submitted.`);return}let n=vt.trim();if(!mt||!gt)j(`Please select your shift and attendance status.`);else if(gt===`absent`&&!n)j(`Absent reason is required.`);else{pt(!0);try{let e=(await ln(`daily_attendance_submit`,{shift_type:mt,status:gt,reason:n})).attendance?.approval_status;Ot(`Attendance submitted successfully: `+yn(e)),yt(``),await bn()}catch(e){j(e.message||`Attendance submission failed.`)}finally{pt(!1)}}}async function Sn(){et(!0);try{let e=await Ya();if(!e?.sessionToken||!e?.mobileNumber){await Xa(),Qe(null);return}let t=await Qa({action:`resume`,mobile_number:e.mobileNumber,session_token:e.sessionToken}),n={employee:t.employee||`Employee`,username:t.username||``,mobileNumber:t.mobile_number||e.mobileNumber,shiftEndAt:t.shift_end_at,sessionToken:e.sessionToken};Ge(n.mobileNumber),Qe(n),nt(``)}catch(e){e.status===401||e.status===403?(await Xa(),Qe(null),nt(e.message||`Your shift session has expired. Please log in again.`)):(console.error(`Session restoration failed:`,e),nt(e.message||`Unable to restore your session.`))}finally{et(!1)}}(0,l.useEffect)(()=>{let e=!1;Sn().finally(()=>{e=!0});setTimeout(()=>{if(!e){et(!1);nt(`Session check timed out. Please log in again.`)}},12000)},[]),(0,l.useEffect)(()=>{k?.sessionToken&&k?.mobileNumber&&(at(`employee-details`),kt([]),j(``),Ot(``),dn())},[k?.sessionToken,k?.mobileNumber]);async function Cn(e){let{data:t,error:n}=await Ba.from(`profiles`).select(`display_name, role, active`).eq(`id`,e.id).maybeSingle();n||!t||t.role!==`admin`||!t.active?(await Ba.auth.signOut(),s(null),ne(`This account is not authorized for Admin access.`)):(s({email:e.email,name:t.display_name}),ne(``))}async function wn(){ee(!0),re(``);try{let e=new Date,t=new Date(e);t.setHours(0,0,0,0);let n=new Date(e);n.setHours(23,59,59,999);let[r,i,a]=await Promise.all([Ba.rpc(`get_admin_daily_revenue`),Ba.from(`expenses`).select(`amount`).gte(`created_at`,t.toISOString()).lte(`created_at`,n.toISOString()),Ba.from(`employees`).select(`id`,{count:`exact`,head:!0}).eq(`active`,!0)]);if(r.error)throw r.error;if(i.error)throw i.error;if(a.error)throw a.error;let o=Number(r.data||0),s=(i.data||[]).reduce((e,t)=>e+Number(t.amount||0),0);cn({revenue:o,expenses:s,employees:a.count||0})}catch(e){re(e.message||`Unable to load dashboard data.`)}finally{ee(!1)}}async function Tn(){oe(!0),le(``);try{let{data:e,error:t}=await Ba.from(`employees`).select(`id, username, display_name, shift_start, shift_end, active, mobile_number`).order(`display_name`);if(t)throw t;ie(e||[]),e?.length?se(t=>e.some(e=>e.id===t)?t:e[0].id):se(``)}catch(e){le(e.message||`Unable to load employees.`),ie([])}finally{oe(!1)}}async function En(){ze(!0),Ve(``);try{let{data:e,error:t}=await Ba.functions.invoke(`admin-device-management`,{body:{action:`list`}});if(t)throw await Za(t);if(!e?.success)throw Error(e?.error||`Unable to load devices.`);Le((e.devices||[]).filter(e=>e.active))}catch(e){Ve(e.message||`Unable to load registered devices.`),Le([])}finally{ze(!1)}}async function Dn(){dt(!0),g(``);try{let{data:e,error:t}=await Ba.functions.invoke(`admin-device-management`,{body:{action:`attendance_list`}});if(console.log(`ADMIN ATTENDANCE RESPONSE:`,{data:e,error:t}),t)throw await Za(t);if(!e?.success)throw Error(e?.error||`Unable to load attendance.`);f({employees:e.employees||[],attendance:e.attendance||[],daily_attendance:e.daily_attendance||[]})}catch(e){g(e.message||`Unable to load attendance.`),f({employees:[],attendance:[],daily_attendance:[]})}finally{dt(!1)}}let On=p===`all`?d.attendance:d.attendance.filter(e=>String(e.employee_id)===String(p));p===`all`?d.daily_attendance:d.daily_attendance.filter(e=>String(e.employee_id)===String(p));async function kn(e){if(e&&window.confirm(`Are you sure? This will revoke all registered devices and active sessions for this employee.`)){Ve(``);try{let{data:t,error:n}=await Ba.functions.invoke(`admin-device-management`,{body:{action:`revoke`,employee_id:e}});if(n)throw await Za(n);if(!t?.success)throw Error(t?.error||`Unable to revoke devices.`);await En(),window.alert(t.message||`Employee devices and sessions revoked successfully.`)}catch(e){Ve(e.message||`Unable to revoke employee devices.`)}}}async function An(e){e?.preventDefault&&e.preventDefault();let t=me.trim(),n=ge.trim();if(!w)le(`Please select an employee.`);else if(!/^\d{10}$/.test(t))le(`Enter a valid 10-digit mobile number.`);else if(!/^\d{4}$/.test(n))le(`PIN must contain exactly 4 digits.`);else{pe(!0),le(``),de(``);try{let{data:e,error:r}=await Ba.functions.invoke(`admin-device-management`,{body:{action:`set_credentials`,employee_id:w,mobile_number:t,pin:n,activate:C.find(e=>e.id===w)?.active===!1}});if(r)throw await Za(r);if(!e?.success)throw Error(e?.error||`Unable to save employee credentials.`);_e(``),await Tn(),de(e.message||`Employee credentials saved successfully.`),je(``),O(``)}catch(e){le(e.message||`Unable to save credentials.`)}finally{pe(!1)}}}async function jn(e){let{data:t,error:n}=await Ba.functions.invoke(`admin-device-management`,{body:e});if(n)throw await Za(n);if(!t?.success)throw Error(t?.error||`Employee action failed.`);return t}async function Mn(e){e.preventDefault();let t={action:`create_employee`,display_name:ve.trim(),username:be.trim(),shift_start:Se,shift_end:we,mobile_number:T.trim(),pin:Ee.trim()};if(!t.display_name||!t.username)O(`Enter employee name and username.`);else if(!/^\d{10}$/.test(t.mobile_number))O(`Enter a valid 10-digit mobile number.`);else if(!/^\d{4}$/.test(t.pin))O(`PIN must contain exactly 4 digits.`);else{D(!0),O(``),je(``);try{let e=await jn(t);ye(``),xe(``),Ce(`09:00`),Te(`20:00`),E(``),De(``),Fe(!1),await Tn(),Fe(!1),setEmployeeManageView(`manage`),je(e.message||`Employee created successfully.`)}catch(e){O(e.message||`Unable to create employee.`)}finally{D(!1)}}}async function Nn(e){if(e.preventDefault(),!C.find(e=>e.id===Me))O(`Employee not found.`);else{D(!0),O(``),je(``);try{let e=await jn({action:`update_employee`,employee_id:Me,display_name:ve.trim(),username:be.trim(),shift_start:Se,shift_end:we});Ne(``),await Tn(),je(e.message||`Employee details updated successfully.`)}catch(e){O(e.message||`Unable to update employee.`)}finally{D(!1)}}}async function Pn(e){if(e){if(e.active){if(!window.confirm(`Deactivate ${e.display_name}? Their active sessions and devices will be revoked.`))return;D(!0),O(``),je(``);try{let t=await jn({action:`set_employee_status`,employee_id:e.id,active:!1});await Tn(),je(t.message||`Employee deactivated successfully.`)}catch(e){O(e.message||`Unable to deactivate employee.`)}finally{D(!1)}}else se(e.id),he(e.mobile_number||``),_e(``),le(``),de(`Enter a new mobile number and 4-digit PIN below to activate this employee.`)}}async function Fn(e){if(e&&window.confirm(`Permanently delete ${e.display_name} and all linked records? This action cannot be undone. The employee must be deactivated first.`)){D(!0),O(``),je(``);try{let t=await jn({action:`delete_employee`,employee_id:e.id});await Tn(),je(t.message||`Employee deleted successfully.`)}catch(e){O(e.message||`Unable to delete employee.`)}finally{D(!1)}}}async function In(e,t){let n=C.find(t=>t.id===e);if(!n)O(`Employee not found.`);else if(!n.mobile_number)O(`Employee mobile number is missing. Update credentials first.`);else if(!/^\d{4}$/.test(t))O(`PIN must contain exactly 4 digits.`);else{D(!0),O(``),je(``);try{let e=await jn({action:`set_credentials`,employee_id:n.id,mobile_number:n.mobile_number,pin:t});je(e.message||`Employee PIN reset successfully.`)}catch(e){O(e.message||`Unable to reset employee PIN.`)}finally{D(!1)}}}(0,l.useEffect)(()=>{async function e(){try{let{data:e,error:t}=await Promise.race([Ba.auth.getSession(),new Promise((e,t)=>setTimeout(()=>t(Error(`Secure session check timed out. Please log in again.`)),12000))]);!t&&e.session&&await Cn(e.session.user)}catch(e){ne(e.message||`Session verification failed.`)}finally{b(!1)}}e()},[]),(0,l.useEffect)(()=>{o&&(wn(),Tn())},[o]),(0,l.useEffect)(()=>{o&&c===`devices`&&En()},[o,c]),(0,l.useEffect)(()=>{o&&c===`attendance`&&Dn()},[o,c]);async function Ln(e){e.preventDefault(),v(!0),ne(``);try{let{data:e,error:t}=await Ba.auth.signInWithPassword({email:n.trim(),password:i});if(t)throw t;await Cn(e.user)}catch(e){ne(e.message||`Login failed. Please try again.`)}finally{v(!1)}}async function Rn(){await Ba.auth.signOut(),s(null),u(`overview`),r(``),a(``),cn({revenue:0,expenses:0,employees:0}),ie([]),se(``),t(`admin`),ne(`You have been signed out.`)}async function zn(e){e?.preventDefault&&e.preventDefault();let t=We.trim(),n=Ke.trim();if(!/^\d{10}$/.test(t))Ye(`Enter a valid 10-digit mobile number.`);else if(!/^\d{4}$/.test(n))Ye(`Enter your 4-digit PIN.`);else{Ue(!0),Ye(``),Ze(``);try{let e=await Qa({action:`login`,mobile_number:t,pin:n});if(!e.session_token)throw Error(`The server did not return a session token.`);let r={employee:e.employee||`Employee`,username:e.username||``,mobileNumber:e.mobile_number||t,shiftEndAt:e.shift_end_at,sessionToken:e.session_token};await Ja(r),Qe(r),qe(``),Ze(``),nt(``)}catch(e){Ye(e.message||`Employee login failed.`)}finally{Ue(!1)}}}async function Bn(){if(k?.sessionToken&&k?.mobileNumber&&window.confirm(`Are you sure you want to sign out of your employee session?`)){it(!0),nt(``);try{await Qa({action:`logout`,mobile_number:k.mobileNumber,session_token:k.sessionToken}),await Xa(),Qe(null),qe(``),Ye(``),Ze(`You have been signed out successfully.`),kt([]),at(`employee-details`),j(``),Ot(``)}catch(e){nt(e.message||`Unable to sign out. Please try again.`)}finally{it(!1)}}}function Vn(e){if(!e)return``;let[t,n]=e.split(`:`).map(Number),r=new Date;return r.setHours(t,n,0,0),r.toLocaleTimeString(`en-IN`,{hour:`2-digit`,minute:`2-digit`,hour12:!0})}function Hn(e){return e?new Date(e).toLocaleString(`en-IN`,{day:`2-digit`,month:`short`,year:`numeric`,hour:`2-digit`,minute:`2-digit`}):`Unknown`}let Un=e=>new Intl.NumberFormat(`en-IN`,{style:`currency`,currency:`INR`,maximumFractionDigits:2}).format(Number(e||0));function Wn(e){return[`stored`,`released`,`expired`].includes(e)?`pill-${e}`:`pill-other`}function bvGenerateOtp(){let e=new Uint32Array(1);crypto.getRandomValues(e);return String(1000+e[0]%9000)}let Gn=M.filter(e=>{if(Mt!==`all`&&e.status!==Mt)return!1;let t=At.trim().toLowerCase();return!t||[e.customer_name,e.mobile,e.locker_code,e.id_reference,e.status].some(e=>String(e||``).toLowerCase().includes(t))}),Kn=M.find(e=>e.id===It),F=M.filter(e=>e.status===`stored`);if(M.filter(e=>e.status===`released`),M.filter(e=>{if(!e.created_at)return!1;let t=new Date(e.created_at),n=new Date;return t.getDate()===n.getDate()&&t.getMonth()===n.getMonth()&&t.getFullYear()===n.getFullYear()}).reduce((e,t)=>e+Number(t.fee||0),0),y||$e)return(0,z.jsx)(`div`,{className:`loading-screen`,children:(0,z.jsxs)(`div`,{children:[(0,z.jsx)(`div`,{className:`spinner`}),`Checking secure session...`]})});if(o){let e=[[`overview`,`Today`,`dashboard`,`Luggage, requests and collections in the last 24 hours`],[`credentials`,`Employees`,`users`,`Manage employee profiles, shifts and login access`],[`devices`,`Salary`,`smartphone`,`Employee salary and payslip section`],[`attendance`,`Attendance`,`calendar-check`,`Employee attendance records`],[`business`,`Profit & Loss`,`chart-no-axes-combined`,`Collections, expenses and business profitability`]],t=e.find(e=>e[0]===c);return(0,z.jsxs)(`div`,{className:`shell`,children:[(0,z.jsxs)(`aside`,{className:`sidebar`,children:[(0,z.jsx)(eo,{sub:`ADMIN CONSOLE`}),(0,z.jsx)(`span`,{className:`nav-label`,children:`Manage`}),e.map(([e,t,n])=>(0,z.jsxs)(`button`,{type:`button`,className:`nav-item ${c===e?`active`:``}`,onClick:()=>u(e),children:[(0,z.jsx)(B,{name:n}),t,e===`devices`&&Ie.length>0&&(0,z.jsx)(`span`,{className:`nav-badge`,children:Ie.length})]},e)),(0,z.jsx)(`div`,{className:`sidebar-spacer`}),(0,z.jsxs)(`div`,{className:`profile`,children:[(0,z.jsx)(`div`,{className:`avatar`,children:to(o.name||o.email)}),(0,z.jsxs)(`div`,{className:`profile-info`,children:[(0,z.jsx)(`strong`,{children:o.name||`Admin`}),(0,z.jsx)(`span`,{children:`Administrator`})]})]}),(0,z.jsxs)(`button`,{type:`button`,className:`btn-signout`,onClick:Rn,children:[(0,z.jsx)(B,{name:`logout`}),` Sign out`]})]}),(0,z.jsxs)(`div`,{className:`content`,children:[(0,z.jsxs)(`div`,{className:`mobile-top`,children:[(0,z.jsx)(eo,{sub:`ADMIN`}),(0,z.jsxs)(`button`,{type:`button`,className:`mobile-top-btn`,onClick:Rn,children:[(0,z.jsx)(B,{name:`logout`}),` Sign out`]})]}),(0,z.jsxs)(`header`,{className:`topbar`,style:(c===`credentials`||c===`devices`||c===`attendance`)?{display:`none`}:undefined,children:[(0,z.jsxs)(`div`,{children:[(0,z.jsx)(`h1`,{children:t?.[1]}),(0,z.jsx)(`p`,{children:t?.[3]})]}),(0,z.jsx)(`div`,{className:`topbar-actions`,children:(0,z.jsxs)(`span`,{style:{fontSize:13,color:`var(--muted)`},children:[`Welcome, `,(0,z.jsx)(`strong`,{style:{color:`var(--text)`},children:o.name||`Admin`})]})})]}),(0,z.jsxs)(`main`,{className:`page`,children:[(0,z.jsxs)(`div`,{className:`page-title`,style:(c===`credentials`||c===`devices`||c===`attendance`)?{display:`none`}:undefined,children:[(0,z.jsx)(`h1`,{children:t?.[1]}),(0,z.jsx)(`p`,{children:t?.[3]})]}),c===`overview`&&(0,z.jsxs)(z.Fragment,{children:[
  (0,z.jsxs)(`section`,{className:`card`,children:[
   (0,z.jsxs)(`div`,{className:`card-head`,children:[
    (0,z.jsxs)(`div`,{children:[(0,z.jsx)(`h2`,{children:`Quick Actions`}),(0,z.jsx)(`p`,{children:`Open the main BAGVAULT operations directly.`})]}),
@@ -1391,8 +1391,8 @@ function ro(){let[e,t]=(0,l.useState)(`admin`),[n,r]=(0,l.useState)(``),[i,a]=(0
   ]}),
   S&&(0,z.jsx)(`div`,{className:`alert alert-error`,children:S}),
   (0,z.jsxs)(`div`,{className:`form-grid`,style:{gridTemplateColumns:`repeat(auto-fit,minmax(180px,1fr))`,gap:10},children:[
-   (0,z.jsx)(`button`,{type:`button`,className:`btn btn-primary`,onClick:()=>u(`credentials`),children:`Staff Management`}),
-   (0,z.jsx)(`button`,{type:`button`,className:`btn btn-primary`,onClick:()=>u(`devices`),children:`Employee Salary`}),
+   (0,z.jsx)(`button`,{type:`button`,className:`btn btn-primary`,onClick:()=>u(`credentials`),children:`Employees`}),
+   (0,z.jsx)(`button`,{type:`button`,className:`btn btn-primary`,onClick:()=>u(`devices`),children:`Salary`}),
    (0,z.jsx)(`button`,{type:`button`,className:`btn btn-primary`,onClick:()=>u(`attendance`),children:`Attendance Calendar`})
   ]})
  ]})
@@ -1464,7 +1464,7 @@ function ro(){let[e,t]=(0,l.useState)(`admin`),[n,r]=(0,l.useState)(``),[i,a]=(0
   function syncAdminMobileNav(){
     var sourceButtons = getAdminButtons();
     var isAdmin = sourceButtons.some(function(button){
-      return /^(Overview|Dashboard)\b/i.test((button.textContent || '').trim());
+      return /^(Overview|Dashboard|Today)\b/i.test((button.textContent || '').trim());
     });
 
     if (!isAdmin || !sourceButtons.length) {
@@ -2200,10 +2200,10 @@ function ro(){let[e,t]=(0,l.useState)(`admin`),[n,r]=(0,l.useState)(``),[i,a]=(0
   }
   function ensureAdminDashboard(){
     const sidebar=document.querySelector(".sidebar");
-    const isAdmin=!!sidebar&&Array.from(sidebar.querySelectorAll(".nav-item")).some(b=>/^(Overview|Dashboard)\b/i.test((b.textContent||"").trim()));
+    const isAdmin=!!sidebar&&Array.from(sidebar.querySelectorAll(".nav-item")).some(b=>/^(Overview|Dashboard|Today)\b/i.test((b.textContent||"").trim()));
     const page=document.querySelector(".page");
     if(!isAdmin||!page){if(adminDashboardHost?.isConnected)adminDashboardHost.remove();adminDashboardHost=null;restoreAdminDashboardCards();return;}
-    const activeNav=Array.from(sidebar.querySelectorAll(".nav-item")).find(b=>/^(Overview|Dashboard)\b/i.test((b.textContent||"").trim()));
+    const activeNav=Array.from(sidebar.querySelectorAll(".nav-item")).find(b=>/^(Overview|Dashboard|Today)\b/i.test((b.textContent||"").trim()));
     if(!activeNav?.classList.contains("active")){if(adminDashboardHost?.isConnected)adminDashboardHost.remove();adminDashboardHost=null;restoreAdminDashboardCards();return;}
     if(adminDashboardHost?.isConnected)return;
     const title=page.querySelector(".page-title");
@@ -3232,111 +3232,304 @@ html,body{
 </style>
 
 <style id="bagvault-business-overview">
-.bv-business-page{padding:22px 24px 110px;max-width:1500px;margin:0 auto;color:#eaf2ff}
+.bv-business-page{padding:22px 24px 110px;max-width:1200px;margin:0 auto;color:#f4f7fb;font-size:15px}
 .bv-business-page *{box-sizing:border-box}
-.bv-biz-head{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:20px}
-.bv-biz-head h1{font-size:clamp(24px,3vw,32px);margin:0;color:#fff;letter-spacing:-.6px}
-.bv-biz-head p{margin:7px 0 0;color:#9db1ca;font-size:13px}
-.bv-biz-month{background:#112b49;border:1px solid #31506f;color:#f4f8ff;border-radius:12px;padding:11px 14px;font:inherit;min-width:165px}
-.bv-biz-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}
-.bv-biz-card{border:1px solid #294563;background:linear-gradient(145deg,#112a46,#0a1d34);border-radius:18px;padding:18px;box-shadow:0 12px 25px #02091426}
-.bv-biz-kpi-label{font-size:12px;color:#a6bad2;display:flex;align-items:center;gap:8px}
-.bv-biz-kpi-value{font-size:clamp(21px,2.5vw,30px);font-weight:800;color:#f5f8ff;margin:14px 0 8px;letter-spacing:-.6px}
-.bv-biz-kpi-note{font-size:11px;color:#8fa7c2}
-.bv-biz-positive{color:#6ee7b7!important}.bv-biz-negative{color:#fda4af!important}
-.bv-biz-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
-.bv-biz-card h2{margin:0 0 5px;font-size:17px;color:#f6f9ff}
-.bv-biz-card .bv-biz-desc{margin:0 0 18px;font-size:12px;color:#93aac5}
-.bv-biz-bars{height:180px;display:flex;align-items:flex-end;gap:clamp(7px,1.5vw,16px);padding:8px 2px 0}
-.bv-biz-bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
-.bv-biz-bar-stack{height:145px;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:3px}
-.bv-biz-bar{width:44%;min-width:6px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#e9c16b,#bc842d)}
-.bv-biz-bar.exp{background:linear-gradient(180deg,#7ba8df,#38699d)}
-.bv-biz-bar-col small{font-size:10px;color:#91a8c2}
-.bv-biz-legend{display:flex;gap:15px;margin-top:13px;color:#9fb4cb;font-size:11px}
-.bv-biz-legend i{display:inline-block;width:8px;height:8px;border-radius:3px;margin-right:5px}
-.bv-biz-breakdown{display:grid;gap:15px}
-.bv-biz-break-row{display:grid;grid-template-columns:1fr auto;gap:8px;font-size:12px;color:#c8d7e9}
-.bv-biz-break-track{grid-column:1/3;height:7px;background:#1c3857;border-radius:99px;overflow:hidden}
-.bv-biz-break-track span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#d4a24e,#f2d58c)}
-.bv-biz-expenses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.bv-biz-expense{background:#0c223b;border:1px solid #284563;border-radius:14px;padding:14px}
-.bv-biz-expense label{font-size:11px;color:#a8bdd3;display:block;margin-bottom:8px}
-.bv-biz-expense input{width:100%;background:#102d4c;color:#f4f8ff;border:1px solid #3a5876;border-radius:9px;padding:10px;font-size:14px}
-.bv-biz-expense small{display:block;color:#718da9;font-size:10px;margin-top:6px}
-.bv-biz-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12px}
-.bv-biz-table th,.bv-biz-table td{padding:12px 9px;border-bottom:1px solid #25415d;text-align:left}
-.bv-biz-table th{color:#91a9c4;font-weight:600}.bv-biz-table td{color:#dce8f5}
-.bv-biz-status{display:inline-block;border-radius:99px;padding:4px 8px;font-size:10px;background:#153e35;color:#7ce5b4}
-.bv-biz-demo{font-size:10px;color:#f3d18a;background:#3c2f1b;border:1px solid #71542a;padding:6px 9px;border-radius:99px}
-@media(max-width:900px){.bv-biz-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.bv-biz-grid{grid-template-columns:1fr}.bv-biz-expenses{grid-template-columns:repeat(2,minmax(0,1fr))}.bv-business-page{padding:12px 10px 100px}}
-@media(max-width:380px){.bv-biz-card{pa<script id="bagvault-business-overview-nav">
+.bv-biz-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.bv-biz-head h1{font-size:clamp(22px,3vw,30px);margin:0;color:#fff;letter-spacing:-.4px;line-height:1.2}
+.bv-biz-head p{margin:6px 0 0;color:#c2d0e2;font-size:14px}
+.bv-biz-filter{display:flex;flex-direction:column;gap:6px;min-width:180px}
+.bv-biz-filter label{font-size:13px;font-weight:700;color:#f0c068}
+.bv-biz-month{background:#0f2540;border:1px solid #3a5a7c;color:#f4f7fb;border-radius:12px;padding:11px 14px;font:inherit;font-size:16px;min-height:46px;width:100%}
+.bv-biz-demo{display:inline-block;font-size:12px;color:#f6d99a;background:#3a2f1c;border:1px solid #6f5329;padding:5px 10px;border-radius:99px;margin-top:8px}
+.bv-biz-card{border:1px solid #2a4768;background:#132a45;border-radius:18px;padding:18px;box-shadow:0 8px 22px #02091433}
+.bv-biz-card h2{margin:0 0 4px;font-size:18px;color:#fff;line-height:1.3}
+.bv-biz-card .bv-biz-desc{margin:0 0 14px;font-size:13.5px;color:#c2d0e2;line-height:1.45}
+.bv-biz-positive{color:#4ade80!important}.bv-biz-negative{color:#fb7185!important}.bv-biz-neutral{color:#f0c068!important}
+.bv-biz-stack{display:grid;gap:14px}
+/* Business status hero */
+.bv-biz-hero{display:grid;gap:8px;border-width:2px}
+.bv-biz-hero.profit{border-color:#2f8f5b;background:linear-gradient(145deg,#12382f,#132a45)}
+.bv-biz-hero.loss{border-color:#c4475a;background:linear-gradient(145deg,#41202c,#132a45)}
+.bv-biz-hero.even{border-color:#b98a2f;background:linear-gradient(145deg,#3a3016,#132a45)}
+.bv-biz-pill{display:inline-flex;align-items:center;gap:6px;width:fit-content;font-size:13px;font-weight:800;padding:5px 12px;border-radius:99px;letter-spacing:.3px}
+.bv-biz-hero.profit .bv-biz-pill{background:#14532d;color:#bbf7d0}
+.bv-biz-hero.loss .bv-biz-pill{background:#7f1d2d;color:#fecdd3}
+.bv-biz-hero.even .bv-biz-pill{background:#5c4614;color:#fde7a8}
+.bv-biz-hero-value{font-size:clamp(32px,8vw,44px);font-weight:800;letter-spacing:-1px;line-height:1.1}
+.bv-biz-hero-text{font-size:14.5px;color:#e3ebf5;line-height:1.5}
+/* Tiles */
+.bv-biz-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.bv-biz-tile{border:1px solid #2a4768;background:#132a45;border-radius:16px;padding:14px;min-width:0}
+.bv-biz-tile .t-label{font-size:13px;color:#c2d0e2;line-height:1.3;font-weight:600}
+.bv-biz-tile .t-value{font-size:clamp(20px,5.2vw,26px);font-weight:800;color:#fff;margin:8px 0 4px;letter-spacing:-.4px;overflow-wrap:anywhere;line-height:1.15}
+.bv-biz-tile .t-note{font-size:12.5px;color:#a9bad0;line-height:1.35}
+/* Cost cards */
+.bv-biz-costs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.bv-biz-cost{border:1px solid #2a4768;background:#0f2540;border-radius:16px;padding:14px;min-width:0}
+.bv-biz-cost .c-name{font-size:13.5px;font-weight:700;color:#f0c068}
+.bv-biz-cost .c-val{font-size:clamp(20px,5vw,24px);font-weight:800;color:#fff;margin:6px 0 4px}
+.bv-biz-cost .c-pct{font-size:12.5px;color:#a9bad0}
+.bv-biz-cost .c-bar{height:6px;background:#22405f;border-radius:99px;margin-top:9px;overflow:hidden}
+.bv-biz-cost .c-bar span{display:block;height:100%;background:#f0c068;border-radius:99px}
+.bv-biz-formula{margin-top:14px;padding:12px 14px;border-radius:12px;background:#0f2540;border:1px dashed #3a5a7c;font-size:13.5px;color:#e3ebf5;line-height:1.6}
+.bv-biz-formula strong{color:#f0c068}
+/* Layout grid */
+.bv-biz-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}
+/* SVG column chart */
+.bv-biz-chart{width:100%;height:auto;display:block;overflow:visible}
+.bv-biz-chart text{font-family:inherit;fill:#c2d0e2;font-size:11px}
+.bv-biz-chart .m-lbl{font-size:12px;font-weight:700;fill:#e3ebf5}
+.bv-biz-chart g[data-m]{cursor:pointer}
+.bv-biz-chart .bar-rev{fill:#f0c068}.bv-biz-chart .bar-profit{fill:#4ade80}.bv-biz-chart .bar-loss{fill:#fb7185}
+.bv-biz-chart .dim{opacity:.55}
+.bv-biz-legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;color:#e3ebf5;font-size:13px}
+.bv-biz-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.bv-biz-chart-hint{margin-top:8px;font-size:12.5px;color:#a9bad0}
+/* 7 day collection columns */
+.bv-biz-days{display:flex;align-items:flex-end;gap:8px;height:170px}
+.bv-biz-day{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
+.bv-biz-day b{font-size:12px;color:#e3ebf5;font-weight:700}
+.bv-biz-day span.col{width:100%;max-width:34px;background:#5f8fc4;border-radius:7px 7px 3px 3px;min-height:6px}
+.bv-biz-day.today span.col{background:#f0c068}
+.bv-biz-day small{font-size:12px;color:#c2d0e2}
+/* Payment mode + ratios */
+.bv-biz-list{display:grid;gap:14px}
+.bv-biz-row{display:grid;grid-template-columns:1fr auto;gap:6px 10px;font-size:14.5px;color:#e3ebf5}
+.bv-biz-row strong{color:#fff}
+.bv-biz-track{grid-column:1/3;height:8px;background:#22405f;border-radius:99px;overflow:hidden}
+.bv-biz-track span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#d4a24e,#f2d58c)}
+.bv-biz-ratios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bv-biz-ratio{background:#0f2540;border:1px solid #2a4768;border-radius:14px;padding:12px}
+.bv-biz-ratio span{display:block;font-size:12.5px;color:#c2d0e2;line-height:1.3}
+.bv-biz-ratio strong{display:block;font-size:19px;color:#fff;margin-top:5px}
+/* Insights */
+.bv-biz-insights{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.bv-biz-insights li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:#e3ebf5;line-height:1.5;background:#0f2540;border:1px solid #2a4768;border-radius:12px;padding:11px 12px}
+.bv-biz-insights li:before{content:"\2022";color:#f0c068;font-weight:900;font-size:20px;line-height:1.1}
+/* Edit expenses */
+.bv-biz-edit summary{cursor:pointer;font-size:16px;font-weight:700;color:#fff;list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:44px}
+.bv-biz-edit summary::-webkit-details-marker{display:none}
+.bv-biz-edit summary:after{content:"\25BE";color:#f0c068;font-size:18px}
+.bv-biz-edit[open] summary:after{content:"\25B4"}
+.bv-biz-expenses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:10px}
+.bv-biz-expense{background:#0f2540;border:1px solid #2a4768;border-radius:14px;padding:14px}
+.bv-biz-expense label{font-size:13.5px;color:#e3ebf5;display:block;margin-bottom:8px;font-weight:600}
+.bv-biz-expense input{width:100%;background:#0b1d33;color:#f4f7fb;border:1px solid #3a5a7c;border-radius:10px;padding:10px 12px;font-size:16px;min-height:46px}
+.bv-biz-edit-actions{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.bv-biz-edit-actions span{font-size:13px;color:#c2d0e2}
+/* Summary table */
+.bv-biz-table{width:100%;border-collapse:collapse;font-size:14.5px}
+.bv-biz-table th,.bv-biz-table td{padding:12px 8px;border-bottom:1px solid #2a4768;text-align:left}
+.bv-biz-table th{color:#f0c068;font-weight:700;font-size:13px}.bv-biz-table td{color:#e3ebf5}
+.bv-biz-table td:nth-child(2),.bv-biz-table th:nth-child(2){text-align:right}
+.bv-biz-table td:nth-child(3),.bv-biz-table th:nth-child(3){text-align:right;color:#a9bad0}
+@media(max-width:1100px){.bv-biz-tiles,.bv-biz-costs,.bv-biz-expenses{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.bv-biz-grid{grid-template-columns:1fr}.bv-business-page{padding:12px 10px 100px}}
+@media(max-width:420px){.bv-biz-card{padding:14px}.bv-biz-tile,.bv-biz-cost{padding:12px}}
+</style>
+<script id="bagvault-business-overview-nav">
 (function(){
- const money=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(Number(n)||0);
- let page=null,active=false,month=new Date().toISOString().slice(0,7);
- const demo={collection:18450,salary:42000,rent:12000,electricity:3500,other:4500,monthlyRevenue:148000};
- function ensureNav(){}
+ 'use strict';
+ var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ var FULLMON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+ var PAGE_RE=/Profit\s*&\s*Loss|Business Overview/i;
+ function money(n){return new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(Number(n)||0)}
+ function short(n){var a=Math.abs(n),s=n<0?'-':'';if(a>=100000)return s+'\u20B9'+(a/100000).toFixed(a>=1000000?0:1).replace(/\.0$/,'')+'L';if(a>=1000)return s+'\u20B9'+Math.round(a/1000)+'K';return s+'\u20B9'+Math.round(a)}
+ function pct(n){return (Math.round(n*10)/10).toFixed(1).replace(/\.0$/,'')+'%'}
+ function nowMonth(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
+ function validMonth(m){return /^\d{4}-(0[1-9]|1[0-2])$/.test(m||'')}
+ function shiftMonth(m,delta){var p=m.split('-'),d=new Date(Number(p[0]),Number(p[1])-1+delta,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
+ function monthLabel(m){var p=m.split('-');return FULLMON[Number(p[1])-1]+' '+p[0]}
+ function monthShort(m){return MON[Number(m.split('-')[1])-1]}
+ function daysIn(m){var p=m.split('-');return new Date(Number(p[0]),Number(p[1]),0).getDate()}
+ function round100(n){return Math.round(n/100)*100}
+
+ // ---- Sample data (not connected to live records) ----
+ var edits={};
+ var today={collection:18450,previous:16200,bills:97,bagsStored:64,pendingAmount:3200,pendingBags:5,cash:7200,upi:9650,card:1600};
+ function sampleMonth(m){
+   var p=m.split('-'),s=Number(p[0])*12+Number(p[1]);
+   var revenue=s%6===2?round100(48000+(s*313)%9000):round100(112000+(s*7919)%52000);
+   var base={revenue:revenue,salary:42000,rent:12000,electricity:2800+(s*131)%1800,other:3000+(s*211)%2800};
+   var e=edits[m];
+   if(e){base.salary=e.salary;base.rent=e.rent;base.electricity=e.electricity;base.other=e.other}
+   base.expense=base.salary+base.rent+base.electricity+base.other;
+   base.profit=base.revenue-base.expense;
+   return base;
+ }
+ function lastSevenDays(){
+   var vals=[14200,16800,12900,19500,17300,16200,today.collection],out=[],d=new Date();
+   for(var i=6;i>=0;i--){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()-i);out.push({label:i===0?'Today':['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][x.getDay()],value:vals[6-i]})}
+   return out;
+ }
+
+ // ---- Rendering pieces ----
+ function heroHtml(m,d){
+   var kind=d.profit>0?'profit':d.profit<0?'loss':'even';
+   var pill=kind==='profit'?'\u25B2 PROFIT':kind==='loss'?'\u25BC LOSS':'= BREAK-EVEN';
+   var cls=kind==='profit'?'bv-biz-positive':kind==='loss'?'bv-biz-negative':'bv-biz-neutral';
+   var margin=d.revenue?d.profit/d.revenue*100:0;
+   var text=kind==='profit'?'Business is running well. After all expenses you keep '+pct(margin)+' of your revenue for '+monthLabel(m)+'.'
+     :kind==='loss'?'Expenses are higher than income in '+monthLabel(m)+'. You need '+money(Math.abs(d.profit))+' more revenue to break even.'
+     :'Income and expenses are equal in '+monthLabel(m)+'.';
+   return '<section class="bv-biz-card bv-biz-hero '+kind+'" aria-live="polite"><span class="bv-biz-pill">'+pill+'</span>'+
+     '<div class="bv-biz-hero-value '+cls+'">'+money(d.profit)+'</div>'+
+     '<div class="bv-biz-hero-text"><strong>Business status \u00B7 '+monthLabel(m)+'</strong><br>'+text+'</div></section>';
+ }
+ function tilesHtml(d){
+   var diff=today.previous?(today.collection-today.previous)/today.previous*100:0;
+   var up=diff>=0;
+   return '<div class="bv-biz-tiles">'+
+    '<article class="bv-biz-tile"><div class="t-label">Collected in last 24 hrs</div><div class="t-value">'+money(today.collection)+'</div><div class="t-note '+(up?'bv-biz-positive':'bv-biz-negative')+'">'+(up?'\u25B2 ':'\u25BC ')+pct(Math.abs(diff))+' vs previous 24 hrs</div></article>'+
+    '<article class="bv-biz-tile"><div class="t-label">Monthly revenue</div><div class="t-value">'+money(d.revenue)+'</div><div class="t-note">Total income this month</div></article>'+
+    '<article class="bv-biz-tile"><div class="t-label">Monthly expenses</div><div class="t-value">'+money(d.expense)+'</div><div class="t-note">Salary + rent + electricity + other</div></article>'+
+    '<article class="bv-biz-tile"><div class="t-label">Monthly profit</div><div class="t-value '+(d.profit>=0?'bv-biz-positive':'bv-biz-negative')+'">'+money(d.profit)+'</div><div class="t-note">Revenue \u2212 expenses</div></article></div>';
+ }
+ function costsHtml(m,d){
+   var items=[['Room Rent',d.rent],['Electricity Bill',d.electricity],['Other Expenses',d.other],['Employee Salaries',d.salary]];
+   return '<section class="bv-biz-card"><h2>Monthly Costs \u00B7 '+monthLabel(m)+'</h2><p class="bv-biz-desc">Room rent, electricity bill and other expenses for the selected month.</p><div class="bv-biz-costs">'+
+    items.map(function(it){var share=d.expense?it[1]/d.expense*100:0,ofRev=d.revenue?it[1]/d.revenue*100:0;
+      return '<div class="bv-biz-cost"><div class="c-name">'+it[0]+'</div><div class="c-val">'+money(it[1])+'</div><div class="c-pct">'+pct(ofRev)+' of revenue</div><div class="c-bar" title="'+pct(share)+' of total expenses"><span style="width:'+Math.max(3,share)+'%"></span></div></div>'}).join('')+
+    '</div><div class="bv-biz-formula"><strong>Profit</strong> = Revenue \u2212 (Salaries + Room Rent + Electricity + Other)<br>'+money(d.revenue)+' \u2212 '+money(d.expense)+' = <strong class="'+(d.profit>=0?'bv-biz-positive':'bv-biz-negative')+'">'+money(d.profit)+'</strong></div></section>';
+ }
+ function chartHtml(m){
+   var W=340,H=230,L=40,R=6,T=14,B=30,months=[],i;
+   for(i=5;i>=0;i--)months.push(shiftMonth(m,-i));
+   var data=months.map(function(k){return {m:k,d:sampleMonth(k)}});
+   var maxV=Math.max.apply(null,data.map(function(x){return x.d.revenue}));
+   var minV=Math.min(0,Math.min.apply(null,data.map(function(x){return x.d.profit})));
+   var step=20000;maxV=Math.ceil(maxV/step)*step;minV=minV<0?Math.floor(minV/step)*step:0;
+   var range=maxV-minV||1,ph=H-T-B;
+   function y(v){return T+(maxV-v)/range*ph}
+   var grid='',ticks=4;
+   for(i=0;i<=ticks;i++){var v=minV+range*i/ticks;grid+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v).toFixed(1)+'" y2="'+y(v).toFixed(1)+'" stroke="#2f4f72" stroke-width="1"/><text x="'+(L-5)+'" y="'+(y(v)+4).toFixed(1)+'" text-anchor="end">'+short(v)+'</text>'}
+   var zeroY=y(0).toFixed(1);
+   grid+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+zeroY+'" y2="'+zeroY+'" stroke="#7f9bbb" stroke-width="1.3"/>';
+   var gw=(W-L-R)/data.length,bw=Math.min(18,gw/2-4),bars='';
+   data.forEach(function(x,idx){
+     var cx=L+gw*idx+gw/2,sel=x.m===m,dim=sel?'':' dim';
+     var rv=y(x.d.revenue),rh=Math.max(1,y(0)-rv);
+     var pv=x.d.profit>=0?y(x.d.profit):y(0),ph2=Math.max(1,Math.abs(y(x.d.profit)-y(0)));
+     bars+='<g data-m="'+x.m+'" role="button" tabindex="0" aria-label="'+monthLabel(x.m)+': revenue '+money(x.d.revenue)+', profit '+money(x.d.profit)+'">'+
+       '<rect x="'+(L+gw*idx).toFixed(1)+'" y="'+T+'" width="'+gw.toFixed(1)+'" height="'+(H-T-B+4)+'" fill="'+(sel?'#ffffff12':'transparent')+'" rx="6"/>'+
+       '<rect class="bar-rev'+dim+'" x="'+(cx-bw-1.5).toFixed(1)+'" y="'+rv.toFixed(1)+'" width="'+bw+'" height="'+rh.toFixed(1)+'" rx="3"/>'+
+       '<rect class="'+(x.d.profit>=0?'bar-profit':'bar-loss')+dim+'" x="'+(cx+1.5).toFixed(1)+'" y="'+pv.toFixed(1)+'" width="'+bw+'" height="'+ph2.toFixed(1)+'" rx="3"/>'+
+       '<text class="m-lbl" x="'+cx.toFixed(1)+'" y="'+(H-9)+'" text-anchor="middle">'+monthShort(x.m)+'</text></g>';
+   });
+   return '<section class="bv-biz-card"><h2>Monthly Revenue &amp; Profit</h2><p class="bv-biz-desc">Last 6 months up to '+monthLabel(m)+'.</p>'+
+     '<svg class="bv-biz-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Column chart of monthly revenue and profit">'+grid+bars+'</svg>'+
+     '<div class="bv-biz-legend"><span><i style="background:#f0c068"></i>Revenue</span><span><i style="background:#4ade80"></i>Profit</span><span><i style="background:#fb7185"></i>Loss</span></div>'+
+     '<div class="bv-biz-chart-hint">Tip: tap a month to view its details.</div></section>';
+ }
+ function daysHtml(){
+   var arr=lastSevenDays(),mx=Math.max.apply(null,arr.map(function(a){return a.value}));
+   return '<section class="bv-biz-card"><h2>Daily Collection \u00B7 Last 7 Days</h2><p class="bv-biz-desc">Amount collected each day. Today shows the last 24 hours.</p><div class="bv-biz-days">'+
+    arr.map(function(a,i){return '<div class="bv-biz-day'+(i===arr.length-1?' today':'')+'"><b>'+short(a.value)+'</b><span class="col" style="height:'+Math.max(4,a.value/mx*100*0.72)+'%"></span><small>'+a.label+'</small></div>'}).join('')+'</div></section>';
+ }
+ function paymentHtml(){
+   var rows=[['UPI',today.upi],['Cash',today.cash],['Card',today.card]],total=today.upi+today.cash+today.card;
+   return '<section class="bv-biz-card"><h2>How Customers Paid</h2><p class="bv-biz-desc">Last 24 hours by payment mode.</p><div class="bv-biz-list">'+
+    rows.map(function(r){return '<div class="bv-biz-row"><span>'+r[0]+'</span><strong>'+money(r[1])+' \u00B7 '+pct(total?r[1]/total*100:0)+'</strong><div class="bv-biz-track"><span style="width:'+Math.max(3,total?r[1]/total*100:0)+'%"></span></div></div>'}).join('')+'</div></section>';
+ }
+ function ratiosHtml(m,d){
+   var margin=d.revenue?d.profit/d.revenue*100:0,costRatio=d.revenue?d.expense/d.revenue*100:0;
+   var avgDaily=d.revenue/daysIn(m),avgBill=today.bills?today.collection/today.bills:0;
+   var cells=[['Profit margin',pct(margin)],['Expenses vs revenue',pct(costRatio)],['Break-even revenue',money(d.expense)],['Avg. revenue per day',money(avgDaily)],['Bags stored now',String(today.bagsStored)],['Pending payments',money(today.pendingAmount)+' ('+today.pendingBags+' bags)'],['Bills in last 24 hrs',String(today.bills)],['Average bill value',money(avgBill)]];
+   return '<section class="bv-biz-card"><h2>Key Numbers</h2><p class="bv-biz-desc">Simple measures to understand business health.</p><div class="bv-biz-ratios">'+
+    cells.map(function(c){return '<div class="bv-biz-ratio"><span>'+c[0]+'</span><strong>'+c[1]+'</strong></div>'}).join('')+'</div></section>';
+ }
+ function insightsHtml(m,d){
+   var prev=sampleMonth(shiftMonth(m,-1)),list=[],ch=prev.revenue?(d.revenue-prev.revenue)/prev.revenue*100:0;
+   list.push(d.profit>=0?'Profit for '+monthLabel(m)+' is '+money(d.profit)+'. Good job keeping costs under control.':'Loss for '+monthLabel(m)+' is '+money(Math.abs(d.profit))+'. Review costs or increase collections.');
+   list.push('Revenue is '+(ch>=0?'up ':'down ')+pct(Math.abs(ch))+' compared to '+monthLabel(shiftMonth(m,-1))+'.');
+   var parts=[['Employee salaries',d.salary],['Room rent',d.rent],['Electricity bill',d.electricity],['Other expenses',d.other]].sort(function(a,b){return b[1]-a[1]})[0];
+   list.push('Biggest expense: '+parts[0]+' ('+money(parts[1])+', '+pct(d.expense?parts[1]/d.expense*100:0)+' of all costs).');
+   if(today.pendingAmount>0)list.push(money(today.pendingAmount)+' is still pending from '+today.pendingBags+' bags. Follow up to collect it.');
+   return '<section class="bv-biz-card"><h2>What This Means</h2><p class="bv-biz-desc">Quick points for the owner.</p><ul class="bv-biz-insights">'+list.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul></section>';
+ }
+ function editHtml(m,d){
+   var f=[['Employee salaries','salary'],['Room rent','rent'],['Electricity bill','electricity'],['Other expenses','other']];
+   return '<section class="bv-biz-card"><details class="bv-biz-edit"><summary>Edit expenses for '+monthLabel(m)+'</summary><div class="bv-biz-expenses">'+
+    f.map(function(x){return '<div class="bv-biz-expense"><label for="bv-exp-'+x[1]+'">'+x[0]+' (\u20B9)</label><input id="bv-exp-'+x[1]+'" type="number" inputmode="decimal" min="0" step="0.01" data-bv-expense="'+x[1]+'" value="'+d[x[1]]+'"></div>'}).join('')+
+    '</div><div class="bv-biz-edit-actions"><span>Changes are kept for this session only (sample data).</span><button class="btn btn-primary" id="bv-biz-recalc" type="button">Update Summary</button></div></details></section>';
+ }
+ function tableHtml(m,d){
+   var rows=[['Monthly Revenue',d.revenue,'Income'],['Employee Salaries',d.salary,'Expense'],['Room Rent',d.rent,'Expense'],['Electricity Bill',d.electricity,'Expense'],['Other Expenses',d.other,'Expense']];
+   return '<section class="bv-biz-card"><h2>Summary \u00B7 '+monthLabel(m)+'</h2><table class="bv-biz-table"><thead><tr><th>Item</th><th>Amount</th><th>Type</th></tr></thead><tbody>'+
+    rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+money(r[1])+'</td><td>'+r[2]+'</td></tr>'}).join('')+
+    '<tr><td><strong>'+(d.profit>=0?'Net Profit':'Net Loss')+'</strong></td><td><strong class="'+(d.profit>=0?'bv-biz-positive':'bv-biz-negative')+'">'+money(d.profit)+'</strong></td><td>Result</td></tr></tbody></table></section>';
+ }
+
+ var page=null,active=false,month=nowMonth();
  function render(){
-   const expense=demo.salary+demo.rent+demo.electricity+demo.other,profit=demo.monthlyRevenue-expense;
-   return `<div class="bv-business-page">
-    <div class="bv-biz-head"><div><h1>Business Overview</h1><p>Track collections, monthly costs and business profitability.</p></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="bv-biz-demo">Sample data · Not connected to live records</span><input class="bv-biz-month" id="bv-biz-month" type="month" value="${month}" aria-label="Select month"></div></div>
-    <div class="bv-biz-kpis">
-      <article class="bv-biz-card"><div class="bv-biz-kpi-label">↗ Collections · Last 24 hours</div><div class="bv-biz-kpi-value">${money(demo.collection)}</div><div class="bv-biz-kpi-note">Collected in the last rolling 24-hour window</div></article>
-      <article class="bv-biz-card"><div class="bv-biz-kpi-label">▣ Monthly Revenue</div><div class="bv-biz-kpi-value">${money(demo.monthlyRevenue)}</div><div class="bv-biz-kpi-note">Illustrative monthly business income</div></article>
-      <article class="bv-biz-card"><div class="bv-biz-kpi-label">↘ Monthly Expenses</div><div class="bv-biz-kpi-value">${money(expense)}</div><div class="bv-biz-kpi-note">Salary + rent + electricity + other</div></article>
-      <article class="bv-biz-card"><div class="bv-biz-kpi-label">✦ Net Profit / Loss</div><div class="bv-biz-kpi-value ${profit>=0?'bv-biz-positive':'bv-biz-negative'}">${money(profit)}</div><div class="bv-biz-kpi-note">${profit>=0?'Business is profitable':'Business is running at a loss'} · Sample calculation</div></article>
-    </div>
-    <div class="bv-biz-grid">
-      <section class="bv-biz-card"><h2>Collection & Expense Trend</h2><p class="bv-biz-desc">Sample monthly comparison · values will use selected month data</p><div class="bv-biz-bars">
-      ${[['Jun',76,42],['Jul',62,49],['Aug',85,55],['Sep',68,61],['Oct',91,58],['Nov',79,50]].map(a=>`<div class="bv-biz-bar-col"><div class="bv-biz-bar-stack"><div class="bv-biz-bar" style="height:${a[1]}%"></div><div class="bv-biz-bar exp" style="height:${a[2]}%"></div></div><small>${a[0]}</small></div>`).join('')}
-      </div><div class="bv-biz-legend"><span><i style="background:#d4a24e"></i>Collection / Revenue</span><span><i style="background:#6395cc"></i>Expenses</span></div></section>
-      <section class="bv-biz-card"><h2>Expense Breakdown</h2><p class="bv-biz-desc">Selected month · editable sample values</p><div class="bv-biz-breakdown">
-      ${[['Employee Salaries',demo.salary],['Room Rent',demo.rent],['Electricity Bill',demo.electricity],['Other Expenses',demo.other]].map(([name,val])=>`<div class="bv-biz-break-row"><span>${name}</span><strong>${money(val)}</strong><div class="bv-biz-break-track"><span style="width:${Math.max(4,val/expense*100)}%"></span></div></div>`).join('')}
-      </div></section>
-    </div>
-    <section class="bv-biz-card" style="margin-bottom:16px"><h2>Monthly Operating Expenses</h2><p class="bv-biz-desc">Enter expenses for the selected month. This sample calculates profit locally; saving to Supabase will be added after database schema confirmation.</p><div class="bv-biz-expenses">
-      ${[['Employee salaries','salary'],['Room rent','rent'],['Electricity bill','electricity'],['Other expenses','other']].map(([label,key])=>`<div class="bv-biz-expense"><label>${label}</label><input type="number" min="0" step="0.01" data-bv-expense="${key}" value="${demo[key]}"><small>₹ INR · ${month}</small></div>`).join('')}
-    </div><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px"><span style="color:#91aac4;font-size:12px">Profit = Revenue − Total Operating Expenses</span><button class="btn btn-primary" id="bv-biz-recalc" type="button">Recalculate Summary</button></div></section>
-    <section class="bv-biz-card"><h2>Selected Month Summary</h2><p class="bv-biz-desc">Illustrative figures for ${month} · live data integration pending</p><table class="bv-biz-table"><thead><tr><th>Particular</th><th>Amount</th><th>Status</th></tr></thead><tbody>
-    <tr><td>Monthly Revenue</td><td>${money(demo.monthlyRevenue)}</td><td><span class="bv-biz-status">Sample</span></td></tr><tr><td>Employee Salaries</td><td>${money(demo.salary)}</td><td><span class="bv-biz-status">Sample</span></td></tr><tr><td>Room Rent</td><td>${money(demo.rent)}</td><td><span class="bv-biz-status">Sample</span></td></tr><tr><td>Electricity Bill</td><td>${money(demo.electricity)}</td><td><span class="bv-biz-status">Sample</span></td></tr><tr><td>Other Expenses</td><td>${money(demo.other)}</td><td><span class="bv-biz-status">Sample</span></td></tr><tr><td><strong>Net Profit / Loss</strong></td><td><strong class="${profit>=0?'bv-biz-positive':'bv-biz-negative'}">${money(profit)}</strong></td><td><span class="bv-biz-status">Calculated</span></td></tr></tbody></table></section>
-   </div>`;
+   var d=sampleMonth(month);
+   return '<div class="bv-business-page">'+
+    '<div class="bv-biz-head"><div><h1>Profit &amp; Loss</h1><p>See how your business is running.</p><span class="bv-biz-demo">Sample data \u00B7 not connected to live records</span></div>'+
+    '<div class="bv-biz-filter"><label for="bv-biz-month">Select month</label><input class="bv-biz-month" id="bv-biz-month" type="month" value="'+month+'" aria-label="Select month"></div></div>'+
+    '<div class="bv-biz-stack">'+heroHtml(month,d)+tilesHtml(d)+costsHtml(month,d)+chartHtml(month)+
+    '<div class="bv-biz-grid">'+daysHtml()+paymentHtml()+'</div>'+
+    '<div class="bv-biz-grid">'+ratiosHtml(month,d)+insightsHtml(month,d)+'</div>'+
+    tableHtml(month,d)+editHtml(month,d)+'</div></div>';
+ }
+ function draw(keepOpen){
+   if(!page)return;
+   var wasOpen=keepOpen&&page.querySelector('.bv-biz-edit[open]');
+   page.innerHTML=render();
+   if(wasOpen){var det=page.querySelector('.bv-biz-edit');if(det)det.open=true}
+   bind();
+ }
+ function pick(m){if(validMonth(m)){month=m;draw(false)}}
+ function bind(){
+   var mi=page.querySelector('#bv-biz-month');
+   if(mi)mi.addEventListener('change',function(e){pick(e.target.value)});
+   page.querySelectorAll('.bv-biz-chart g[data-m]').forEach(function(g){
+     g.addEventListener('click',function(){pick(g.getAttribute('data-m'))});
+     g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(g.getAttribute('data-m'))}});
+   });
+   var btn=page.querySelector('#bv-biz-recalc');
+   if(btn)btn.addEventListener('click',function(){
+     var cur=sampleMonth(month),next={};
+     page.querySelectorAll('[data-bv-expense]').forEach(function(inp){var v=Number(inp.value);next[inp.getAttribute('data-bv-expense')]=isFinite(v)&&v>=0?v:0});
+     edits[month]={salary:next.salary!=null?next.salary:cur.salary,rent:next.rent!=null?next.rent:cur.rent,electricity:next.electricity!=null?next.electricity:cur.electricity,other:next.other!=null?next.other:cur.other};
+     draw(false);
+   });
  }
  function open(){
-   active=true;const shell=document.querySelector('.shell'),content=shell&&shell.querySelector('.content');if(!content)return;
+   var shell=document.querySelector('.shell'),content=shell&&shell.querySelector(':scope > .content:not(.bv-business-content)');
+   if(!content)return;
+   active=true;
    content.dataset.bvOriginalDisplay=content.style.display;content.style.display='none';
-   if(!page){page=document.createElement('div');page.className='content bv-business-content';page.innerHTML=render();shell.appendChild(page)}
-   else {page.style.display='';page.innerHTML=render()}
-   document.querySelectorAll('.sidebar .nav-item').forEach(b=>b.classList.toggle('active',!!b.dataset.bvBusinessNav));
-   page.querySelector('#bv-biz-month').addEventListener('change',e=>{month=e.target.value||month;page.innerHTML=render();bindInputs()});
-   bindInputs();
- }
- function bindInputs(){
-   page.querySelectorAll('[data-bv-expense]').forEach(input=>input.addEventListener('change',()=>{demo[input.dataset.bvExpense]=Math.max(0,Number(input.value)||0)}));
-   page.querySelector('#bv-biz-recalc')?.addEventListener('click',()=>{page.innerHTML=render();bindInputs()});
+   if(!page){page=document.createElement('div');page.className='content bv-business-content';shell.appendChild(page)}
+   else page.style.display='';
+   draw(false);
+   window.scrollTo(0,0);
  }
  function restore(){
    active=false;
    if(page)page.style.display='none';
-   const content=document.querySelector('.shell>.content');
+   var content=document.querySelector('.shell>.content:not(.bv-business-content)');
    if(content){
      content.style.display=content.dataset.bvOriginalDisplay||'';
-     // The final mobile CSS hides the original React content while this marker exists.
-     // Remove it on exit or native pages remain hidden even after display is restored.
+     // The mobile CSS hides the React content while this marker exists; remove it on exit.
      delete content.dataset.bvOriginalDisplay;
    }
-   // React owns native active-nav styling; don't clear its state classes here.
  }
- function syncNativeNavigation(){
-   const activeDesktop=[...document.querySelectorAll('.sidebar .nav-item.active')].some(b=>b.textContent.trim().includes('Business Overview'));
-   const activeMobile=[...document.querySelectorAll('.admin-mobile-nav .admin-mobile-nav-item.on, .bottom-nav button.on')].some(b=>b.textContent.trim().includes('Business Overview'));
-   if(activeDesktop||activeMobile){if(!active)open();}
+ function onBusinessNav(){
+   var desk=[].some.call(document.querySelectorAll('.sidebar .nav-item.active'),function(b){return PAGE_RE.test(b.textContent||'')});
+   var mob=[].some.call(document.querySelectorAll('.admin-mobile-nav .admin-mobile-nav-item.on, .bottom-nav button.on'),function(b){return PAGE_RE.test(b.textContent||'')});
+   return desk||mob;
+ }
+ function sync(){
+   if(onBusinessNav()){if(!active)open()}
    else if(active)restore();
  }
- const obs=new MutationObserver(()=>{ensureNav();syncNativeNavigation()});
+ var queued=false;
+ var obs=new MutationObserver(function(){
+   if(queued)return;queued=true;
+   requestAnimationFrame(function(){queued=false;sync()});
+ });
  obs.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
- setTimeout(syncNativeNavigation,0);
-})();
-</script>tionObserver(ensureNav);obs.observe(document.body,{childList:true,subtree:true});ensureNav();
+ setTimeout(sync,0);
 })();
 </script>
 <style id="bagvault-premium-mobile-fix">
@@ -3514,5 +3707,89 @@ html,body,#root{min-height:100%;width:100%;max-width:100%;overflow-x:hidden}
 }
 @media (min-width:961px){
   .shell>.bv-business-content{position:relative!important;inset:auto!important;height:auto!important;overflow:visible!important}
+}
+</style>
+
+<style id="bagvault-mobile-simple-theme">
+/* Simple mobile theme: one solid navy background, high-contrast text, readable sizes.
+   Mobile only (<=960px). Layout, positions and behaviour are not changed. */
+@media (max-width:960px){
+  :root{
+    --bvm-bg:#0b1a2e;--bvm-card:#132a45;--bvm-card-2:#0f2540;--bvm-line:#2a4768;
+    --bvm-text:#f4f7fb;--bvm-muted:#c2d0e2;--bvm-accent:#f0c068;
+    --text:#f4f7fb;--muted:#c2d0e2;--faint:#a9bad0;--line:#2a4768;--line-strong:#3a5a7c;
+  }
+  html,body{background:var(--bvm-bg)!important;background-image:none!important;color:var(--bvm-text)!important}
+  body{font-size:15px!important;line-height:1.5!important}
+  body::before,body::after,.content::before{display:none!important;content:none!important}
+  #bv-bg{display:none!important}
+  .shell,.content,.page{background:transparent!important}
+
+  /* Text sizes and colours */
+  h1,.page-title h1{font-size:22px!important;line-height:1.25!important;color:#fff!important}
+  h2,.card-head h2{font-size:18px!important;line-height:1.3!important;color:#fff!important}
+  h3{font-size:16px!important;color:#fff!important}
+  p,.page-title p,.card-head p,.lead{font-size:14.5px!important;color:var(--bvm-muted)!important}
+  label,small,.kpi span,.kpi small,.info-cell span,.tag-meta dt{font-size:13px!important;color:var(--bvm-muted)!important}
+  .kpi strong,.info-cell strong,.action strong,.tag-who strong,.device-main strong{font-size:17px!important;color:#fff!important}
+  input,select,textarea{font-size:16px!important;color:var(--bvm-text)!important}
+  input::placeholder,textarea::placeholder{color:#8fa3bb!important}
+
+  /* Solid, simple cards (no blur, no glass) */
+  .card,.auth-card,.info-cell,.record-item,.device,.action,.tag,.empty,.empty-state,
+  .shift-box,.step-note,.admin-notice,.toolbar,.segmented,.kpi,
+  .page .card,.page .info-cell,.page .shift-box,.page .step-note,.page .admin-notice{
+    background:var(--bvm-card)!important;
+    border:1px solid var(--bvm-line)!important;
+    box-shadow:0 6px 16px rgba(2,8,23,.25)!important;
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+    color:var(--bvm-text)!important;
+  }
+  input,select,textarea{
+    background:#0b1d33!important;border:1px solid #3a5a7c!important;border-radius:12px!important;
+  }
+  input:focus,select:focus,textarea:focus{border-color:var(--bvm-accent)!important;outline:none!important;box-shadow:0 0 0 3px rgba(240,192,104,.25)!important}
+
+  /* Header and bottom navigation: solid and easy to read */
+  .mobile-top{
+    background:#0d2038!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+    border-bottom:1px solid var(--bvm-line)!important;box-shadow:none!important;
+  }
+  .shell .bottom-nav,.shell .admin-mobile-nav.bottom-nav,.bottom-nav,.admin-mobile-nav{
+    background:#0d2038!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+    border:1px solid var(--bvm-line)!important;box-shadow:0 -4px 18px rgba(2,8,23,.35)!important;
+  }
+  .bottom-nav>button,.admin-mobile-nav .admin-mobile-nav-item{
+    color:var(--bvm-muted)!important;font-size:11px!important;font-weight:700!important;
+  }
+  .admin-mobile-nav .admin-mobile-nav-item .icon,.bottom-nav button .icon{color:var(--bvm-muted)!important}
+  .shell .bottom-nav>button.on,.admin-mobile-nav .admin-mobile-nav-item.on{
+    background:var(--bvm-accent)!important;color:#0b1a2e!important;
+  }
+  .shell .bottom-nav>button.on .icon,.admin-mobile-nav .admin-mobile-nav-item.on .icon{color:#0b1a2e!important;filter:none!important}
+
+  /* Business / Profit & Loss page on mobile */
+  .shell>.bv-business-content,.bv-business-content{background:var(--bvm-bg)!important;background-image:none!important}
+  .shell .bv-business-page{background:transparent!important;font-size:15px!important}
+  .shell .bv-business-page .bv-biz-card{
+    background:var(--bvm-card)!important;border:1px solid var(--bvm-line)!important;
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  }
+  .shell .bv-business-page .bv-biz-hero.profit{background:linear-gradient(145deg,#12382f,#132a45)!important;border:2px solid #2f8f5b!important}
+  .shell .bv-business-page .bv-biz-hero.loss{background:linear-gradient(145deg,#41202c,#132a45)!important;border:2px solid #c4475a!important}
+  .shell .bv-business-page .bv-biz-hero.even{background:linear-gradient(145deg,#3a3016,#132a45)!important;border:2px solid #b98a2f!important}
+  .shell .bv-business-page .bv-biz-tiles{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .shell .bv-business-page .bv-biz-costs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .shell .bv-business-page .bv-biz-expenses{grid-template-columns:minmax(0,1fr)!important}
+  .shell .bv-business-page .bv-biz-ratios{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .shell .bv-business-page .bv-biz-table{display:table!important;overflow:visible!important;white-space:normal!important}
+  .shell .bv-business-page .bv-biz-tile,.shell .bv-business-page .bv-biz-cost{min-width:0}
+  .shell .bv-business-page h1{font-size:23px!important}
+  .shell .bv-business-page h2{font-size:18px!important}
+  .shell .bv-business-page .bv-biz-head{flex-direction:column;align-items:stretch!important;gap:12px}
+  .shell .bv-business-page .bv-biz-filter{width:100%}
+}
+@media (max-width:360px){
+  .shell .bv-business-page .bv-biz-tiles,.shell .bv-business-page .bv-biz-costs{grid-template-columns:minmax(0,1fr)!important}
 }
 </style>
