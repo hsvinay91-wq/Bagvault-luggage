@@ -5,6 +5,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta name="theme-color" content="#030b16" />
 <title>BagVault | Smart Luggage Storage</title>
+<script id="bv-boot-guard">
+(function(){
+  var errs=[],panel=null;
+  function note(m){m=String(m||'').slice(0,240);if(errs.indexOf(m)<0&&errs.length<4)errs.push(m)}
+  addEventListener('error',function(e){note((e.message||'Script error')+(e.filename?' ('+String(e.filename).split('/').pop()+':'+e.lineno+')':''))},true);
+  addEventListener('unhandledrejection',function(e){var r=e&&e.reason;note('Promise: '+((r&&r.message)||r))});
+  function rootText(){var r=document.getElementById('root');if(!r)return null;return String(r.innerText!==undefined?r.innerText:r.textContent||'').replace(/\s+/g,' ').trim()}
+  function healthy(){var r=document.getElementById('root');if(!r)return true;var t=rootText();return !r.querySelector('.bv-splash')&&t.length>=8&&!/Checking secure session/i.test(t)}
+  function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+  function show(slow){
+    if(panel||healthy())return;
+    panel=document.createElement('div');panel.id='bv-boot-fail';
+    panel.setAttribute('style','position:fixed;left:0;right:0;bottom:0;z-index:2147483000;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));background:#0e1523;border-top:1px solid #2f3a52;color:#e8ecf4;font:500 14px/1.5 -apple-system,system-ui,Roboto,sans-serif;box-shadow:0 -12px 30px rgba(0,0,0,.6)');
+    var b='display:block;width:100%;min-height:48px;margin-top:10px;border-radius:14px;font:700 15px system-ui,sans-serif;border:0;';
+    panel.innerHTML='<strong style="font-size:16px;color:#fff">'+(slow?'BagVault is taking longer than usual':'BagVault could not start')+'</strong>'+
+      '<div style="margin-top:6px;color:#a7b0c0">Tap Reload. If this keeps happening, open the link in Safari or Chrome directly (not inside Google, WhatsApp or Instagram).</div>'+
+      (errs.length?'<div style="margin-top:8px;font-size:12px;color:#ffb3a3;word-break:break-word">Error: '+esc(errs.join(' | '))+'</div>':'')+
+      '<button type="button" id="bv-boot-reload" style="'+b+'background:#f0d49a;color:#1b1407">Reload</button>'+
+      '<button type="button" id="bv-boot-clear" style="'+b+'background:transparent;color:#f0d49a;border:1px solid #6b5326">Clear saved login and reload</button>';
+    document.body.appendChild(panel);
+    document.getElementById('bv-boot-reload').onclick=function(){location.reload()};
+    document.getElementById('bv-boot-clear').onclick=function(){
+      try{Object.keys(localStorage).forEach(function(k){if(/^sb-|supabase/i.test(k))localStorage.removeItem(k)})}catch(e){}
+      try{sessionStorage.clear()}catch(e){}
+      location.reload();
+    };
+  }
+  function hide(){if(panel&&healthy()){panel.remove();panel=null}}
+  var T=window.__bvGuardMs||[9000,18000];
+  setTimeout(function(){show(false)},T[0]);
+  setTimeout(function(){show(true)},T[1]);
+  setInterval(hide,2000);
+})();
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23d4a24c'/%3E%3Ctext x='50' y='70' font-size='62' font-weight='800' text-anchor='middle' fill='%23071526' font-family='Arial'%3EB%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -3876,7 +3910,7 @@ html,body,#root{min-height:100%;width:100%;max-width:100%;overflow-x:hidden}
   .shell .bv-business-page .bv-biz-month,.shell .bv-business-page .bv-biz-expense input{background:#0a101b!important;border:1px solid var(--bvm-line-2)!important;border-radius:14px!important;padding:11px 14px!important}
 
   /* Business-themed animated background in gold: luggage, rupee coins, rising bars, trend line */
-  #bv-bg{display:block!important;opacity:1}
+  #bv-bg{display:block!important;opacity:1;background:linear-gradient(180deg,#0b101c 0%,#070b13 55%,#060910 100%)!important}
   #bv-bg .g,#bv-bg .ring,#bv-bg .route{display:none!important}
   #bv-bg .ic{color:#d4a64f!important;opacity:.12!important}
   #bv-bg .bvb{display:block}
