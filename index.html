@@ -4328,3 +4328,87 @@ td{background:#fff!important;border-color:#e2e8f0!important}
   #bv-bg .bvb-coin,#bv-bg .bvb-bars rect,#bv-bg .bvb-trend path{animation:none!important}
 }
 </style>
+
+<style id="bagvault-real-white-theme-overhaul">
+/* Full component-level white theme. Keep existing animated background script untouched. */
+:root{
+ --bvm-bg:#ffffff!important;--bvm-panel:#ffffff!important;--bvm-card:#ffffff!important;
+ --bvm-text:#172438!important;--bvm-muted:#64748b!important;--bvm-line:#dce4ee!important;
+ --bvm-hair:#e5eaf1!important;--bvm-gold:#c99a28!important;--bvm-gold-soft:#9a7015!important;
+}
+html,body,#root,.shell,.content,.page,.bv-business-content,.bv-business-page{
+ background:#fff!important;color:#172438!important;
+}
+.page,.auth,.bv-business-page{background:#fff!important;color:#172438!important}
+.page *:not(svg):not(path):not(.bvb):not(.bvb-coin):not(.bvb-bars):not(.bvb-trend){
+ --text:#172438; --muted:#64748b;
+}
+.card,.panel,.auth-card,.stat-card,.metric-card,.tile,.section-card,.table-wrap,
+.form-card,.modal-card,.employee-card,.dashboard-card,.kpi,.action,.info-cell,
+.tag-who,.record-item,.device-main,.step-note,.empty,.payslip-card,
+.bv-biz-card,.bv-biz-tile,.bv-biz-cost,.bv-biz-ratio,.bv-biz-expense,
+.bv-biz-formula,.bv-biz-insights li,.employee-panel,.attendance-panel,
+.salary-panel,.payment-panel,.calendar-panel,.month-card,.detail-card{
+ background:#fff!important;color:#172438!important;
+ border:1px solid #dce4ee!important;
+ box-shadow:0 5px 18px rgba(26,43,66,.07)!important;
+}
+.page [class*="card"],.page [class*="panel"],.page [class*="tile"],
+.page [class*="section"],.page [class*="salary"],.page [class*="payroll"],
+.page [class*="attendance"],.page [class*="employee"],.page [class*="expense"],
+.page [class*="formula"],.page [class*="ratio"],.page [class*="insight"]{
+ background-color:#fff!important;color:#172438!important;
+ border-color:#dce4ee!important;
+}
+.page [class*="calendar"],.page [class*="month-grid"],.page [class*="day-grid"],
+.page [class*="date-cell"],.page [class*="attendance-day"]{
+ background:#fff!important;color:#172438!important;border-color:#e2e8f0!important;
+}
+.page [class*="calendar"] [class*="day"],.page [class*="attendance"] [class*="day"]{
+ background:#f8fafc!important;color:#243449!important;
+}
+input,select,textarea,.field input,.field select,.field textarea,
+.bv-biz-month,.bv-biz-expense input,.dd-menu,.dropdown-menu,.select-menu{
+ background:#fff!important;color:#172438!important;
+ -webkit-text-fill-color:#172438!important;border:1px solid #bdc9d8!important;
+ box-shadow:0 1px 3px rgba(20,35,55,.04)!important;
+}
+select option{background:#fff!important;color:#172438!important}
+input::placeholder,textarea::placeholder{color:#7c8a9b!important;opacity:1!important}
+label,.field>span,h1,h2,h3,h4,h5,p,small,.muted,.subtle,.lead,
+.page-title,.section-title,.card-title,.form-label,.employee-name,
+.stat-label,.metric-label,.table-label{color:#243449!important}
+.btn-primary,.btn.btn-primary,.button-primary,button.primary,.btn-gold,
+button[type=submit]{
+ background:linear-gradient(135deg,#f4d77d,#d5a632)!important;
+ color:#273244!important;border:1px solid #c99a28!important;
+ box-shadow:0 4px 12px rgba(201,154,40,.16)!important;
+}
+.btn-secondary,.btn-outline,button.secondary,.btn:not(.btn-primary){
+ background:#fff!important;color:#34465d!important;border:1px solid #cbd5e1!important;
+}
+.bottom-nav,.admin-mobile-nav,.mobile-top,.topbar,.sidebar{
+ background:#fff!important;color:#243449!important;border-color:#e2e8f0!important;
+ box-shadow:0 4px 14px rgba(26,43,66,.06)!important;
+}
+.bottom-nav>button,.admin-mobile-nav-item,.mobile-top-btn{
+ background:#fff!important;color:#34465d!important;border-color:#e2e8f0!important;
+}
+.bottom-nav>button.on,.admin-mobile-nav-item.on,.bottom-nav>button.active,
+.admin-mobile-nav-item.active{
+ background:#fff7df!important;color:#8a6412!important;border-color:#ead49a!important;
+}
+.payslip-net,.payslip-print-area,.bv-biz-formula,.bv-biz-track,.bv-biz-cost .c-bar{
+ background:#fff!important;color:#172438!important;border-color:#dce4ee!important;
+}
+.bv-biz-insights li,.bv-biz-ratio,.bv-biz-expense,.bv-biz-card,.bv-biz-tile,.bv-biz-cost{
+ background:#fff!important;color:#172438!important;border-color:#dce4ee!important;
+}
+table,thead,tbody,tr,th,td{color:#243449!important}
+table{background:#fff!important}th{background:#f1f5f9!important}
+td{background:#fff!important;border-color:#e2e8f0!important}
+.alert-error{background:#fff1f2!important;color:#9f1239!important;border-color:#fecdd3!important}
+.alert-success{background:#ecfdf5!important;color:#166534!important;border-color:#bbf7d0!important}
+.alert-info{background:#eff6ff!important;color:#1d4ed8!important;border-color:#bfdbfe!important}
+.badge,.pill,.session-chip{background:#fff7df!important;color:#8a6412!important;border:1px solid #ead49a!important}
+</style>
