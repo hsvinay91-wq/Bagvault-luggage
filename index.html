@@ -3179,6 +3179,85 @@ html,body{
 @media(max-width:560px){.employee-profile-wrap{gap:12px}.employee-welcome{padding:19px 17px;border-radius:18px}.employee-welcome-title{font-size:23px}.employee-profile-card{padding:16px!important}}
 @media(prefers-reduced-motion:reduce){.employee-welcome,.employee-welcome-kicker,.employee-welcome-title,.employee-welcome-subtitle,.employee-welcome-orbit{animation:none!important}}
 </style>
+
+<style id="bagvault-unified-glass-gold-theme">
+/* Unified premium glass + ivory + gold theme across Admin, Employee and login.
+   Deliberately does not modify #bv-bg or any background animation/keyframes. */
+:root{
+ --surface:rgba(250,252,255,.94)!important;
+ --text:#152338!important;--muted:#52647a!important;--faint:#71839a!important;
+ --line:rgba(189,202,220,.78)!important;--line-strong:#b4c4d8!important;
+ --brass:#c99732!important;--brass-2:#e8bf65!important;--brass-soft:#fff4d7!important;
+ --shadow-1:0 8px 24px rgba(1,9,24,.16)!important;
+ --shadow-2:0 14px 36px rgba(1,9,24,.2)!important;
+}
+body{color:#152338!important}
+.auth-card,.page .card,.page .kpi,.page .action,.page .info-cell,
+.page .tag-who,.page .record-item,.page .device-main,.page .step-note,
+.page .empty,.page .panel,.page .table-wrap,.page .modal-card,
+.shell .bv-business-page .bv-biz-tile,.shell .bv-business-page .bv-biz-cost,
+.shell .bv-business-page .bv-biz-hero{
+ background:rgba(248,251,255,.94)!important;
+ color:#152338!important;border:1px solid rgba(218,228,240,.9)!important;
+ box-shadow:0 10px 28px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.95)!important;
+ backdrop-filter:blur(16px) saturate(1.2)!important;
+ -webkit-backdrop-filter:blur(16px) saturate(1.2)!important;
+}
+h1,h2,h3,h4,.page-title h1,.card-head h2,.kpi strong,.action strong,
+.tag-who strong,.info-cell strong,.device-main strong,.step-note h3,
+.empty strong,.auth-card h2{color:#152338!important}
+p,.page-title p,.card-head p,.kpi span,.kpi small,.tag-who span,
+.tag-meta dt,.tag-note,.info-cell span,.device-main span,.record-item p,
+.auth-card .lead,.auth-card .auth-foot{color:#52647a!important}
+.page,.content{color:#152338!important}
+.field>span,label.field>span{color:#31445c!important}
+input,select,textarea,.field input,.field select,.field textarea,
+.auth input,.auth select,.auth textarea,
+.shell .bv-business-page .bv-biz-month,
+.shell .bv-business-page .bv-biz-expense input{
+ background:rgba(255,255,255,.97)!important;color:#152338!important;
+ -webkit-text-fill-color:#152338!important;border:1px solid #b8c7d9!important;
+ box-shadow:inset 0 1px 2px rgba(20,40,65,.04)!important;
+}
+input::placeholder,textarea::placeholder{color:#71839a!important;-webkit-text-fill-color:#71839a!important}
+input:focus,select:focus,textarea:focus{
+ outline:none!important;border-color:#c99732!important;
+ box-shadow:0 0 0 3px rgba(201,151,50,.18)!important;
+}
+.btn-primary,.btn-gold,.btn-primary:disabled,.auth-card .btn-primary{
+ background:linear-gradient(135deg,#f1d27e 0%,#d4a443 55%,#c18a25 100%)!important;
+ color:#241a09!important;border:1px solid #c99732!important;
+ box-shadow:0 7px 18px rgba(190,139,40,.22)!important;
+}
+.btn:not(.btn-primary):not(.btn-gold),button:not(.btn-primary):not(.btn-gold){
+ color:#25374d!important;border-color:#c7d3e1!important;
+}
+.sidebar,.mobile-top,.topbar,.admin-mobile-nav,.bottom-nav{
+ background:rgba(10,19,34,.88)!important;
+ border-color:rgba(212,166,79,.28)!important;
+ backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;
+}
+.sidebar,.mobile-top,.topbar,.admin-mobile-nav,.bottom-nav,
+.sidebar h1,.sidebar h2,.sidebar h3,.mobile-top h1,.mobile-top h2,
+.topbar h1,.topbar h2{color:#f7f9ff!important}
+.sidebar a,.sidebar button,.mobile-top a,.mobile-top button,
+.admin-mobile-nav a,.admin-mobile-nav button,.bottom-nav a,.bottom-nav button{
+ color:#f4e4b8!important
+}
+.sidebar .active,.admin-mobile-nav .active,.bottom-nav .active,
+.nav-link.active,.tab.active,.chip.active{
+ background:rgba(212,164,67,.2)!important;color:#f5d88d!important;
+ border-color:rgba(212,164,67,.45)!important
+}
+table{color:#152338!important}
+th{background:rgba(228,235,245,.96)!important;color:#31445c!important}
+td{background:rgba(255,255,255,.86)!important;color:#152338!important;border-color:#dce4ee!important}
+.badge,.status-pill,.tag{border-color:#d6c18b!important}
+.auth .auth-card{background:rgba(250,252,255,.96)!important}
+@media(max-width:960px){
+ .page .card,.page .kpi,.page .action,.page .info-cell{border-radius:16px!important}
+}
+</style>
 </body>
 </html>
 
