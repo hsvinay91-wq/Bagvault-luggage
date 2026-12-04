@@ -3848,9 +3848,13 @@ html,body,#root{min-height:100%;width:100%;max-width:100%;overflow-x:hidden}
     display:block!important;margin:0!important;padding:0!important;
     overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch!important;
     overscroll-behavior:contain!important;touch-action:pan-y!important;
-    z-index:120!important;background:transparent!important;background-image:none!important;
+    z-index:100!important;background:transparent!important;background-image:none!important;
   }
   html body .shell>.bv-business-content[hidden]{display:none!important}
+  /* Keep the bottom bar above the full-screen Profit & Loss layer so tab taps always reach it */
+  html body .shell .bottom-nav,html body .shell .admin-mobile-nav,html body .shell .admin-mobile-nav.bottom-nav{
+    z-index:400!important;pointer-events:auto!important;
+  }
   html body .shell>.bv-business-content>.mobile-top{position:sticky!important;top:0!important;z-index:5!important}
   html body .shell>.bv-business-content .bv-business-page{
     display:block!important;position:relative!important;width:100%!important;max-width:100%!important;
