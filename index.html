@@ -4199,3 +4199,132 @@ html,body,#root{min-height:100%;width:100%;max-width:100%;overflow-x:hidden}
   }
 }
 </style>
+
+
+<style id="bagvault-unified-white-gold-theme-v3">
+/* App-wide clean white + champagne-gold theme.
+   Keeps the existing background animation elements and keyframes intact;
+   only changes their palette and contrast. */
+:root{
+  --bvm-bg:#f7f9fc!important;
+  --bvm-panel:#ffffff!important;
+  --bvm-card:#ffffff!important;
+  --bvm-text:#172438!important;
+  --bvm-muted:#64748b!important;
+  --bvm-line:#dbe3ed!important;
+  --bvm-hair:#e5eaf1!important;
+  --bvm-gold:#c99a28!important;
+  --bvm-gold-soft:#9a7015!important;
+  --bvm-line-2:#cbd5e1!important;
+}
+html,body,#root,.shell,.content,.page,.bv-business-content{
+  background:#fff!important;
+  color:#172438!important;
+}
+body{background:#fff!important}
+.shell{background:transparent!important}
+.page,.bv-business-page{
+  color:#172438!important;
+}
+.page-title,h1,h2,h3,h4,h5,
+label,.field>span,p,small,.muted,.subtle,.lead{
+  color:#243449!important;
+}
+.card,.panel,.auth-card,.stat-card,.metric-card,.tile,.section-card,
+.table-wrap,.form-card,.modal-card,.bv-biz-card,.bv-biz-tile,.bv-biz-cost,
+.employee-card,.dashboard-card{
+  background:#fff!important;
+  color:#172438!important;
+  border:1px solid #dce4ee!important;
+  box-shadow:0 5px 18px rgba(26,43,66,.07)!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+input,select,textarea,.field input,.field select,.field textarea,
+.bv-biz-month,.bv-biz-expense input{
+  background:#fff!important;color:#172438!important;
+  -webkit-text-fill-color:#172438!important;
+  border:1px solid #bdc9d8!important;
+  box-shadow:inset 0 1px 2px rgba(20,35,55,.025)!important;
+}
+input::placeholder,textarea::placeholder{color:#7c8a9b!important;opacity:1!important}
+button,.btn,.btn-primary,.btn-secondary,.btn-outline,
+.mobile-top-btn,.bottom-nav>button,.admin-mobile-nav-item{
+  color:#243449!important;
+}
+.btn-primary,.btn.btn-primary,.button-primary,
+button.primary,.btn-gold{
+  background:linear-gradient(135deg,#f4d77d,#d5a632)!important;
+  color:#273244!important;
+  border:1px solid #c99a28!important;
+  box-shadow:0 4px 12px rgba(201,154,40,.16)!important;
+}
+.btn-secondary,.btn-outline,button.secondary{
+  background:#fff!important;color:#34465d!important;
+  border:1px solid #cbd5e1!important;
+}
+table,thead,tbody,tr,th,td{color:#243449!important}
+table{background:#fff!important}
+th{background:#f1f5f9!important}
+td{background:#fff!important;border-color:#e2e8f0!important}
+.alert-error{background:#fff1f2!important;color:#9f1239!important;border-color:#fecdd3!important}
+.alert-success{background:#ecfdf5!important;color:#166534!important;border-color:#bbf7d0!important}
+.alert-info{background:#eff6ff!important;color:#1d4ed8!important;border-color:#bfdbfe!important}
+.badge,.pill,.session-chip{
+  background:#fff7df!important;color:#8a6412!important;
+  border:1px solid #ead49a!important;
+}
+.mobile-top{
+  background:rgba(255,255,255,.96)!important;
+  border-bottom:1px solid #e2e8f0!important;
+  box-shadow:0 4px 14px rgba(26,43,66,.06)!important;
+  -webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important;
+}
+.mobile-top-btn{background:#fff!important;color:#8a6412!important;border:1px solid #e2c66d!important}
+.shell .bottom-nav,.shell .admin-mobile-nav.bottom-nav,.bottom-nav,.admin-mobile-nav{
+  background:rgba(255,255,255,.97)!important;
+  border:1px solid #dce4ee!important;
+  box-shadow:0 8px 26px rgba(26,43,66,.12)!important;
+  -webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important;
+}
+.bottom-nav>button,.admin-mobile-nav .admin-mobile-nav-item{
+  color:#64748b!important;background:transparent!important;
+}
+.shell .bottom-nav>button.on,.shell .admin-mobile-nav .admin-mobile-nav-item.on{
+  background:linear-gradient(160deg,#fff5d5,#f8e8b7)!important;
+  box-shadow:inset 0 0 0 1px #e5c66d!important;color:#795a12!important;
+}
+.admin-mobile-nav .admin-mobile-nav-item .icon,.bottom-nav button .icon{color:#64748b!important}
+.shell .bottom-nav>button.on .icon,.shell .admin-mobile-nav .admin-mobile-nav-item.on .icon{color:#9a7015!important}
+.shell .bv-business-page .bv-biz-card,
+.shell .bv-business-page .bv-biz-tile,
+.shell .bv-business-page .bv-biz-cost{
+  background:#fff!important;color:#172438!important;
+  border:1px solid #dce4ee!important;
+  box-shadow:0 5px 18px rgba(26,43,66,.07)!important;
+}
+.shell .bv-business-page .bv-biz-hero.profit{background:#ecfdf5!important;border:1px solid #bbf7d0!important;color:#166534!important}
+.shell .bv-business-page .bv-biz-hero.loss{background:#fff1f2!important;border:1px solid #fecdd3!important;color:#9f1239!important}
+.shell .bv-business-page .bv-biz-hero.even{background:#fffbeb!important;border:1px solid #fde68a!important;color:#92400e!important}
+.shell .bv-business-page .bv-biz-month,.shell .bv-business-page .bv-biz-expense input{background:#fff!important;color:#172438!important;border:1px solid #bdc9d8!important}
+
+/* Existing animated financial background: white canvas, quiet champagne accents */
+#bv-bg{
+  display:block!important;opacity:1!important;
+  background:linear-gradient(180deg,#fff 0%,#fbfcfe 55%,#f7f9fc 100%)!important;
+}
+#bv-bg .ic{color:#c99a28!important;opacity:.11!important}
+#bv-bg .bvb-bars{opacity:.28!important}
+#bv-bg .bvb-bars rect{fill:#d6ad45!important;opacity:.12!important}
+#bv-bg .bvb-trend{opacity:.65!important}
+#bv-bg .bvb-trend path{stroke:#c99a28!important;stroke-opacity:.19!important}
+#bv-bg .bvb-trend circle{fill:#c99a28!important;fill-opacity:.22!important}
+#bv-bg .bvb-coin{
+  border-color:rgba(201,154,40,.22)!important;
+  background:rgba(201,154,40,.035)!important;
+  color:rgba(154,112,21,.24)!important;
+}
+@media(prefers-reduced-motion:reduce){
+  #bv-bg .bvb-coin,#bv-bg .bvb-bars rect,#bv-bg .bvb-trend path{animation:none!important}
+}
+</style>
