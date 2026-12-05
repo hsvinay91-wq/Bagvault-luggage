@@ -184,13 +184,26 @@ body{background:linear-gradient(180deg,#005b56 0,#006c65 150px,#dff5f7 330px)!im
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style id="bv-ios-input-zoom-fix">
-/* Prevent iOS Safari auto-zoom on focus; keep the page scale fixed while typing. */
+<style id="bv-mobile-input-zoom-fix">
+/* Prevent mobile browser auto-zoom on form focus (iOS Safari + Android Chrome).
+   Keep input text at 16px minimum without changing the dashboard layout. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 input,
 select,
 textarea,
 [contenteditable="true"] {
   font-size: 16px !important;
+}
+@supports (touch-action: manipulation) {
+  input,
+  select,
+  textarea,
+  button {
+    touch-action: manipulation;
+  }
 }
 </style>
 </head><body>
