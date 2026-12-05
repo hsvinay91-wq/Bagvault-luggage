@@ -101,72 +101,71 @@ body{background:linear-gradient(180deg,#005b56 0,#006c65 150px,#dff5f7 330px)!im
 /* Finalized BAGVAULT Admin home-page sections */
 .dashboard-section{margin-top:15px}.dashboard-section .section-head{align-items:flex-start}.subtle-tag{font-size:10px;font-weight:800;color:#08796f;background:#e0f6f1;border:1px solid #c6e9e2;border-radius:20px;padding:6px 9px;white-space:nowrap}.section-subtitle{font-size:11px;color:var(--muted);margin:5px 0 0}.shift-grid{display:grid;gap:10px}.shift-card{background:linear-gradient(145deg,#fff,#f1fbfa);border:1px solid #d8ece9;border-radius:17px;padding:13px}.shift-heading{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12px}.shift-dot{width:8px;height:8px;border-radius:50%;display:inline-block}.shift-dot.on{background:#13a878}.shift-dot.upcoming{background:#e5a63a}.shift-dot.available{background:#168fc2}.shift-state{margin-left:auto;font-size:9px;font-weight:800;padding:5px 7px;border-radius:12px}.on-duty{background:#def7e9;color:#14794e}.upcoming-state{background:#fff3d8;color:#986916}.available-state{background:#e2f3fc;color:#176d96}.shift-person{display:flex;align-items:center;gap:10px;margin-top:12px}.shift-person .avatar{background:#dff4ef;color:#08796f}.shift-person strong{font-size:12px}.shift-person small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.data-note{font-size:10px;line-height:1.5;color:#6c8189;margin:10px 2px 0}.alert-count{background:#fff0d5;color:#976b18;border-radius:18px;padding:6px 9px;font-size:10px;font-weight:800}.pending-list{display:grid;gap:9px}.pending-card{display:flex;align-items:center;gap:11px;padding:12px;background:#fff;border:1px solid #e2eeee;border-radius:15px}.pending-symbol{display:grid;place-items:center;width:36px;height:36px;flex-shrink:0;border-radius:12px;background:#fff2d9;color:#956a1a;font-size:17px}.pending-copy{flex:1;min-width:0}.pending-copy strong{display:block;font-size:12px}.pending-copy small{display:block;font-size:10px;color:var(--muted);margin-top:3px}.pending-card .link{font-size:11px;white-space:nowrap}.monthly-financial{background:linear-gradient(145deg,#fff,#f4fbfa);border:1px solid #d8ece9;border-radius:19px;padding:15px}.monthly-revenue{padding-bottom:13px;border-bottom:1px solid #e4efed}.monthly-revenue small{display:block;color:var(--muted);font-size:11px}.monthly-revenue strong{display:block;font-size:25px;color:#08796f;margin-top:5px;letter-spacing:-.5px}.monthly-costs{display:grid;gap:11px;padding:14px 0}.monthly-costs div{display:flex;justify-content:space-between;gap:12px;font-size:12px}.monthly-costs span{color:#637982}.monthly-costs strong{font-size:12px;color:#203b42}.monthly-net{border-top:1px solid #dbece8;padding-top:13px;display:flex;justify-content:space-between;align-items:center;gap:12px;color:#08796f;font-size:12px;font-weight:800}.monthly-net strong{font-size:20px;white-space:nowrap}.report-btn{display:flex;justify-content:space-between;align-items:center;margin-top:12px}.report-btn span{font-size:11px}.dashboard-section .grid{margin-bottom:0}
 </style>
-<script>
-// Preview dashboard alerts. Backend integration will replace these demo records.
-window.BAGVAULT_DASHBOARD_DEMO_ALERTS=[
- {title:'Half-Day Permission Requests',detail:'Awaiting Admin Approval',count:1,icon:'☑',page:'leave'},
- {title:'Employee Salary Pending',detail:'Outstanding salary balances',count:1,icon:'₹',page:'salary'},
- {title:'Overdue / Expiring Luggage',detail:'Customer luggage requiring attention',count:0,icon:'⌛',page:'home'}
-];
-</script>
 
 
-<style id="bagvault-real-compact-layout">
-/* Real compact layout: condense section content and reduce vertical stacking */
-.app{padding-left:10px!important;padding-right:10px!important;padding-bottom:72px!important}
-.header{min-height:48px!important;padding:6px 8px!important}
-.greeting{min-height:105px!important;padding:12px 10px 14px!important}
-.greeting h1{font-size:19px!important;margin:0 0 4px!important}
-.greeting p{font-size:11px!important;margin:0!important}
+
+<style id="bagvault-final-compact-bell">
+.app{padding-left:10px!important;padding-right:10px!important;padding-bottom:70px!important}
+.header{min-height:50px!important;padding:7px 8px!important}
+.greeting{min-height:110px!important;padding:13px 10px 15px!important}
+.greeting h1{font-size:20px!important;margin:0 0 5px!important}
+.greeting p{font-size:12px!important;margin:0!important}
 .travel-art,.travel-art svg{width:112px!important;height:86px!important}
-.date-chip{margin:-13px 2px 6px!important}
-.date-chip span{padding:5px 8px!important;font-size:9px!important}
-.grid{gap:6px!important;margin-bottom:6px!important}
-.metric{min-height:65px!important;padding:7px 8px!important;border-radius:13px!important}
-.metric-top{gap:7px!important}
-.metric-icon{width:27px!important;height:27px!important;flex-basis:27px!important;font-size:15px!important;border-radius:9px!important}
-.metric-label{font-size:9px!important;line-height:1.05!important}
-.metric-value{font-size:18px!important;margin-top:2px!important}
-.metric-note{font-size:9px!important;margin-top:0!important}
-.section,.section-card,.panel,.profit-card{padding:8px!important;margin:0 0 6px!important;border-radius:13px!important}
-.section-head{margin:0 0 5px!important}
-.section-head h2{font-size:11px!important}
-.link{font-size:9px!important}
-.profit-summary{gap:5px!important}
-.revenue-box{padding:5px 7px!important}
-.revenue-box small{font-size:9px!important}
-.revenue-box strong{font-size:14px!important}
-.expense-lines{gap:1px!important}
-.expense-line{font-size:9px!important;padding:1px 0!important}
-.net{margin-top:4px!important;padding:5px 7px!important}
-.net-label{font-size:9px!important}
-.net strong{font-size:14px!important}
-.quick{gap:5px!important;margin:5px 0!important}
-.quick button{min-height:38px!important;padding:4px!important;font-size:9px!important;border-radius:10px!important}
-.quick button b{font-size:15px!important;margin-bottom:0!important}
-.chart{height:58px!important}
-.legend{font-size:9px!important;margin-bottom:3px!important}
-.rowcard{padding:5px 0!important;gap:7px!important}
-.rowcard strong{font-size:10px!important}
-.rowcard small{font-size:8px!important;margin-top:1px!important}
-.avatar,.exp-icon{width:25px!important;height:25px!important}
-.notice{padding:7px!important;margin-bottom:6px!important;font-size:9px!important}
-.bottom{min-height:54px!important;padding:4px 6px calc(5px + env(safe-area-inset-bottom))!important}
-.bottom button{min-height:37px!important;font-size:9px!important;padding:3px 0!important}
-.bottom button b{font-size:16px!important;margin-bottom:0!important}
-@media(max-width:380px){
- .greeting{min-height:95px!important;padding:10px 8px 12px!important}
- .greeting h1{font-size:17px!important}
- .travel-art,.travel-art svg{width:95px!important;height:72px!important}
- .metric{min-height:59px!important;padding:6px!important}
- .metric-value{font-size:16px!important}
- .section,.section-card,.panel,.profit-card{padding:7px!important}
-}
+.date-chip{margin:-14px 2px 7px!important}.date-chip span{padding:5px 9px!important;font-size:10px!important}
+.grid{gap:6px!important;margin-bottom:7px!important}
+.metric{min-height:65px!important;padding:7px 8px!important;border-radius:14px!important}
+.metric-icon{width:28px!important;height:28px!important;flex-basis:28px!important;font-size:16px!important}
+.metric-label{font-size:9px!important;line-height:1.08!important}
+.metric-value{font-size:18px!important;margin-top:3px!important}.metric-note{font-size:9px!important}
+.section,.section-card,.panel,.profit-card{padding:8px!important;margin-bottom:7px!important;border-radius:14px!important}
+.section-head{margin-bottom:5px!important}.section-head h2{font-size:11px!important}
+.expense-line{font-size:9px!important;padding:2px 0!important}
+.bottom{min-height:56px!important;padding:5px 7px calc(6px + env(safe-area-inset-bottom))!important}
+.bottom button{min-height:38px!important;font-size:9px!important}.bottom button b{font-size:17px!important}
+.header .notification-btn{width:47px!important;height:47px!important;min-width:47px!important;background:linear-gradient(145deg,#fff1d1,#ffe0a0)!important;border:1px solid #ffad43!important;color:#ff6b20!important;border-radius:15px!important;display:flex!important;align-items:center!important;justify-content:center!important;position:relative!important;box-shadow:0 5px 14px #ff9b2638!important;overflow:visible!important}
+.bv-bell-svg{width:31px!important;height:35px!important;display:block!important;filter:drop-shadow(0 2px 1px #a94d1533)}
+.notification-count{position:absolute!important;right:-5px!important;top:-6px!important;min-width:20px!important;height:20px!important;padding:0 4px!important;border-radius:99px!important;background:#ef344b!important;color:#fff!important;font:800 10px/20px Arial,sans-serif!important;text-align:center!important;border:2px solid #005b56!important;box-shadow:0 2px 7px #003d3840!important;animation:bvNotifyPulse 1.3s ease-in-out infinite!important}
+.notification-count[hidden]{display:none!important}
+@keyframes bvNotifyPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 #f0445244}50%{transform:scale(1.12);box-shadow:0 0 0 5px #f0445200}}
+#notificationPanel{position:fixed;z-index:80;top:65px;right:12px;width:min(320px,calc(100vw - 24px));background:#fff;border:1px solid #d6e9e9;border-radius:16px;box-shadow:0 15px 40px #003b3833;padding:12px;color:#152c35}
+@media(max-width:380px){.greeting{min-height:100px!important}.greeting h1{font-size:18px!important}.travel-art,.travel-art svg{width:98px!important;height:75px!important}.metric{min-height:60px!important;padding:6px!important}.metric-value{font-size:16px!important}.header .notification-btn{width:43px!important;height:43px!important;min-width:43px!important}.bv-bell-svg{width:28px!important;height:32px!important}}
 </style>
 
+
+<style id="bv-mobile-compact-adjustment">
+@media(max-width:520px){
+ .app{width:100%!important;max-width:430px!important;margin:0 auto!important;padding:8px 9px 66px!important}
+ .header{min-height:48px!important;padding:5px 7px!important}
+ .greeting{min-height:98px!important;padding:11px 9px 12px!important}
+ .greeting h1{font-size:18px!important;margin:0 0 4px!important}
+ .greeting p{font-size:11px!important;line-height:1.25!important}
+ .travel-art,.travel-art svg{width:100px!important;height:75px!important}
+ .date-chip{margin:-12px 2px 5px!important}
+ .date-chip span{padding:4px 8px!important;font-size:9px!important}
+ .grid{gap:5px!important;margin-bottom:6px!important}
+ .metric{min-height:58px!important;padding:6px 7px!important;border-radius:12px!important}
+ .metric-icon{width:25px!important;height:25px!important;flex-basis:25px!important;font-size:14px!important}
+ .metric-label{font-size:9px!important;line-height:1.05!important}
+ .metric-value{font-size:17px!important;margin-top:2px!important}
+ .metric-note{font-size:8px!important;margin-top:1px!important}
+ .section,.section-card,.panel,.profit-card{padding:7px!important;margin-bottom:5px!important;border-radius:12px!important}
+ .section-head{margin-bottom:4px!important}
+ .section-head h2{font-size:11px!important}
+ .rowcard{padding:5px 0!important}
+ .rowcard strong{font-size:10px!important}
+ .rowcard small{font-size:8px!important}
+ .expense-line{font-size:9px!important;padding:1px 0!important}
+ .revenue-box{padding:5px 7px!important}
+ .revenue-box strong,.net strong{font-size:14px!important}
+ .chart{height:55px!important}
+ .bottom{min-height:52px!important;padding:4px 6px calc(5px + env(safe-area-inset-bottom))!important}
+ .bottom button{min-height:36px!important;font-size:9px!important}
+ .bottom button b{font-size:16px!important}
+}
+</style>
 </head><body>
 <div class="app">
-<header class="header"><button class="circle" id="drawerBtn" aria-label="Open menu" style="font-size:17px;margin-right:8px;box-shadow:0 5px 14px #003b3825;border-radius:12px;width:35px;height:35px">☰</button><div class="brand"><div class="logo">▣</div><div>BAGVAULT<small>ADMIN PANEL</small></div></div><div class="head-actions"><button class="circle" aria-label="Search">⌕</button><button class="circle" aria-label="Notifications">♧<i class="dot"></i></button></div></header>
+<header class="header"><button class="circle" id="drawerBtn" aria-label="Open menu" style="font-size:17px;margin-right:8px;box-shadow:0 5px 14px #003b3825;border-radius:12px;width:35px;height:35px">☰</button><div class="brand"><div class="logo">▣</div><div>BAGVAULT<small>ADMIN PANEL</small></div></div><div class="head-actions"><button class="circle" aria-label="Search">⌕</button><button class="circle notification-btn" id="notificationBtn" aria-label="Notifications" title="Notifications"><svg class="bv-bell-svg" viewBox="0 0 64 72" aria-hidden="true"><defs><linearGradient id="bvBellGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb34d"/><stop offset=".48" stop-color="#ff7c24"/><stop offset="1" stop-color="#ff4e24"/></linearGradient><linearGradient id="bvBellShine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff2a6"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff2a6"/></linearGradient></defs><rect x="28" y="2" width="8" height="7" rx="3.5" fill="#ffb24d" stroke="#fff0a0" stroke-width="1.5"/><path d="M12 51V28C12 13 21 9 32 9s20 4 20 19v23l7 8H5z" fill="url(#bvBellGrad)" stroke="#ffdd91" stroke-width="2.5" stroke-linejoin="round"/><path d="M17 28c0-11 6-15 13-16" fill="none" stroke="url(#bvBellShine)" stroke-width="3.5" stroke-linecap="round"/><path d="M7 58h50" stroke="#ff6a32" stroke-width="5" stroke-linecap="round"/><path d="M7 56h50" stroke="#ffe6a0" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="32" cy="64" rx="8" ry="5" fill="#ff5a27"/><ellipse cx="32" cy="62" rx="5" ry="3" fill="#ffb64f"/></svg><span class="notification-count" id="notificationCount" hidden>0</span></button></div></header>
 <div id="screen"></div><div id="drawer" style="display:none;position:fixed;inset:0;background:#001f1d70;z-index:20"><div style="width:min(300px,82vw);height:100%;background:#f7fbfb;border-radius:0 22px 22px 0;overflow:auto"><div style="background:linear-gradient(120deg,#075b58,#087f78);color:#fff;padding:24px 18px 20px"><div style="font-size:20px;font-weight:800">BAGVAULT</div><small>Admin Panel · Business Suite</small><div style="margin-top:20px;font-weight:700">👤 Admin <small style="display:block;opacity:.8">Super Admin</small></div></div><div id="drawerLinks" style="padding:12px"></div></div></div>
 </div>
 <nav class="bottom">
@@ -180,7 +179,7 @@ home:`<div class="greeting"><div style="position:relative;z-index:2"><h1>Good Mo
 <div class="dashboard-section"><div class="section-head"><h2>Today's Business Overview</h2><span class="subtle-tag">Today</span></div>
 <div class="grid"><div class="metric"><div class="metric-top"><span class="metric-icon">▦</span><span class="metric-label">Today's<br>Bookings</span></div><div class="metric-value">42</div><div class="metric-note">↑ 24%</div></div><div class="metric"><div class="metric-top"><span class="metric-icon">▣</span><span class="metric-label">Luggage<br>in Store</span></div><div class="metric-value">216</div></div><div class="metric"><div class="metric-top"><span class="metric-icon">↗</span><span class="metric-label">Released /<br>Handover</span></div><div class="metric-value">28</div><div class="metric-note">↑ 17%</div></div><div class="metric"><div class="metric-top"><span class="metric-icon">₹</span><span class="metric-label">Today's<br>Revenue</span></div><div class="metric-value">₹12,600</div><div class="metric-note">↑ 31%</div></div></div></div>
 <div class="section dashboard-section"><div class="section-head"><h2>Employee & Shift Overview</h2><button class="link" data-page="attendance">Attendance →</button></div><div class="shift-grid"><div class="shift-card"><div class="shift-heading"><span class="shift-dot on"></span><strong>Day Shift</strong><span class="shift-state on-duty">On Duty</span></div><div class="shift-person"><div class="avatar">E1</div><div><strong>Employee 1</strong><small>Scheduled day shift</small></div></div></div><div class="shift-card"><div class="shift-heading"><span class="shift-dot upcoming"></span><strong>Night Shift</strong><span class="shift-state upcoming-state">Upcoming</span></div><div class="shift-person"><div class="avatar">E2</div><div><strong>Employee 2</strong><small>Scheduled night shift</small></div></div></div><div class="shift-card"><div class="shift-heading"><span class="shift-dot available"></span><strong>Backup Employee</strong><span class="shift-state available-state">Available</span></div><div class="shift-person"><div class="avatar">E3</div><div><strong>Employee 3</strong><small>Available for coverage</small></div></div></div></div><p class="data-note">Shift labels and employee names are preview data. Final status will be based on backend attendance and shift records.</p></div>
-<div id="pendingDashboardSection" class="section dashboard-section" style="display:none"><div class="section-head"><h2>Pending Actions & Alerts</h2><span class="alert-count" id="pendingCount">0 pending</span></div><div id="pendingDashboardCards" class="pending-list"></div></div>
+
 <div class="section dashboard-section"><div class="section-head"><div><h2>Monthly Financial Summary</h2><p class="section-subtitle">Previous Month Profit Overview</p></div><span class="subtle-tag">November 2026</span></div><div class="monthly-financial"><div class="monthly-revenue"><small>Total Revenue</small><strong>₹3,00,000</strong></div><div class="monthly-costs"><div><span>Employee Salary</span><strong>₹45,000</strong></div><div><span>Room Rent</span><strong>₹10,000</strong></div><div><span>Electricity Bill</span><strong>₹5,000</strong></div><div><span>Other Expenses</span><strong>₹3,000</strong></div></div><div class="monthly-net"><span>Net Profit (November)</span><strong>₹2,37,000</strong></div></div><button class="btn report-btn" data-page="pnl">View Full Monthly Report <span>View Details →</span></button><p class="data-note">Sample figures only. Finalized monthly data will come from backend.</p></div>`,
 employees:`<h1 class="page-title">Employees</h1><p class="sub">Manage team details and access credentials</p><button class="btn" onclick="alert('Connect this action to the existing Add Employee flow')">＋ Add New Employee</button><div class="section"><div class="section-head"><h2>Team Members</h2><span class="status">4 Active</span></div>${[['Ravi Kumar','Admin / Manager','Active'],['Suresh Reddy','Employee · Day Shift','Active'],['Kiran Kumar','Employee · Evening Shift','Active'],['Naveen','Employee · Day Shift','On Leave']].map((e,i)=>`<div class="rowcard"><div class="avatar">${e[0].split(' ').map(x=>x[0]).join('')}</div><div class="details"><strong>${e[0]}</strong><small>${e[1]}</small></div><span class="status">${e[2]}</span></div>`).join('')}</div><div class="section"><div class="section-head"><h2>Employee Account</h2></div><div class="profit-row"><span>Reset employee credentials</span><strong>›</strong></div><div class="profit-row"><span>Employee details & permissions</span><strong>›</strong></div></div>`,
 salary:`<h1 class="page-title">Salary & Payslips</h1><p class="sub">Review payroll, process salary and generate payslips</p><div class="grid"><div class="metric"><div class="metric-label">Payroll · This Month</div><div class="metric-value">₹ 48,000</div><div class="metric-note">4 employees · Demo</div></div><div class="metric"><div class="metric-label">Pending Process</div><div class="metric-value">₹ 12,000</div><div class="metric-note" style="color:var(--gold)">1 salary pending</div></div></div><div class="section"><div class="section-head"><h2>Monthly Salary Records</h2><span class="status">Dec 2026</span></div>${[['Suresh Reddy','₹ 15,000','Processed'],['Kiran Kumar','₹ 14,000','Processed'],['Naveen','₹ 12,000','Pending'],['Ravi Kumar','₹ 7,000','Processed']].map(e=>`<div class="rowcard"><div class="avatar">₹</div><div class="details"><strong>${e[0]}</strong><small>${e[1]} · Monthly salary</small></div><span class="status" style="${e[2]==='Pending'?'background:#fff3d7;color:#9a6a11':''}">${e[2]}</span></div>`).join('')}<button class="btn" onclick="alert('Connect to payroll processing and PDF payslip generation')">Process Salary / Generate Payslip</button></div>`,
@@ -221,4 +220,46 @@ function renderDashboardMeta(){
 }
 const originalGo=go;go=function(p){originalGo(p);if(p==='home')renderDashboardMeta()};
 renderDashboardMeta();
-</script></body></html>
+</script>
+
+<script id="bv-employee-request-notifications">
+(function(){
+ let unreadRequests=[];
+ const bell=document.getElementById('notificationBtn');
+ const badge=document.getElementById('notificationCount');
+ function refreshBadge(){
+   if(!badge)return;
+   badge.textContent=unreadRequests.length>99?'99+':String(unreadRequests.length);
+   badge.hidden=unreadRequests.length===0;
+ }
+ function showPanel(){
+   document.getElementById('notificationPanel')?.remove();
+   const panel=document.createElement('div');
+   panel.id='notificationPanel';
+   panel.style.cssText='position:fixed;z-index:90;top:64px;right:10px;width:min(320px,calc(100vw - 20px));max-height:60vh;overflow:auto;background:#fff;border:1px solid #d6e9e9;border-radius:16px;box-shadow:0 15px 40px #003b3833;padding:12px;color:#152c35';
+   const title=document.createElement('strong');title.textContent='Employee Notifications';title.style.fontSize='14px';panel.appendChild(title);
+   if(unreadRequests.length){
+     unreadRequests.forEach(req=>{
+       const item=document.createElement('div');item.style.cssText='font-size:11px;padding:9px 0;border-bottom:1px solid #edf4f4';item.textContent=req;panel.appendChild(item);
+     });
+   }else{
+     const empty=document.createElement('p');empty.style.cssText='font-size:11px;color:#617780;margin:8px 0 0';empty.textContent='No new employee requests.';panel.appendChild(empty);
+   }
+   document.body.appendChild(panel);
+   /* Opening the panel marks the displayed notifications as viewed. */
+   unreadRequests=[];
+   refreshBadge();
+ }
+ bell?.addEventListener('click',e=>{e.stopPropagation();showPanel();});
+ document.addEventListener('click',e=>{const panel=document.getElementById('notificationPanel');if(panel&&!panel.contains(e.target)&&e.target!==bell)panel.remove();});
+ /* Backend integration hook: call window.BAGVAULT_NOTIFY_EMPLOYEE_REQUEST(message) when a request arrives. */
+ window.BAGVAULT_NOTIFY_EMPLOYEE_REQUEST=function(message){
+   unreadRequests.push(String(message||'New employee request'));
+   refreshBadge();
+ };
+ refreshBadge();
+})();
+</script>
+
+
+</body></html>
