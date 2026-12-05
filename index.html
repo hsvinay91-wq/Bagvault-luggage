@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#00645d"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>BAGVAULT | Mobile Admin UI Preview</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style> 
@@ -22,93 +22,44 @@
 @media(min-width:520px){body{padding:14px 0}.app{border-radius:30px;overflow:hidden;box-shadow:0 20px 70px #164b4b25;min-height:calc(100dvh - 28px)}.bottom{bottom:14px;border-radius:20px}}
 @media(max-width:360px){.app{padding-left:9px;padding-right:9px}.greeting h1{font-size:15px}.travel-art svg{width:110px}.metric{padding:8px}.metric-value{font-size:18px}.expense-line{font-size:9px}}
 
-/* BAGVAULT polished mobile refinement */
-:root{
- --teal:#00877b;--deep:#004e49;--mint:#d9fbf3;--bg:#eaf8fb;--ink:#101827;
- --muted:#617780;--line:#d8e9eb;--green:#079b46;--shadow:0 5px 15px rgba(0,72,76,.10);
-}
-html{font-size:16px;scroll-behavior:smooth}
-body{background:#dceef1;font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);margin:0;-webkit-font-smoothing:antialiased}
-.app{width:100%;max-width:430px;min-height:100dvh;margin:auto;background:linear-gradient(180deg,#e0f7fa 0%,#f4fcfd 58%,#e7f7fa 100%);padding:0 14px calc(92px + env(safe-area-inset-bottom));overflow-x:hidden;position:relative}
-.header{display:grid;grid-template-columns:42px 1fr 42px;align-items:center;gap:8px;padding:13px 9px 15px;margin:0 -14px;background:linear-gradient(115deg,#004d4c 0%,#007d76 58%,#009b8b 100%);color:#fff;position:sticky;top:0;z-index:10;box-shadow:0 4px 12px rgba(0,48,45,.14)}
-.header .brand{justify-self:center;gap:8px;font-family:Manrope,sans-serif;font-size:17px;line-height:1.1;letter-spacing:.15px}
-.header .brand small{font-size:11px;margin-top:3px;color:#d1f7f0;font-weight:500}
-.header .logo{width:36px;height:38px;color:#42e5dc;font-size:29px}
-.header #drawerBtn{width:39px;height:39px;margin:0!important;border-radius:13px!important;font-size:20px!important;background:#ffffff12;border:1px solid #ffffff32;box-shadow:none!important}
-.head-actions{display:flex;justify-content:flex-end}
-.head-actions .circle[aria-label="Search"]{display:none}
-.head-actions .circle{width:39px;height:39px;border-radius:13px;font-size:21px;background:#ffffff12;border:1px solid #ffffff32}
-.greeting{margin:0 -14px 12px;padding:17px 15px 19px;min-height:120px;border-radius:0 0 24px 24px;background:linear-gradient(125deg,#005d58,#008b80 62%,#09a995);overflow:hidden}
-.greeting h1{font:800 clamp(19px,5vw,22px) Manrope,sans-serif;line-height:1.2;max-width:245px;margin:0 0 7px}
-.greeting p{font-size:14px;line-height:1.35;max-width:225px}
-.date-chip{margin:-25px 2px 12px}
-.date-chip span{font-size:12px;padding:8px 13px;border-radius:24px;box-shadow:0 4px 12px rgba(0,65,70,.12)}
-.grid{gap:9px;margin-bottom:12px}
-.metric{min-width:0;padding:12px 11px;border-radius:17px;border:1px solid #d8e9eb;background:linear-gradient(145deg,#fff,#f1fcfd);box-shadow:var(--shadow);min-height:98px}
+/* Natural, production-like mobile polish */
+:root{--teal:#007f73;--deep:#00564f;--mint:#dff7f1;--bg:#eaf7f8;--ink:#17252d;--muted:#60737b;--line:#dbe9eb;--green:#168c4b;--shadow:0 2px 8px rgba(12,63,68,.07)}
+html,body{min-height:100%;background:#00645d}
+body{font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:#17252d}
+.app{max-width:430px;background:#eaf7f8;padding:env(safe-area-inset-top) 12px calc(88px + env(safe-area-inset-bottom));min-height:100dvh;background-image:linear-gradient(180deg,#e1f5f5 0,#f3fafb 36%,#eaf7f8 100%);overflow-x:hidden}
+.header{background:linear-gradient(110deg,#004f4b,#007e73);margin:calc(-1 * env(safe-area-inset-top)) -12px 0;padding:calc(10px + env(safe-area-inset-top)) 14px 12px;min-height:70px}
+.brand{font-size:17px;letter-spacing:0;font-weight:800}.brand small{font-size:11px;letter-spacing:.15px}
+.circle{width:40px;height:40px;border-radius:13px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22)}
+.greeting{background:linear-gradient(115deg,#00655e,#008d80);min-height:125px;padding:20px 15px 17px;border-radius:0 0 22px 22px;margin:0 -12px 13px}
+.greeting h1{font-size:21px;line-height:1.25;max-width:260px}.greeting p{font-size:14px;line-height:1.4;max-width:240px}
+.greeting:before{background:rgba(255,255,255,.035)}
+.travel-art{opacity:.85;filter:none}
+.date-chip{margin:-25px 3px 12px}.date-chip span{font-size:12px;padding:9px 13px;border:1px solid #e0e9e9;box-shadow:0 2px 7px rgba(15,70,75,.08)}
+.grid{gap:10px;margin-bottom:13px}
+.metric{background:#fff;border:1px solid #e0ebed;border-radius:17px;padding:12px 11px;min-height:98px;box-shadow:0 2px 7px rgba(13,66,73,.06);animation:none}
 .metric-top{gap:9px;margin-bottom:5px}
-.metric-icon{width:39px;height:39px;flex-basis:39px;border-radius:13px;font-size:23px}
-.metric-label{font-size:12px;line-height:1.22;font-weight:700}
-.metric-value{margin-left:48px;margin-top:1px;font:800 clamp(19px,5.1vw,23px) Manrope,sans-serif;letter-spacing:-.45px;line-height:1.15;overflow-wrap:anywhere;white-space:normal}
-.metric-note{font-size:11px;margin:4px 0 0 48px;line-height:1.2}
-.section{padding:14px;border-radius:19px;margin-bottom:12px;background:linear-gradient(145deg,#fff,#f5fcfd);border:1px solid #d8e9eb;box-shadow:var(--shadow)}
-.section-head{gap:8px;margin-bottom:12px}
-.section-head h2{font:800 16px Manrope,sans-serif;line-height:1.25}
-.link{font-size:12px;white-space:nowrap}
+.metric-icon{width:39px;height:39px;flex-basis:39px;border-radius:13px;font-size:21px;background:#e2f7f2}
+.metric-label{font-size:12px;line-height:1.25;font-weight:700}
+.metric-value{font:800 22px Manrope,sans-serif;margin-left:48px;line-height:1.15;letter-spacing:-.35px;overflow-wrap:anywhere}
+.metric-note{font-size:11px;margin:4px 0 0 48px}
+.section{background:#fff;border:1px solid #e0ebed;border-radius:19px;padding:14px;margin-bottom:13px;box-shadow:0 2px 8px rgba(13,66,73,.06)}
+.section-head{margin-bottom:12px}.section-head h2{font:800 16px Manrope,sans-serif}
 .profit-summary{grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:10px}
-.revenue-box{border-radius:15px;padding:12px 10px;min-width:0}
-.revenue-box small{font-size:12px}
-.revenue-box strong{font:800 clamp(18px,5vw,23px) Manrope,sans-serif;overflow-wrap:anywhere;line-height:1.15}
-.expense-lines{min-width:0}
-.expense-line{font-size:clamp(10px,2.8vw,12px);gap:6px;padding:6px 0;line-height:1.25}
-.expense-line span{min-width:0;overflow-wrap:anywhere}
-.expense-line strong{font-size:clamp(10px,2.8vw,12px)}
-.net{padding:11px 13px;border-radius:14px;margin-top:11px}
-.net-label{font-size:13px}.net-label b{font-size:23px}.net strong{font:800 clamp(17px,4.7vw,21px) Manrope,sans-serif;white-space:nowrap}
-.quick{gap:8px;margin-bottom:12px}
-.quick button{border-radius:16px;min-height:76px;padding:12px 3px;font-size:12px;background:linear-gradient(145deg,#fff,#eaf8fb);box-shadow:var(--shadow)}
-.quick b{font-size:24px;margin-bottom:6px}
-.page-title{font:800 25px Manrope,sans-serif;line-height:1.2;margin:18px 2px 6px;letter-spacing:-.4px}
-.sub{font-size:14px;line-height:1.4;color:var(--muted);margin:0 2px 16px}
-.hero{border-radius:21px;padding:18px 17px;background:linear-gradient(115deg,#00675f,#008e80 62%,#08a994);color:#fff;box-shadow:0 8px 18px rgba(0,94,82,.18);margin-bottom:13px}
-.hero-label{font-size:14px;font-weight:700;opacity:.92}
-.hero-value{font:800 clamp(28px,7.5vw,34px) Manrope,sans-serif;line-height:1.2;margin:8px 0 12px;letter-spacing:-.5px;overflow-wrap:anywhere}
-.hero-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px}
-.pill{background:#ffffff24;border:1px solid #ffffff32;border-radius:22px;padding:7px 11px;font-weight:700}
-.status{font-size:11px;padding:6px 9px;border-radius:20px;font-weight:800}
-.expense{gap:10px;margin:13px 0}
-.exp-icon{width:36px;height:36px;flex:0 0 36px;border-radius:12px;font-size:17px}
-.exp-title{font-size:13px;gap:8px;line-height:1.25;align-items:flex-start}
-.exp-title span{font-size:12px;white-space:nowrap;text-align:right}
-.bar{height:7px;margin-top:7px}
-.chart{height:155px;border-radius:12px}
-.chart-labels{font-size:10px}
-.rowcard{gap:11px;padding:14px 0}
-.rowcard strong{font-size:14px}.rowcard small{font-size:12px;line-height:1.35}
-.avatar{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:#ddf8f2;color:#00856f;font-weight:800}
-.btn{font-size:14px;padding:14px;border-radius:15px}
-.notice{font-size:13px;padding:13px;border-radius:15px}
-.bottom{width:min(430px,100%);padding:9px 10px calc(9px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(18px);border-top:1px solid #d9eeee;box-shadow:0 -4px 16px rgba(0,70,75,.06);grid-template-columns:repeat(4,1fr);border-radius:22px 22px 0 0}
-.bottom button{font-size:11px;padding:5px 0;border-radius:28px;min-height:58px}
-.bottom button b{font-size:23px;margin-bottom:3px}
-.bottom button.active{background:linear-gradient(145deg,#0bb59b,#007768);box-shadow:0 5px 12px #00887835;color:#fff}
-@media(max-width:360px){
- .app{padding-left:10px;padding-right:10px}
- .header{margin-left:-10px;margin-right:-10px}
- .greeting{margin-left:-10px;margin-right:-10px}
- .metric{padding:10px 8px;min-height:91px}
- .metric-icon{width:34px;height:34px;flex-basis:34px}
- .metric-value{margin-left:42px;font-size:18px}
- .metric-note{margin-left:42px}
- .section{padding:11px}
- .profit-summary{grid-template-columns:minmax(0,35%) minmax(0,1fr)}
- .expense-line{font-size:10px}
- .expense-line strong{font-size:10px}
-}
-@media(min-width:520px){body{padding:14px 0}.app{border-radius:28px;overflow:hidden;min-height:calc(100dvh - 28px);box-shadow:0 20px 70px #164b4b25}.bottom{bottom:14px;border-radius:20px}}
+.revenue-box{background:#e8f6f8;border-radius:14px;padding:12px 10px}
+.revenue-box small{font-size:12px}.revenue-box strong{font-size:clamp(18px,5vw,23px);line-height:1.2;overflow-wrap:anywhere}
+.expense-line{font-size:12px;padding:6px 0;line-height:1.25;border-bottom:1px solid #edf2f3}
+.expense-line strong{font-size:12px}
+.net{background:linear-gradient(100deg,#007c6d,#00594f);border-radius:14px;padding:12px 13px;box-shadow:none}
+.net-label{font-size:13px}.net strong{font:800 21px Manrope,sans-serif}
+.quick button{background:#fff;border:1px solid #e0ebed;box-shadow:0 2px 7px rgba(13,66,73,.06);border-radius:16px;min-height:78px}
+.bottom{background:rgba(255,255,255,.97);border-top:1px solid #dce9eb;box-shadow:0 -2px 9px rgba(13,66,73,.05);backdrop-filter:blur(14px);padding:9px 10px calc(10px + env(safe-area-inset-bottom))}
+.bottom button{font-size:12px;min-height:60px}.bottom button b{font-size:24px}.bottom button.active{background:linear-gradient(140deg,#0ba991,#007468);box-shadow:0 3px 9px rgba(0,111,96,.17)}
+@media(max-width:360px){.metric{min-height:91px;padding:10px 8px}.metric-value{font-size:19px;margin-left:42px}.metric-note{margin-left:42px}.metric-icon{width:34px;height:34px;flex-basis:34px}.expense-line,.expense-line strong{font-size:10px}}
+@media(min-width:520px){body{background:#00645d;padding:0}.app{border-radius:0;box-shadow:none;min-height:100dvh}.bottom{bottom:0;border-radius:20px 20px 0 0}}
 
 </style></head><body>
 <div class="app">
-<header class="header"><button class="circle" id="drawerBtn" aria-label="Open menu" style="font-size:17px;margin-right:8px;box-shadow:0 5px 14px #003b3825;border-radius:12px;width:35px;height:35px">☰</button><div class="brand"><div class="logo">▣</div><div>BAGVAULT<small>ADMIN PANEL</small></div></div><div class="head-actions"><button class="circle" aria-label="Notifications">♧<i class="dot"></i></button></div></header>
+<header class="header"><button class="circle" id="drawerBtn" aria-label="Open menu" style="font-size:17px;margin-right:8px;box-shadow:0 5px 14px #003b3825;border-radius:12px;width:35px;height:35px">☰</button><div class="brand"><div class="logo">▣</div><div>BAGVAULT<small>ADMIN PANEL</small></div></div><div class="head-actions"><button class="circle" aria-label="Search">⌕</button><button class="circle" aria-label="Notifications">♧<i class="dot"></i></button></div></header>
 <div id="screen"></div><div id="drawer" style="display:none;position:fixed;inset:0;background:#001f1d70;z-index:20"><div style="width:min(300px,82vw);height:100%;background:#f7fbfb;border-radius:0 22px 22px 0;overflow:auto"><div style="background:linear-gradient(120deg,#075b58,#087f78);color:#fff;padding:24px 18px 20px"><div style="font-size:20px;font-weight:800">BAGVAULT</div><small>Admin Panel · Business Suite</small><div style="margin-top:20px;font-weight:700">👤 Admin <small style="display:block;opacity:.8">Super Admin</small></div></div><div id="drawerLinks" style="padding:12px"></div></div></div>
 </div>
 <nav class="bottom">
