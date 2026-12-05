@@ -183,6 +183,7 @@ body{background:linear-gradient(180deg,#005b56 0,#006c65 150px,#dff5f7 330px)!im
 }
 </style>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head><body>
 <div class="app">
 <header class="header"><button class="circle" id="drawerBtn" aria-label="Open menu" style="font-size:17px;margin-right:8px;box-shadow:0 5px 14px #003b3825;border-radius:12px;width:35px;height:35px">☰</button><div class="brand"><div class="logo">▣</div><div>BAGVAULT<small>ADMIN PANEL</small></div></div><div class="head-actions"><button class="circle" aria-label="Search">⌕</button><button class="circle notification-btn" id="notificationBtn" aria-label="Notifications" title="Notifications"><svg class="bv-bell-svg" viewBox="0 0 64 72" aria-hidden="true"><defs><linearGradient id="bvBellGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb34d"/><stop offset=".48" stop-color="#ff7c24"/><stop offset="1" stop-color="#ff4e24"/></linearGradient><linearGradient id="bvBellShine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff2a6"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff2a6"/></linearGradient></defs><rect x="28" y="2" width="8" height="7" rx="3.5" fill="#ffb24d" stroke="#fff0a0" stroke-width="1.5"/><path d="M12 51V28C12 13 21 9 32 9s20 4 20 19v23l7 8H5z" fill="url(#bvBellGrad)" stroke="#ffdd91" stroke-width="2.5" stroke-linejoin="round"/><path d="M17 28c0-11 6-15 13-16" fill="none" stroke="url(#bvBellShine)" stroke-width="3.5" stroke-linecap="round"/><path d="M7 58h50" stroke="#ff6a32" stroke-width="5" stroke-linecap="round"/><path d="M7 56h50" stroke="#ffe6a0" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="32" cy="64" rx="8" ry="5" fill="#ff5a27"/><ellipse cx="32" cy="62" rx="5" ry="3" fill="#ffb64f"/></svg><span class="notification-count" id="notificationCount" hidden>0</span></button></div></header>
@@ -197,10 +198,10 @@ const pages={
 home:`<div class="greeting"><div style="position:relative;z-index:2"><h1>Good Morning, Admin 👋</h1><p>Here's today's business overview</p></div><div class="travel-art" aria-hidden="true"><svg viewBox="0 0 160 120" width="145" height="108"><ellipse cx="92" cy="108" rx="64" ry="8" fill="#003f3b" opacity=".22"/><path d="M78 21h25v10H78z" fill="none" stroke="#d5fff6" stroke-width="5" stroke-linecap="round"/><rect x="65" y="29" width="53" height="72" rx="9" fill="#f4fbf9" stroke="#0b655e" stroke-width="4"/><rect x="73" y="38" width="37" height="53" rx="5" fill="#d2e8e3"/><path d="M84 38v53M99 38v53" stroke="#a3c9c2" stroke-width="2"/><rect x="122" y="52" width="28" height="49" rx="6" fill="#e4b76a" stroke="#7c5a24" stroke-width="3"/><rect x="128" y="60" width="16" height="30" rx="3" fill="#f5d49a"/><path d="M130 48h12" stroke="#7c5a24" stroke-width="4" stroke-linecap="round"/><circle cx="75" cy="104" r="4" fill="#064f4b"/><circle cx="108" cy="104" r="4" fill="#064f4b"/></svg></div></div>
 <div class="date-chip"><span><b>▦</b> <span id="dashboardDate">Loading date…</span></span></div>
 <div class="dashboard-section"><div class="section-head"><h2>Today's Business Overview</h2><span class="subtle-tag">Today</span></div>
-<div class="grid"><div class="metric"><div class="metric-top"><span class="metric-icon">▦</span><span class="metric-label">Today's<br>Bookings</span></div><div class="metric-value">42</div><div class="metric-note">↑ 24%</div></div><div class="metric"><div class="metric-top"><span class="metric-icon">▣</span><span class="metric-label">Luggage<br>in Store</span></div><div class="metric-value">216</div></div><div class="metric"><div class="metric-top"><span class="metric-icon">↗</span><span class="metric-label">Released /<br>Handover</span></div><div class="metric-value">28</div><div class="metric-note">↑ 17%</div></div><div class="metric"><div class="metric-top"><span class="metric-icon">₹</span><span class="metric-label">Today's<br>Revenue</span></div><div class="metric-value">₹12,600</div><div class="metric-note">↑ 31%</div></div></div></div>
-<div class="section dashboard-section"><div class="section-head"><h2>Employee & Shift Overview</h2><button class="link" data-page="attendance">Attendance →</button></div><div class="shift-grid"><div class="shift-card"><div class="shift-heading"><span class="shift-dot on"></span><strong>Day Shift</strong><span class="shift-state on-duty">On Duty</span></div><div class="shift-person"><div class="avatar">E1</div><div><strong>Employee 1</strong><small>Scheduled day shift</small></div></div></div><div class="shift-card"><div class="shift-heading"><span class="shift-dot upcoming"></span><strong>Night Shift</strong><span class="shift-state upcoming-state">Upcoming</span></div><div class="shift-person"><div class="avatar">E2</div><div><strong>Employee 2</strong><small>Scheduled night shift</small></div></div></div><div class="shift-card"><div class="shift-heading"><span class="shift-dot available"></span><strong>Backup Employee</strong><span class="shift-state available-state">Available</span></div><div class="shift-person"><div class="avatar">E3</div><div><strong>Employee 3</strong><small>Available for coverage</small></div></div></div></div></div>
+<div class="grid"><div class="metric"><div class="metric-top"><span class="metric-icon">▦</span><span class="metric-label">Today's<br>Bookings</span></div><div class="metric-value" id="bvTodayBookings">—</div><div class="metric-note">↑ 24%</div></div><div class="metric"><div class="metric-top"><span class="metric-icon">▣</span><span class="metric-label">Luggage<br>in Store</span></div><div class="metric-value" id="bvStoredBags">—</div></div><div class="metric"><div class="metric-top"><span class="metric-icon">↗</span><span class="metric-label">Released /<br>Handover</span></div><div class="metric-value" id="bvReleasedToday">—</div><div class="metric-note">↑ 17%</div></div><div class="metric"><div class="metric-top"><span class="metric-icon">₹</span><span class="metric-label">Today's<br>Revenue</span></div><div class="metric-value" id="bvRevenueToday">—</div><div class="metric-note">↑ 31%</div></div></div></div>
+<div class="section dashboard-section"><div class="section-head"><h2>Employee & Shift Overview</h2><button class="link" data-page="attendance">Attendance →</button></div><div class="shift-grid" id="bvLiveShiftGrid"><div class="shift-card"><div class="shift-person"><strong>Loading employee shifts…</strong></div></div></div></div>
 
-<div class="section dashboard-section"><div class="section-head"><div><h2>Monthly Financial Summary</h2><p class="section-subtitle">Previous Month Profit Overview</p></div><span class="subtle-tag">November 2026</span></div><div class="monthly-financial"><div class="monthly-revenue"><small>Total Revenue</small><strong>₹3,00,000</strong></div><div class="monthly-costs"><div><span>Employee Salary</span><strong>₹45,000</strong></div><div><span>Room Rent</span><strong>₹10,000</strong></div><div><span>Electricity Bill</span><strong>₹5,000</strong></div><div><span>Other Expenses</span><strong>₹3,000</strong></div></div><div class="monthly-net"><span>Net Profit (November)</span><strong>₹2,37,000</strong></div></div><button class="btn report-btn" data-page="pnl">View Full Monthly Report <span>View Details →</span></button></div>`,
+<div class="section dashboard-section"><div class="section-head"><div><h2>Monthly Financial Summary</h2><p class="section-subtitle">Previous Month Profit Overview</p></div><span class="subtle-tag" id="bvPreviousMonthLabel">Previous Month</span></div><div class="monthly-financial"><div class="monthly-revenue"><small>Total Revenue</small><strong id="bvPreviousRevenue">—</strong></div><div class="monthly-costs"><div><span>Employee Salary</span><strong id="bvPreviousSalary">—</strong></div><div><span>Room Rent</span><strong id="bvPreviousRent">—</strong></div><div><span>Electricity Bill</span><strong id="bvPreviousElectricity">—</strong></div><div><span>Other Expenses</span><strong id="bvPreviousOther">—</strong></div></div><div class="monthly-net"><span>Net Profit (November)</span><strong id="bvPreviousProfit">—</strong></div></div><button class="btn report-btn" data-page="pnl">View Full Monthly Report <span>View Details →</span></button></div>`,
 employees:`<h1 class="page-title">Employees</h1><p class="sub">Manage team details and access credentials</p><button class="btn" onclick="alert('Connect this action to the existing Add Employee flow')">＋ Add New Employee</button><div class="section"><div class="section-head"><h2>Team Members</h2><span class="status">4 Active</span></div>${[['Ravi Kumar','Admin / Manager','Active'],['Suresh Reddy','Employee · Day Shift','Active'],['Kiran Kumar','Employee · Evening Shift','Active'],['Naveen','Employee · Day Shift','On Leave']].map((e,i)=>`<div class="rowcard"><div class="avatar">${e[0].split(' ').map(x=>x[0]).join('')}</div><div class="details"><strong>${e[0]}</strong><small>${e[1]}</small></div><span class="status">${e[2]}</span></div>`).join('')}</div><div class="section"><div class="section-head"><h2>Employee Account</h2></div><div class="profit-row"><span>Reset employee credentials</span><strong>›</strong></div><div class="profit-row"><span>Employee details & permissions</span><strong>›</strong></div></div>`,
 salary:`<h1 class="page-title">Salary & Payslips</h1><p class="sub">Review payroll, process salary and generate payslips</p><div class="grid"><div class="metric"><div class="metric-label">Payroll · This Month</div><div class="metric-value">₹ 48,000</div><div class="metric-note">4 employees · Demo</div></div><div class="metric"><div class="metric-label">Pending Process</div><div class="metric-value">₹ 12,000</div><div class="metric-note" style="color:var(--gold)">1 salary pending</div></div></div><div class="section"><div class="section-head"><h2>Monthly Salary Records</h2><span class="status">Dec 2026</span></div>${[['Suresh Reddy','₹ 15,000','Processed'],['Kiran Kumar','₹ 14,000','Processed'],['Naveen','₹ 12,000','Pending'],['Ravi Kumar','₹ 7,000','Processed']].map(e=>`<div class="rowcard"><div class="avatar">₹</div><div class="details"><strong>${e[0]}</strong><small>${e[1]} · Monthly salary</small></div><span class="status" style="${e[2]==='Pending'?'background:#fff3d7;color:#9a6a11':''}">${e[2]}</span></div>`).join('')}<button class="btn" onclick="alert('Connect to payroll processing and PDF payslip generation')">Process Salary / Generate Payslip</button></div>`,
 attendance:`<h1 class="page-title">Attendance</h1><p class="sub">View-only employee attendance summary</p><div class="grid"><div class="metric"><div class="metric-label">Present Today</div><div class="metric-value">3 / 4</div></div><div class="metric"><div class="metric-label">Attendance Issues</div><div class="metric-value">1</div><div class="metric-note" style="color:var(--gold)">Correction requested</div></div></div><div class="section"><div class="section-head"><h2>Today's Team Attendance</h2><span class="status">View only</span></div>${[['Suresh Reddy','09:02 AM – 06:04 PM','Present'],['Kiran Kumar','09:15 AM – 06:01 PM','Present'],['Naveen','Leave approved','On Leave'],['Ajay','09:48 AM – —','Late']].map(e=>`<div class="rowcard"><div class="avatar">▦</div><div class="details"><strong>${e[0]}</strong><small>${e[1]}</small></div><span class="status" style="${e[2]==='Late'?'background:#fff3d7;color:#9a6a11':''}">${e[2]}</span></div>`).join('')}</div>`,
@@ -242,44 +243,144 @@ const originalGo=go;go=function(p){originalGo(p);if(p==='home')renderDashboardMe
 renderDashboardMeta();
 </script>
 
-<script id="bv-employee-request-notifications">
-(function(){
- let unreadRequests=[];
- const bell=document.getElementById('notificationBtn');
- const badge=document.getElementById('notificationCount');
- function refreshBadge(){
-   if(!badge)return;
-   badge.textContent=unreadRequests.length>99?'99+':String(unreadRequests.length);
-   badge.hidden=unreadRequests.length===0;
- }
- function showPanel(){
-   document.getElementById('notificationPanel')?.remove();
-   const panel=document.createElement('div');
-   panel.id='notificationPanel';
-   panel.style.cssText='position:fixed;z-index:90;top:64px;right:10px;width:min(320px,calc(100vw - 20px));max-height:60vh;overflow:auto;background:#fff;border:1px solid #d6e9e9;border-radius:16px;box-shadow:0 15px 40px #003b3833;padding:12px;color:#152c35';
-   const title=document.createElement('strong');title.textContent='Employee Notifications';title.style.fontSize='14px';panel.appendChild(title);
-   if(unreadRequests.length){
-     unreadRequests.forEach(req=>{
-       const item=document.createElement('div');item.style.cssText='font-size:11px;padding:9px 0;border-bottom:1px solid #edf4f4';item.textContent=req;panel.appendChild(item);
-     });
-   }else{
-     const empty=document.createElement('p');empty.style.cssText='font-size:11px;color:#617780;margin:8px 0 0';empty.textContent='No new employee requests.';panel.appendChild(empty);
-   }
-   document.body.appendChild(panel);
-   /* Opening the panel marks the displayed notifications as viewed. */
-   unreadRequests=[];
-   refreshBadge();
- }
- bell?.addEventListener('click',e=>{e.stopPropagation();showPanel();});
- document.addEventListener('click',e=>{const panel=document.getElementById('notificationPanel');if(panel&&!panel.contains(e.target)&&e.target!==bell)panel.remove();});
- /* Backend integration hook: call window.BAGVAULT_NOTIFY_EMPLOYEE_REQUEST(message) when a request arrives. */
- window.BAGVAULT_NOTIFY_EMPLOYEE_REQUEST=function(message){
-   unreadRequests.push(String(message||'New employee request'));
-   refreshBadge();
- };
- refreshBadge();
+
+<script id="bv-supabase-admin-home">
+(async function(){
+  const SUPABASE_URL = "https://odgwqouhuelgqlqthevv.supabase.co";
+  // Insert the project's PUBLIC publishable/anon key here. Never put service-role keys in HTML.
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Nq-mSFazF3AHUhkq54-MRA_dEPmEQPME";
+  const EDGE_FUNCTION = "admin-device-management";
+  const bell = document.getElementById("notificationBtn");
+  const badge = document.getElementById("notificationCount");
+  const seenKey = "bv_admin_seen_request_ids";
+  let pendingRequests = [];
+  let supabaseClient = null;
+
+  const money = value => "₹" + Number(value || 0).toLocaleString("en-IN",{maximumFractionDigits:0});
+  const setText = (id,value) => { const el=document.getElementById(id); if(el) el.textContent=value; };
+  const localDate = (date=new Date()) => new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(date);
+  const monthStart = (date) => {
+    const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit"}).formatToParts(date);
+    return `${parts.find(p=>p.type==="year").value}-${parts.find(p=>p.type==="month").value}-01`;
+  };
+  const monthBounds = (monthDate) => {
+    const start=monthStart(monthDate);
+    const next=new Date(start+"T00:00:00+05:30"); next.setMonth(next.getMonth()+1);
+    return {start:new Date(start+"T00:00:00+05:30").toISOString(),end:next.toISOString(),month:start};
+  };
+  const previousMonth = () => {const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-1);return d;};
+  const displayMonth = d => new Intl.DateTimeFormat("en-IN",{month:"long",year:"numeric",timeZone:"Asia/Kolkata"}).format(d);
+
+  async function adminAction(action,extra={}){
+    const {data,error}=await supabaseClient.functions.invoke(EDGE_FUNCTION,{body:{action,...extra}});
+    if(error) throw error;
+    if(!data?.success) throw new Error(data?.error||`Backend action failed: ${action}`);
+    return data;
+  }
+  async function loadHome(){
+    const today=localDate();
+    const todayStart=new Date(today+"T00:00:00+05:30").toISOString();
+    const tomorrow=new Date(today+"T00:00:00+05:30");tomorrow.setDate(tomorrow.getDate()+1);
+    const todayEnd=tomorrow.toISOString();
+
+    // Existing admin Edge Function validates the Supabase Auth session + admin profile.
+    const dashboard=await adminAction("dashboard_luggage_stats");
+    setText("bvStoredBags",Number(dashboard.stats?.stored_bag_count||0).toLocaleString("en-IN"));
+    setText("bvReleasedToday",Number(dashboard.stats?.released_bag_count_24h||0).toLocaleString("en-IN"));
+
+    // Today's bookings and fee total use the confirmed luggage_records fields.
+    const {data:todayRecords,error:todayError}=await supabaseClient.from("luggage_records")
+      .select("id,fee,bag_count,created_at,status,released_at")
+      .gte("created_at",todayStart).lt("created_at",todayEnd).limit(2000);
+    if(todayError) throw todayError;
+    setText("bvTodayBookings",Number(todayRecords?.length||0).toLocaleString("en-IN"));
+    setText("bvRevenueToday",money((todayRecords||[]).reduce((sum,row)=>sum+Number(row.fee||0),0)));
+
+    // Previous month summary based on real records; no demo/sample values.
+    const prev=previousMonth(),bounds=monthBounds(prev);
+    setText("bvPreviousMonthLabel",displayMonth(prev));
+    const [rev,expense,payments]=await Promise.all([
+      supabaseClient.from("luggage_records").select("fee").gte("created_at",bounds.start).lt("created_at",bounds.end).limit(5000),
+      supabaseClient.from("expenses").select("amount,category,description,created_at").gte("created_at",bounds.start).lt("created_at",bounds.end).limit(5000),
+      supabaseClient.from("employee_salary_payments").select("amount,payroll_month").eq("payroll_month",bounds.month).limit(5000)
+    ]);
+    if(rev.error)throw rev.error;if(expense.error)throw expense.error;if(payments.error)throw payments.error;
+    const revenue=(rev.data||[]).reduce((s,r)=>s+Number(r.fee||0),0);
+    const salary=(payments.data||[]).reduce((s,r)=>s+Number(r.amount||0),0);
+    const expenses=(expense.data||[]).reduce((s,r)=>s+Number(r.amount||0),0);
+    const rentRows=(expense.data||[]).filter(r=>/rent/i.test((r.category||"")+" "+(r.description||"")));
+    const electricityRows=(expense.data||[]).filter(r=>/electric|power|current/i.test((r.category||"")+" "+(r.description||"")));
+    const rent=rentRows.reduce((s,r)=>s+Number(r.amount||0),0);
+    const electricity=electricityRows.reduce((s,r)=>s+Number(r.amount||0),0);
+    const other=Math.max(0,expenses-rent-electricity);
+    setText("bvPreviousRevenue",money(revenue));setText("bvPreviousSalary",money(salary));
+    setText("bvPreviousRent",money(rent));setText("bvPreviousElectricity",money(electricity));
+    setText("bvPreviousOther",money(other));setText("bvPreviousProfit",money(revenue-salary-expenses));
+
+    // Attendance list + today's daily attendance records power employee shift cards.
+    const attendance=await adminAction("attendance_list");
+    const dateToday=localDate();
+    const daily=(attendance.daily_attendance||[]).filter(r=>r.attendance_date===dateToday);
+    const employees=(attendance.employees||[]).filter(e=>e.active);
+    const now=new Date();
+    const shiftLabel=e=>{
+      const start=(e.shift_start||"09:00").slice(0,5),end=(e.shift_end||"20:00").slice(0,5);
+      const status=daily.find(r=>r.employee_id===e.id);
+      const st=(status?.status||"").toLowerCase();
+      const onDuty=st.includes("present")||st.includes("working")||st.includes("in");
+      return {start,end,status:status?.status||"No attendance today",state:onDuty?"On Duty":now.toTimeString().slice(0,5)<start?"Upcoming":"Not checked in",onDuty};
+    };
+    const sorted=employees.map(e=>({...e,shift:shiftLabel(e)})).sort((a,b)=>a.shift.start.localeCompare(b.shift.start));
+    const grid=document.getElementById("bvLiveShiftGrid");
+    if(grid){
+      grid.innerHTML=sorted.slice(0,3).map((e,i)=>`<div class="shift-card"><div class="shift-heading"><span class="shift-dot ${e.shift.onDuty?"on":"upcoming"}"></span><strong>${i===0?"Day Shift":i===1?"Night Shift":"Other Shift"}</strong><span class="shift-state ${e.shift.onDuty?"on-duty":"upcoming-state"}">${e.shift.state}</span></div><div class="shift-person"><div class="avatar">${(e.display_name||"E").split(/\s+/).map(x=>x[0]).slice(0,2).join("")}</div><div><strong>${e.display_name||"Employee"}</strong><small>${e.shift.start}–${e.shift.end} · ${e.shift.status}</small></div></div></div>`).join("")||'<div class="shift-card"><strong>No active employees found.</strong></div>';
+    }
+  }
+  async function loadRequests(){
+    const [leave,correction]=await Promise.all([
+      adminAction("leave_requests_admin_list"),
+      adminAction("attendance_correction_admin_list")
+    ]);
+    const reqs=[];
+    (leave.requests||[]).filter(r=>(r.status||"").toLowerCase()==="pending").forEach(r=>reqs.push({id:"leave:"+r.id,title:"Employee leave request",detail:`${r.employees?.display_name||"Employee"} · ${r.start_date||r.leave_date||"Date pending"}`,created:r.created_at}));
+    (correction.requests||[]).filter(r=>(r.status||"").toLowerCase()==="pending").forEach(r=>reqs.push({id:"correction:"+r.id,title:"Attendance correction request",detail:`${r.employees?.display_name||"Employee"} · ${r.attendance_date||"Date pending"}`,created:r.created_at}));
+    pendingRequests=reqs.sort((a,b)=>new Date(b.created||0)-new Date(a.created||0));
+    updateBadge();
+  }
+  function getSeen(){try{return new Set(JSON.parse(localStorage.getItem(seenKey)||"[]"));}catch{return new Set();}}
+  function updateBadge(){
+    const seen=getSeen(),unread=pendingRequests.filter(r=>!seen.has(r.id)).length;
+    if(badge){badge.textContent=unread>99?"99+":String(unread);badge.hidden=unread===0;}
+  }
+  function openNotifications(){
+    document.getElementById("notificationPanel")?.remove();
+    const panel=document.createElement("div");panel.id="notificationPanel";
+    panel.style.cssText="position:fixed;z-index:90;top:64px;right:10px;width:min(340px,calc(100vw - 20px));max-height:65vh;overflow:auto;background:#fff;border:1px solid #d6e9e9;border-radius:16px;box-shadow:0 15px 40px #003b3833;padding:12px;color:#152c35";
+    const title=document.createElement("strong");title.textContent="Employee Requests & Notifications";title.style.fontSize="14px";panel.appendChild(title);
+    if(!pendingRequests.length){const empty=document.createElement("p");empty.style.cssText="font-size:11px;color:#617780;margin:8px 0";empty.textContent="No pending employee requests.";panel.appendChild(empty);}
+    pendingRequests.forEach(r=>{const row=document.createElement("div");row.style.cssText="font-size:11px;padding:9px 0;border-bottom:1px solid #edf4f4";const strong=document.createElement("strong");strong.textContent=r.title;const small=document.createElement("div");small.style.cssText="color:#617780;margin-top:3px";small.textContent=r.detail;row.append(strong,small);panel.appendChild(row);});
+    document.body.appendChild(panel);
+    // Mark notifications viewed by this admin in this browser; new request IDs will badge again.
+    const seen=getSeen();pendingRequests.forEach(r=>seen.add(r.id));localStorage.setItem(seenKey,JSON.stringify([...seen]));updateBadge();
+  }
+  if(bell){bell.addEventListener("click",e=>{e.stopPropagation();e.preventDefault();openNotifications();},{capture:true});}
+  document.addEventListener("click",e=>{const panel=document.getElementById("notificationPanel");if(panel&&!panel.contains(e.target)&&e.target!==bell)panel.remove();});
+  try{
+    if(!window.supabase?.createClient)throw new Error("Supabase JS client failed to load.");
+    if(SUPABASE_PUBLISHABLE_KEY==="PASTE_SUPABASE_PUBLISHABLE_KEY_HERE")throw new Error("Add your Supabase publishable/anon key to the HTML config.");
+    supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+    const {data:{session}}=await supabaseClient.auth.getSession();
+    if(!session)throw new Error("No Supabase Auth session found. Sign in as an active admin before opening this dashboard.");
+    const {data:profile,error:profileError}=await supabaseClient.from("profiles").select("role,active").eq("id",session.user.id).maybeSingle();
+    if(profileError)throw profileError;if(!profile||profile.role!=="admin"||profile.active!==true)throw new Error("This Supabase account is not an active admin.");
+    await loadHome();await loadRequests();
+    // Poll requests periodically so new employee submissions update the bell.
+    setInterval(async()=>{try{await loadRequests();}catch(e){console.warn("BAGVAULT notification refresh:",e.message);}},30000);
+    setInterval(async()=>{try{await loadHome();}catch(e){console.warn("BAGVAULT dashboard refresh:",e.message);}},60000);
+  }catch(error){console.error("BAGVAULT Supabase Home integration:",error);setText("bvTodayBookings","—");setText("bvStoredBags","—");setText("bvReleasedToday","—");setText("bvRevenueToday","—");}
 })();
 </script>
+
 
 
 </body></html>
