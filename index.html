@@ -110,6 +110,60 @@ window.BAGVAULT_DASHBOARD_DEMO_ALERTS=[
 ];
 </script>
 
+
+<style id="bagvault-real-compact-layout">
+/* Real compact layout: condense section content and reduce vertical stacking */
+.app{padding-left:10px!important;padding-right:10px!important;padding-bottom:72px!important}
+.header{min-height:48px!important;padding:6px 8px!important}
+.greeting{min-height:105px!important;padding:12px 10px 14px!important}
+.greeting h1{font-size:19px!important;margin:0 0 4px!important}
+.greeting p{font-size:11px!important;margin:0!important}
+.travel-art,.travel-art svg{width:112px!important;height:86px!important}
+.date-chip{margin:-13px 2px 6px!important}
+.date-chip span{padding:5px 8px!important;font-size:9px!important}
+.grid{gap:6px!important;margin-bottom:6px!important}
+.metric{min-height:65px!important;padding:7px 8px!important;border-radius:13px!important}
+.metric-top{gap:7px!important}
+.metric-icon{width:27px!important;height:27px!important;flex-basis:27px!important;font-size:15px!important;border-radius:9px!important}
+.metric-label{font-size:9px!important;line-height:1.05!important}
+.metric-value{font-size:18px!important;margin-top:2px!important}
+.metric-note{font-size:9px!important;margin-top:0!important}
+.section,.section-card,.panel,.profit-card{padding:8px!important;margin:0 0 6px!important;border-radius:13px!important}
+.section-head{margin:0 0 5px!important}
+.section-head h2{font-size:11px!important}
+.link{font-size:9px!important}
+.profit-summary{gap:5px!important}
+.revenue-box{padding:5px 7px!important}
+.revenue-box small{font-size:9px!important}
+.revenue-box strong{font-size:14px!important}
+.expense-lines{gap:1px!important}
+.expense-line{font-size:9px!important;padding:1px 0!important}
+.net{margin-top:4px!important;padding:5px 7px!important}
+.net-label{font-size:9px!important}
+.net strong{font-size:14px!important}
+.quick{gap:5px!important;margin:5px 0!important}
+.quick button{min-height:38px!important;padding:4px!important;font-size:9px!important;border-radius:10px!important}
+.quick button b{font-size:15px!important;margin-bottom:0!important}
+.chart{height:58px!important}
+.legend{font-size:9px!important;margin-bottom:3px!important}
+.rowcard{padding:5px 0!important;gap:7px!important}
+.rowcard strong{font-size:10px!important}
+.rowcard small{font-size:8px!important;margin-top:1px!important}
+.avatar,.exp-icon{width:25px!important;height:25px!important}
+.notice{padding:7px!important;margin-bottom:6px!important;font-size:9px!important}
+.bottom{min-height:54px!important;padding:4px 6px calc(5px + env(safe-area-inset-bottom))!important}
+.bottom button{min-height:37px!important;font-size:9px!important;padding:3px 0!important}
+.bottom button b{font-size:16px!important;margin-bottom:0!important}
+@media(max-width:380px){
+ .greeting{min-height:95px!important;padding:10px 8px 12px!important}
+ .greeting h1{font-size:17px!important}
+ .travel-art,.travel-art svg{width:95px!important;height:72px!important}
+ .metric{min-height:59px!important;padding:6px!important}
+ .metric-value{font-size:16px!important}
+ .section,.section-card,.panel,.profit-card{padding:7px!important}
+}
+</style>
+
 </head><body>
 <div class="app">
 <header class="header"><button class="circle" id="drawerBtn" aria-label="Open menu" style="font-size:17px;margin-right:8px;box-shadow:0 5px 14px #003b3825;border-radius:12px;width:35px;height:35px">☰</button><div class="brand"><div class="logo">▣</div><div>BAGVAULT<small>ADMIN PANEL</small></div></div><div class="head-actions"><button class="circle" aria-label="Search">⌕</button><button class="circle" aria-label="Notifications">♧<i class="dot"></i></button></div></header>
