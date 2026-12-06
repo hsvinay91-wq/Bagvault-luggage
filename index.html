@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#005b56" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#005b56" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#005b56" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#005b56" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="color-scheme" content="light"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>BAGVAULT | Mobile Admin UI Preview</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style> 
@@ -532,7 +532,11 @@ renderDashboardMeta();
 <script id="bv-reference-theme-js">
 (function(){
  var app=document.querySelector('.app');
- function sync(p){app.classList.toggle('is-home',(p||'home')==='home')}
+ function themeColor(p){
+  var c=(p||'home')==='home'?'#0a6a66':'#005b56';
+  document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.setAttribute('content',c)});
+ }
+ function sync(p){app.classList.toggle('is-home',(p||'home')==='home');themeColor(p)}
  function greet(){
   var h=parseInt(new Intl.DateTimeFormat('en-GB',{hour:'2-digit',hour12:false,timeZone:'Asia/Kolkata'}).format(new Date()),10);
   var t=h>=5&&h<12?'Morning':h>=12&&h<17?'Afternoon':'Evening';
@@ -541,6 +545,15 @@ renderDashboardMeta();
  var prev=window.go;
  window.go=function(p){prev(p);sync(p);if(p==='home')greet()};
  sync('home');greet();
+ /* Native wrappers (Capacitor): draw the web view under the status bar with light icons */
+ try{
+  var C=window.Capacitor,SB=C&&C.Plugins&&C.Plugins.StatusBar;
+  if(SB){
+   if(SB.setOverlaysWebView)SB.setOverlaysWebView({overlay:true});
+   if(SB.setStyle)SB.setStyle({style:'DARK'});
+   if(SB.setBackgroundColor)SB.setBackgroundColor({color:'#00000000'});
+  }
+ }catch(e){}
 })();
 
 </script>
