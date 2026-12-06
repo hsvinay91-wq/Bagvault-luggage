@@ -597,9 +597,25 @@ renderDashboardMeta();
     catch(err){bvEmployeeModal("Unable to Delete Employee",`<p style="color:#b42318">${bvEsc(err.message||"Permanent deletion failed.")}</p><p style="font-size:12px;color:#617780">The backend may block deletion if linked records or safety checks require it.</p>`);}
   }
   async function bvSetEmployeeStatus(emp){
-    const active=emp.active===true;if(active&&!confirm(`Deactivate ${emp.display_name}? Active sessions/devices may be revoked.`))return;
-    if(!active&&!confirm(`Activate ${emp.display_name}? They will remain without new PIN until credentials are set.`))return;
-    try{const data=await adminAction("set_employee_status",{employee_id:emp.id,active:!active});await bvLoadEmployees();bvEmployeeModal("Employee Status",`<p>${bvEsc(data.message||"Employee status updated.")}</p>`);}catch(err){bvEmployeeModal("Unable to update status",`<p style="color:#b42318">${bvEsc(err.message)}</p>`);}
+    const active=emp.active===true;
+    if(active){
+      if(!confirm(`Deactivate ${emp.display_name}? Active sessions/devices may be revoked.`))return;
+      try{const data=await adminAction("set_employee_status",{employee_id:emp.id,active:false});await bvLoadEmployees();bvEmployeeModal("Employee Status",`<p>${bvEsc(data.message||"Employee deactivated successfully.")}</p>`);}
+      catch(err){bvEmployeeModal("Unable to update status",`<p style="color:#b42318">${bvEsc(err.message||"Request failed.")}</p>`);}
+      return;
+    }
+    bvEmployeeModal("Activate Employee",
+      `<p style="margin:0 0 12px;color:#617780;font-size:13px">Set the employee's mobile number and a new 4-digit PIN to reactivate their login.</p>`+
+      bvField("bvActivateMobile","Mobile Number",emp.mobile_number||"","tel",'required inputmode="numeric" pattern="[0-9]{10}" maxlength="10"')+
+      bvField("bvActivatePin","New 4-digit PIN","","password",'required inputmode="numeric" pattern="[0-9]{4}" maxlength="4"'),
+      "Activate",async(modal)=>{
+        const mobile_number=modal.querySelector("#bvActivateMobile").value.trim();
+        const pin=modal.querySelector("#bvActivatePin").value;
+        if(!/^\\d{10}$/.test(mobile_number)||!/^[0-9]{4}$/.test(pin))throw Error("Enter a valid 10-digit mobile number and 4-digit PIN.");
+        const data=await adminAction("set_credentials",{employee_id:emp.id,mobile_number,pin,activate:true});
+        modal.remove();await bvLoadEmployees();
+        bvEmployeeModal("Employee Activated",`<p>${bvEsc(data.message||"Employee activated successfully. New credentials are saved.")}</p><p style="font-size:12px;color:#617780">Share the PIN securely. The employee may be required to change it at first login.</p>`);
+      });
   }
   document.addEventListener("input",e=>{if(e.target.id==="empSearch")bvRenderEmployees();});
   document.addEventListener("change",e=>{if(e.target.id==="empStatus")bvRenderEmployees();});
